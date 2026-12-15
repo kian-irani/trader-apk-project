@@ -1084,4 +1084,46 @@
     <string name="planner_template_save_failed">ذخیره قالب انجام نشد.</string>
     <string name="planner_template_save_button">ذخیره</string>
 
+
+    <!-- MT5 notification edit and confirmation dialogs -->
+    <string name="mt5_edit_dialog_title">اصلاح اعلان MT5</string>
+    <string name="mt5_symbol_label">نماد</string>
+    <string name="mt5_side_buy">خرید</string>
+    <string name="mt5_side_sell">فروش</string>
+    <string name="mt5_volume_label">حجم</string>
+    <string name="mt5_price_label">قیمت</string>
+    <string name="mt5_stop_loss_label">حد ضرر</string>
+    <string name="mt5_take_profit_label">حد سود</string>
+    <string name="mt5_profit_loss_optional_label">سود/زیان (اختیاری)</string>
+    <string name="mt5_invalid_symbol">نماد معتبر نیست.</string>
+    <string name="mt5_invalid_volume">حجم معتبر نیست.</string>
+    <string name="mt5_invalid_price">قیمت معتبر نیست.</string>
+    <string name="mt5_deal_price_required">برای Deal قیمت معتبر لازم است.</string>
+    <string name="mt5_invalid_stop_loss">حد ضرر معتبر نیست.</string>
+    <string name="mt5_invalid_take_profit">حد سود معتبر نیست.</string>
+    <string name="mt5_invalid_profit_loss">سود/زیان معتبر نیست.</string>
+    <string name="mt5_invalid_notification">اطلاعات اعلان معتبر نیست.</string>
+    <string name="mt5_save_corrections">ذخیره اصلاحات</string>
+    <string name="mt5_cancel">انصراف</string>
+    <string name="mt5_clear_history_title">پاک‌سازی تاریخچه اعلان‌ها</string>
+    <string name="mt5_clear_history_warning">فقط رویدادهای بررسی‌شده حذف می‌شوند؛ اعلان‌های در انتظار بررسی باقی می‌مانند.</string>
+    <string name="mt5_clear_history_action">پاک‌سازی</string>
+    <string name="mt5_import_open_title">ثبت به‌عنوان معامله باز</string>
+    <string name="mt5_no_price">بدون قیمت</string>
+    <string name="mt5_import_open_details">%1$s • %2$s\nقیمت ورود: %3$s\nحجم: %4$s\nاین رویداد با تأیید شما به‌عنوان معامله جدید ثبت می‌شود.</string>
+    <string name="mt5_confirm_import">تأیید و ثبت</string>
+    <string name="mt5_import_close_title">ثبت خروج روی معامله موجود</string>
+    <string name="mt5_not_recorded">ثبت‌نشده</string>
+    <string name="mt5_import_close_event">رویداد: %1$s • قیمت: %2$s</string>
+    <string name="mt5_account_reference">حساب MT5: %1$s • تیکت مرجع: %2$s</string>
+    <string name="mt5_account_scope_warning">معاملات متصل به حساب دیگر نمایش داده نمی‌شوند؛ معاملات دستی/قدیمی بدون پیوند حساب فقط با انتخاب صریح شما قابل بررسی‌اند.</string>
+    <string name="mt5_no_close_candidate">معامله باز سازگار با نماد، حساب، زمان و حجم کامل پیدا نشد. رویداد را در صف نگه دارید یا اطلاعات معامله را بررسی کنید.</string>
+    <string name="mt5_choose_close_candidate">معامله‌ای را که این اعلان می‌بندد انتخاب کنید:</string>
+    <string name="mt5_masked_account">حساب MT5 ••••%1$s</string>
+    <string name="mt5_unlinked_trade">معامله دستی/قدیمی؛ حساب MT5 پیوند نشده</string>
+    <string name="mt5_close_candidate_details">%1$s • ورود: %2$s • حجم: %3$s</string>
+    <string name="mt5_journal_account">حساب ژورنال: %1$s</string>
+    <string name="mt5_unknown_account">مشخص‌نشده</string>
+    <string name="mt5_confirm_exit">تأیید خروج</string>
+
 </resources>

@@ -162,6 +162,8 @@ def main() -> None:
             "trading/TradingScreenHeader.kt",
             "trading/TradeHistorySection.kt",
             "trading/TradeSetupAndMt5Sections.kt",
+            "trading/Mt5InboxEditDialog.kt",
+            "trading/Mt5NotificationDialogHost.kt",
             "personal/PersonalScreens.kt",
             "reports/LifeAndFinanceReportsScreen.kt",
             "settings/FullAppBackupScreen.kt",

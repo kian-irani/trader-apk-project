@@ -8,6 +8,10 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.CompositionLocalProvider
+import android.content.res.Configuration
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalConfiguration
+import java.util.Locale
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
@@ -1013,6 +1017,137 @@ class TradingScreenTest {
         compose.runOnIdle { assertEquals(false, approved) }
         compose.onNodeWithText("تأیید خروج").performClick()
         compose.runOnIdle { assertEquals(true, approved) }
+    }
+
+
+
+    @Test
+    fun mt5EditDialogUsesEnglishResources() {
+        val notification = sampleMt5PendingNotification()
+        setEnglishContent {
+            TraderJournalTheme {
+                Mt5InboxEditDialog(initial = notification, onDismiss = {}, onSave = {})
+            }
+        }
+
+        compose.onNodeWithText("Edit MT5 notification").assertIsDisplayed()
+        compose.onNodeWithText("Symbol").assertIsDisplayed()
+        compose.onNodeWithText("Buy").assertIsDisplayed()
+        compose.onNodeWithText("Sell").assertIsDisplayed()
+        compose.onNodeWithText("Volume").assertIsDisplayed()
+        compose.onNodeWithText("Price").assertIsDisplayed()
+        compose.onNodeWithText("Stop loss").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Take profit").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Profit/loss (optional)").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Save corrections").assertIsDisplayed()
+        compose.onNodeWithText("Cancel").assertIsDisplayed()
+    }
+
+    @Test
+    fun mt5ClearHistoryConfirmationUsesEnglishResources() {
+        setEnglishContent {
+            TraderJournalTheme {
+                Mt5NotificationDialogHost(
+                    showClearHistoryConfirmation = true,
+                    importOpenTarget = null,
+                    importCloseTarget = null,
+                    trades = emptyList(),
+                    onDismissClearHistory = {},
+                    onConfirmClearHistory = {},
+                    onDismissImportOpen = {},
+                    onConfirmImportOpen = {},
+                    onDismissImportClose = {},
+                    onConfirmImportClose = { _, _ -> },
+                )
+            }
+        }
+
+        compose.onNodeWithText("Clear notification history").assertIsDisplayed()
+        compose.onNodeWithText("Only reviewed events will be removed. Pending notifications will remain.").assertIsDisplayed()
+        compose.onNodeWithText("Clear history").assertIsDisplayed()
+        compose.onNodeWithText("Cancel").assertIsDisplayed()
+    }
+
+    @Test
+    fun mt5OpenImportConfirmationUsesEnglishResources() {
+        val notification = sampleMt5PendingNotification()
+        setEnglishContent {
+            TraderJournalTheme {
+                Mt5NotificationDialogHost(
+                    showClearHistoryConfirmation = false,
+                    importOpenTarget = notification,
+                    importCloseTarget = null,
+                    trades = emptyList(),
+                    onDismissClearHistory = {},
+                    onConfirmClearHistory = {},
+                    onDismissImportOpen = {},
+                    onConfirmImportOpen = {},
+                    onDismissImportClose = {},
+                    onConfirmImportClose = { _, _ -> },
+                )
+            }
+        }
+
+        compose.onNodeWithText("Add as an open trade").assertIsDisplayed()
+        compose.onNodeWithText("Entry price:", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Volume:", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("This event will be added as a new trade only after you confirm.").assertIsDisplayed()
+        compose.onNodeWithText("Confirm and add").assertIsDisplayed()
+    }
+
+    @Test
+    fun mt5CloseImportWithoutCandidatesUsesEnglishResourcesAndStaysDisabled() {
+        val notification = sampleMt5PendingNotification()
+        setEnglishContent {
+            TraderJournalTheme {
+                Mt5NotificationDialogHost(
+                    showClearHistoryConfirmation = false,
+                    importOpenTarget = null,
+                    importCloseTarget = notification,
+                    trades = emptyList(),
+                    onDismissClearHistory = {},
+                    onConfirmClearHistory = {},
+                    onDismissImportOpen = {},
+                    onConfirmImportOpen = {},
+                    onDismissImportClose = {},
+                    onConfirmImportClose = { _, _ -> },
+                )
+            }
+        }
+
+        compose.onNodeWithText("Add an exit to an existing trade").assertIsDisplayed()
+        compose.onNodeWithText("No open trade matches the symbol, account, time and full volume. Keep the event in the inbox or review the trade details.")
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Confirm exit").assertIsNotEnabled()
+    }
+
+    private fun sampleMt5PendingNotification(): Mt5PendingNotification = Mt5PendingNotification(
+        id = "english-mt5-dialog",
+        accountTicket = "123456",
+        eventKind = Mt5EventKind.DEAL,
+        referenceTicket = "987",
+        side = Mt5TradeSide.BUY,
+        volume = 0.1,
+        symbol = "XAUUSD",
+        price = 2650.5,
+        stopLoss = 2640.0,
+        takeProfit = 2670.0,
+        profit = 4.2,
+        profitCurrency = "USD",
+        postedAtEpochMillis = 1_800_000_000_000L,
+        capturedAtEpochMillis = 1_800_000_000_010L,
+        reviewed = false,
+    )
+
+    private fun setEnglishContent(content: @Composable () -> Unit) {
+        compose.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("en-US"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                content()
+            }
+        }
     }
 
 }

@@ -46,35 +46,32 @@ internal fun Mt5NotificationDialogHost(
     if (showClearHistoryConfirmation) {
         AlertDialog(
             onDismissRequest = onDismissClearHistory,
-            title = { Text("پاک‌سازی تاریخچه اعلان‌ها") },
-            text = { Text("فقط رویدادهای بررسی‌شده حذف می‌شوند؛ اعلان‌های در انتظار بررسی باقی می‌مانند.") },
+            title = { Text(stringResource(R.string.mt5_clear_history_title)) },
+            text = { Text(stringResource(R.string.mt5_clear_history_warning)) },
             confirmButton = {
                 TextButton(
                     onClick = onConfirmClearHistory,
                     modifier = Modifier.testTag("mt5_confirm_clear_reviewed_history"),
-                ) { Text("پاک‌سازی") }
+                ) { Text(stringResource(R.string.mt5_clear_history_action)) }
             },
             dismissButton = {
-                TextButton(onClick = onDismissClearHistory) { Text("انصراف") }
+                TextButton(onClick = onDismissClearHistory) { Text(stringResource(R.string.mt5_cancel)) }
             },
         )
     }
     importOpenTarget?.let { notification ->
         AlertDialog(
             onDismissRequest = onDismissImportOpen,
-            title = { Text("ثبت به‌عنوان معامله باز") },
+            title = { Text(stringResource(R.string.mt5_import_open_title)) },
             text = {
                 Text(
-                    "${notification.symbol} • ${if (notification.side == Mt5TradeSide.BUY) "خرید" else "فروش"}\n" +
-                        "قیمت ورود: ${notification.price?.let(::formatTradePrice) ?: "بدون قیمت"}\n" +
-                        "حجم: ${formatTradePrice(notification.volume)}\n" +
-                        "این رویداد با تأیید شما به‌عنوان معامله جدید ثبت می‌شود.",
+                    stringResource(R.string.mt5_import_open_details, notification.symbol, stringResource(if (notification.side == Mt5TradeSide.BUY) R.string.mt5_side_buy else R.string.mt5_side_sell), notification.price?.let(::formatTradePrice) ?: stringResource(R.string.mt5_no_price), formatTradePrice(notification.volume)),
                 )
             },
             confirmButton = {
-                TextButton(onClick = { onConfirmImportOpen(notification) }) { Text("تأیید و ثبت") }
+                TextButton(onClick = { onConfirmImportOpen(notification) }) { Text(stringResource(R.string.mt5_confirm_import)) }
             },
-            dismissButton = { TextButton(onClick = onDismissImportOpen) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = onDismissImportOpen) { Text(stringResource(R.string.mt5_cancel)) } },
         )
     }
     importCloseTarget?.let { notification ->
@@ -82,19 +79,19 @@ internal fun Mt5NotificationDialogHost(
         var selectedTradeId by remember(notification) { mutableStateOf<String?>(null) }
         AlertDialog(
             onDismissRequest = onDismissImportClose,
-            title = { Text("ثبت خروج روی معامله موجود") },
+            title = { Text(stringResource(R.string.mt5_import_close_title)) },
             text = {
                 Column(
                     modifier = Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
                 ) {
-                    Text("رویداد ${notification.symbol} با قیمت ${notification.price?.let(::formatTradePrice) ?: "ثبت‌نشده"}")
-                    Text("حساب MT5: ${notification.accountTicket} • تیکت مرجع: ${notification.referenceTicket}")
-                    Text("معاملات متصل به حساب دیگر نمایش داده نمی‌شوند؛ معاملات دستی/قدیمی بدون پیوند حساب فقط با انتخاب صریح شما قابل بررسی‌اند.")
+                    Text(stringResource(R.string.mt5_import_close_event, notification.symbol, notification.price?.let(::formatTradePrice) ?: stringResource(R.string.mt5_not_recorded)))
+                    Text(stringResource(R.string.mt5_account_reference, notification.accountTicket, notification.referenceTicket))
+                    Text(stringResource(R.string.mt5_account_scope_warning))
                     if (candidates.isEmpty()) {
-                        Text("معامله باز سازگار با نماد، حساب، زمان و حجم کامل پیدا نشد. رویداد را در صف نگه دارید یا اطلاعات معامله را بررسی کنید.")
+                        Text(stringResource(R.string.mt5_no_close_candidate))
                     } else {
-                        Text("معامله‌ای را که این اعلان می‌بندد انتخاب کنید:")
+                        Text(stringResource(R.string.mt5_choose_close_candidate))
                         candidates.forEach { trade ->
                             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                                 RadioButton(
@@ -103,14 +100,14 @@ internal fun Mt5NotificationDialogHost(
                                     modifier = Modifier.testTag("mt5_close_candidate_" + trade.id),
                                 )
                                 val accountLabel = trade.mt5AccountTicket?.let {
-                                    "حساب MT5 ••••${it.takeLast(4)}"
-                                } ?: "معامله دستی/قدیمی؛ حساب MT5 پیوند نشده"
+                                    stringResource(R.string.mt5_masked_account, it.takeLast(4))
+                                } ?: stringResource(R.string.mt5_unlinked_trade)
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(
-                                        "${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"} • ورود ${formatTradePrice(trade.entryPrice)} • حجم ${trade.volume?.let(::formatTradePrice) ?: "—"}",
+                                        stringResource(R.string.mt5_close_candidate_details, stringResource(if (trade.direction == TradeDirection.BUY) R.string.mt5_side_buy else R.string.mt5_side_sell), formatTradePrice(trade.entryPrice), trade.volume?.let(::formatTradePrice) ?: "—"),
                                     )
                                     Text(
-                                        "حساب ژورنال: ${trade.accountAlias?.takeIf(String::isNotBlank) ?: "مشخص‌نشده"}",
+                                        stringResource(R.string.mt5_journal_account, trade.accountAlias?.takeIf(String::isNotBlank) ?: stringResource(R.string.mt5_unknown_account)),
                                     )
                                     Text(accountLabel)
                                 }
@@ -129,9 +126,9 @@ internal fun Mt5NotificationDialogHost(
                     onClick = {
                         selectedTradeId?.let { onConfirmImportClose(notification, it) }
                     },
-                ) { Text("تأیید خروج") }
+                ) { Text(stringResource(R.string.mt5_confirm_exit)) }
             },
-            dismissButton = { TextButton(onClick = onDismissImportClose) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = onDismissImportClose) { Text(stringResource(R.string.mt5_cancel)) } },
         )
     }
 }

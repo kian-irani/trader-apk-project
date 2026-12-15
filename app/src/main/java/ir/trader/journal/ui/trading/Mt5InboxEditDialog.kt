@@ -106,22 +106,23 @@ internal fun Mt5InboxEditDialog(
     var takeProfit by remember(initial) { mutableStateOf(initial.takeProfit?.toString().orEmpty()) }
     var profit by remember(initial) { mutableStateOf(initial.profit?.toString().orEmpty()) }
     var error by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("اصلاح اعلان MT5") },
+        title = { Text(stringResource(R.string.mt5_edit_dialog_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("trade_form_scroll"), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                OutlinedTextField(symbol, { symbol = it.uppercase().take(16); error = null }, label = { Text("نماد") }, singleLine = true)
+                OutlinedTextField(symbol, { symbol = it.uppercase().take(16); error = null }, label = { Text(stringResource(R.string.mt5_symbol_label)) }, singleLine = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    FilterChip(selected = side == Mt5TradeSide.BUY, onClick = { side = Mt5TradeSide.BUY }, label = { Text("خرید") })
-                    FilterChip(selected = side == Mt5TradeSide.SELL, onClick = { side = Mt5TradeSide.SELL }, label = { Text("فروش") })
+                    FilterChip(selected = side == Mt5TradeSide.BUY, onClick = { side = Mt5TradeSide.BUY }, label = { Text(stringResource(R.string.mt5_side_buy)) })
+                    FilterChip(selected = side == Mt5TradeSide.SELL, onClick = { side = Mt5TradeSide.SELL }, label = { Text(stringResource(R.string.mt5_side_sell)) })
                 }
-                OutlinedTextField(volume, { volume = it; error = null }, label = { Text("حجم") }, singleLine = true)
-                OutlinedTextField(price, { price = it; error = null }, label = { Text("قیمت") }, singleLine = true)
-                OutlinedTextField(stopLoss, { stopLoss = it; error = null }, label = { Text("حد ضرر") }, singleLine = true)
-                OutlinedTextField(takeProfit, { takeProfit = it; error = null }, label = { Text("حد سود") }, singleLine = true)
-                OutlinedTextField(profit, { profit = it; error = null }, label = { Text("سود/زیان (اختیاری)") }, singleLine = true)
+                OutlinedTextField(volume, { volume = it; error = null }, label = { Text(stringResource(R.string.mt5_volume_label)) }, singleLine = true)
+                OutlinedTextField(price, { price = it; error = null }, label = { Text(stringResource(R.string.mt5_price_label)) }, singleLine = true)
+                OutlinedTextField(stopLoss, { stopLoss = it; error = null }, label = { Text(stringResource(R.string.mt5_stop_loss_label)) }, singleLine = true)
+                OutlinedTextField(takeProfit, { takeProfit = it; error = null }, label = { Text(stringResource(R.string.mt5_take_profit_label)) }, singleLine = true)
+                OutlinedTextField(profit, { profit = it; error = null }, label = { Text(stringResource(R.string.mt5_profit_loss_optional_label)) }, singleLine = true)
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             }
         },
@@ -133,13 +134,13 @@ internal fun Mt5InboxEditDialog(
                     val parsedSl = stopLoss.takeIf(String::isNotBlank)?.toDoubleOrNull()
                     val parsedTp = takeProfit.takeIf(String::isNotBlank)?.toDoubleOrNull()
                     val parsedProfit = profit.takeIf(String::isNotBlank)?.toDoubleOrNull()
-                    require(symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) { "نماد معتبر نیست." }
-                    require(parsedVolume != null && parsedVolume.isFinite() && parsedVolume > 0.0) { "حجم معتبر نیست." }
-                    require(price.isBlank() || (parsedPrice != null && parsedPrice.isFinite() && parsedPrice > 0.0)) { "قیمت معتبر نیست." }
-                    require(initial.eventKind != Mt5EventKind.DEAL || parsedPrice != null) { "برای Deal قیمت معتبر لازم است." }
-                    require(stopLoss.isBlank() || (parsedSl != null && parsedSl.isFinite() && parsedSl > 0.0)) { "حد ضرر معتبر نیست." }
-                    require(takeProfit.isBlank() || (parsedTp != null && parsedTp.isFinite() && parsedTp > 0.0)) { "حد سود معتبر نیست." }
-                    require(profit.isBlank() || (parsedProfit != null && parsedProfit.isFinite())) { "سود/زیان معتبر نیست." }
+                    require(symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) { context.getString(R.string.mt5_invalid_symbol) }
+                    require(parsedVolume != null && parsedVolume.isFinite() && parsedVolume > 0.0) { context.getString(R.string.mt5_invalid_volume) }
+                    require(price.isBlank() || (parsedPrice != null && parsedPrice.isFinite() && parsedPrice > 0.0)) { context.getString(R.string.mt5_invalid_price) }
+                    require(initial.eventKind != Mt5EventKind.DEAL || parsedPrice != null) { context.getString(R.string.mt5_deal_price_required) }
+                    require(stopLoss.isBlank() || (parsedSl != null && parsedSl.isFinite() && parsedSl > 0.0)) { context.getString(R.string.mt5_invalid_stop_loss) }
+                    require(takeProfit.isBlank() || (parsedTp != null && parsedTp.isFinite() && parsedTp > 0.0)) { context.getString(R.string.mt5_invalid_take_profit) }
+                    require(profit.isBlank() || (parsedProfit != null && parsedProfit.isFinite())) { context.getString(R.string.mt5_invalid_profit_loss) }
                     onSave(
                         Mt5NotificationEvent(
                             accountTicket = initial.accountTicket,
@@ -157,10 +158,10 @@ internal fun Mt5InboxEditDialog(
                         ),
                     )
                 } catch (failure: IllegalArgumentException) {
-                    error = failure.message ?: "اطلاعات اعلان معتبر نیست."
+                    error = failure.message ?: context.getString(R.string.mt5_invalid_notification)
                 }
-            }) { Text("ذخیره اصلاحات") }
+            }) { Text(stringResource(R.string.mt5_save_corrections)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.mt5_cancel)) } },
     )
 }

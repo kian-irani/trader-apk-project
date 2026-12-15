@@ -1084,4 +1084,46 @@
     <string name="planner_template_save_failed">Could not save the template.</string>
     <string name="planner_template_save_button">Save</string>
 
+
+    <!-- MT5 notification edit and confirmation dialogs -->
+    <string name="mt5_edit_dialog_title">Edit MT5 notification</string>
+    <string name="mt5_symbol_label">Symbol</string>
+    <string name="mt5_side_buy">Buy</string>
+    <string name="mt5_side_sell">Sell</string>
+    <string name="mt5_volume_label">Volume</string>
+    <string name="mt5_price_label">Price</string>
+    <string name="mt5_stop_loss_label">Stop loss</string>
+    <string name="mt5_take_profit_label">Take profit</string>
+    <string name="mt5_profit_loss_optional_label">Profit/loss (optional)</string>
+    <string name="mt5_invalid_symbol">The symbol is not valid.</string>
+    <string name="mt5_invalid_volume">The volume is not valid.</string>
+    <string name="mt5_invalid_price">The price is not valid.</string>
+    <string name="mt5_deal_price_required">A valid price is required for a Deal event.</string>
+    <string name="mt5_invalid_stop_loss">The stop loss is not valid.</string>
+    <string name="mt5_invalid_take_profit">The take profit is not valid.</string>
+    <string name="mt5_invalid_profit_loss">The profit/loss value is not valid.</string>
+    <string name="mt5_invalid_notification">The notification details are not valid.</string>
+    <string name="mt5_save_corrections">Save corrections</string>
+    <string name="mt5_cancel">Cancel</string>
+    <string name="mt5_clear_history_title">Clear notification history</string>
+    <string name="mt5_clear_history_warning">Only reviewed events will be removed. Pending notifications will remain.</string>
+    <string name="mt5_clear_history_action">Clear history</string>
+    <string name="mt5_import_open_title">Add as an open trade</string>
+    <string name="mt5_no_price">No price</string>
+    <string name="mt5_import_open_details">%1$s • %2$s\nEntry price: %3$s\nVolume: %4$s\nThis event will be added as a new trade only after you confirm.</string>
+    <string name="mt5_confirm_import">Confirm and add</string>
+    <string name="mt5_import_close_title">Add an exit to an existing trade</string>
+    <string name="mt5_not_recorded">Not recorded</string>
+    <string name="mt5_import_close_event">Event: %1$s • Price: %2$s</string>
+    <string name="mt5_account_reference">MT5 account: %1$s • Reference ticket: %2$s</string>
+    <string name="mt5_account_scope_warning">Trades linked to another account are hidden. Manual or legacy trades without an account link are considered only after your explicit selection.</string>
+    <string name="mt5_no_close_candidate">No open trade matches the symbol, account, time and full volume. Keep the event in the inbox or review the trade details.</string>
+    <string name="mt5_choose_close_candidate">Choose the trade that this notification closes:</string>
+    <string name="mt5_masked_account">MT5 account ••••%1$s</string>
+    <string name="mt5_unlinked_trade">Manual or legacy trade; no MT5 account is linked</string>
+    <string name="mt5_close_candidate_details">%1$s • Entry: %2$s • Volume: %3$s</string>
+    <string name="mt5_journal_account">Journal account: %1$s</string>
+    <string name="mt5_unknown_account">Unknown</string>
+    <string name="mt5_confirm_exit">Confirm exit</string>
+
 </resources>
