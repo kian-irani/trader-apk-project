@@ -2,7 +2,7 @@
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v15 · full-app backup codec v12.
 Room artifact: generated snapshots 1..15 are committed by KSP autorecord; Room v15 matches the source schema.
-CI: Android Debug + Room schema و Safe topic branch cleanup روی main سبز هستند؛ host/state/callback و docs-sync نیز در Fast Gate تأیید شده‌اند.
+CI: آخرین main هنوز در docs showcase validator قرمز است؛ دو marker ثابت Trade Edit از READMEهای دوزبانه حذف شده بودند و در حال بازگردانی‌اند. تست Gradle روی SHA Personal هنوز اجرا نشده است.
 GitHub Settings: active branch protection cannot be verified through the integration; see Needs-User and REPO-STATE report.
 
 ## Milestone states
