@@ -155,7 +155,7 @@ internal fun TradeHistorySection(
                     )
                 }
                 items(closedTrades, key = { "closed-${it.id}" }) { trade ->
-                    TradeHistoryCard(trade, setups, onReview, onEdit, onDelete)
+                    TradeHistoryCard(trade, setups, onReview, onEdit, onDelete, onManualMark)
                 }
             }
         }
