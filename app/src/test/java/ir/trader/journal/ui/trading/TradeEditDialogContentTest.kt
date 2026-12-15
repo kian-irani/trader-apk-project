@@ -431,21 +431,25 @@ class TradeEditDialogContentTest {
         val openTrade = openTradeWithManualMark
         val closed = closedTrade
         compose.setContent {
-            TraderJournalTheme {
-                TradingScreen(
-                    trades = listOf(openTrade, closed),
-                    primarySymbol = "XAUUSD",
-                    isLoading = false,
-                    onSaveTrade = {},
-                    onDeleteTrade = {},
-                    observeTradeEditHistory = { kotlinx.coroutines.flow.flowOf(history) },
-                    onEditClosedTrade = { _, _ -> TradeEditResult.NoChange },
-                    onSetManualMark = { _, price ->
-                        ManualMarkResult.Applied(
-                            openTrade.copy(manualMarkPrice = price, manualMarkAtEpochMillis = 5_000L),
-                        )
-                    },
-                )
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.activity.compose.LocalActivityResultRegistryOwner provides compose.activity,
+            ) {
+                TraderJournalTheme {
+                    TradingScreen(
+                        trades = listOf(openTrade, closed),
+                        primarySymbol = "XAUUSD",
+                        isLoading = false,
+                        onSaveTrade = {},
+                        onDeleteTrade = {},
+                        observeTradeEditHistory = { kotlinx.coroutines.flow.flowOf(history) },
+                        onEditClosedTrade = { _, _ -> TradeEditResult.NoChange },
+                        onSetManualMark = { _, price ->
+                            ManualMarkResult.Applied(
+                                openTrade.copy(manualMarkPrice = price, manualMarkAtEpochMillis = 5_000L),
+                            )
+                        },
+                    )
+                }
             }
         }
 
