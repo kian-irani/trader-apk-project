@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: RESCUE-5.1 / Trade Edit Slice C — extract stateless history, manual-price and clear-dialog content with injected state/callbacks; then add direct setContent Compose tests for all three dialog IDs before host wiring.
+Next action: RESCUE-5.2 / Trade Edit Slice C — add direct setContent Compose tests for history, manual-price and clear content, independent of TradingScreen; then implement RESCUE-5.3 host/state unit tests.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -20,7 +20,7 @@ Next action: RESCUE-5.1 / Trade Edit Slice C — extract stateless history, manu
 - [x] RESCUE-4.1: بازبینی همهٔ ۶۶ شاخهٔ non-main و ثبت شواهد C0–C4 در `docs/reports/BRANCH-REVIEW.md`؛ نتیجه C1=32، C2=6، C4=28، C0/C3=0. هیچ شاخه‌ای کورکورانه port نشد.
 - [x] RESCUE-4.2: وضعیت پس از حذف بررسی شد: فقط `main` باقی است، manifest کاملاً comment-only است، `.github/dependabot.yml` وجود ندارد، هیچ PR بازی باقی نمانده و safe reference-cleanup workflow روی SHA دقیق با `0 deleted / 1 preserved (main)` موفق شد؛ هیچ ref/tag دستی ساخته یا حذف نشد. وضعیت کامل و شواهد در `docs/reports/REPO-STATE-2026-12-15.md` است.
 - [x] RESCUE-4.3: factual documentation was reconciled with current Room/backup source and MT5 code; D14/D15 were restored in DECISIONS and the completed D15 handoff was reflected in REPO-SETTINGS. Room v15, backup codec v12 with backward decode v1–v11, exact account+source-ticket matching, full-volume DEAL auto-apply, before/after audit/Undo and explicit profile confirmation before sizing are documented.
-- [ ] RESCUE-5.1: استخراج محتوای stateless برای دیالوگ‌های تاریخچه و ثبت قیمت دستی؛ state و callback از میزبان تزریق شوند.
+- [x] RESCUE-5.1: محتوای stateless و مستقل از persistence برای فرم و تاریخچهٔ ویرایش معاملهٔ بسته، ثبت قیمت دستی و action پاک‌سازی استخراج شد؛ state و callbackها از طریق immutable state/callback objects تزریق می‌شوند؛ JVM regression نگاشت فیلدهای تاریخچه و timezone formatter در Fast Gate سبز است.
 - [ ] RESCUE-5.2: Compose tests هر محتوای Dialog با `composeTestRule.setContent` مستقل از TradingScreen؛ هر سه شناسه history/price/clear بررسی شوند.
 - [ ] RESCUE-5.3: unit tests منطق state/host و فهرست callbackها؛ هیچ assertion از Fast Gate ضعیف یا حذف نشود.
 - [ ] RESCUE-5.4: اتصال Dialogهای آزموده‌شده به TradingScreen؛ سپس Fast Gate روی exact main commit.

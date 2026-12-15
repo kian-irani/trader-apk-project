@@ -1,6 +1,6 @@
 # فهرست قابلیت‌ها — وضعیت Native
 
-> بازبینی: 2026-12-14  
+> بازبینی: 2026-12-15  
 > این سند بین قابلیت ادغام‌شده، پذیرش باز و برنامه‌ریزی‌شده تمایز می‌گذارد. وجود کد به‌تنهایی اثبات کیفیت یا تکمیل محصول نیست.
 
 ## راهنمای وضعیت
@@ -51,7 +51,7 @@
 
 | قابلیت | وضعیت | توضیح |
 |---|---|---|
-| Manual trade journal | Integrated; UX QA open | CRUD محلی و فیلدهای معامله |
+| Manual trade journal | Integrated; UX QA open | CRUD محلی و فیلدهای معامله |\n| Trade edit dialog content | Partial; stateless Slice C foundations extracted | محتوای مستقل فرم/تاریخچهٔ ویرایش معاملهٔ بسته و ثبت قیمت دستی/پاک‌سازی با state/callback تزریقی؛ direct Compose tests و اتصال به TradingScreen هنوز انجام نشده‌اند |
 | Trade photo attachments | Integrated; device QA open | Android Photo Picker؛ ذخیره JPEG در app-private storage با حداکثر ۱۶۰۰px و ۲۰ تصویر برای هر معامله؛ metadata و فایل‌ها از full-app backup خارج‌اند؛ حذف و پاک‌سازی orphan تست شده‌اند |
 | Trade checklist | Integrated; QA open | چک‌لیست پایدار |
 | Risk / R metrics | Integrated; correctness QA open | محاسبات R و اعتبارسنجی جهت SL/TP؛ advisory volume preview فقط با دو profile کامل و منطبق و entry/stop معتبر؛ volume دستی خودکار تغییر نمی‌کند |
