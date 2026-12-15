@@ -6,3 +6,4 @@
 - Full-app Backup/Restore now uses paired English/Persian resources for passphrase guidance, validation, file errors, preview, restore warnings and confirmation, with English-locale Compose regression coverage.
 - Onboarding and Settings now use paired English/Persian resources for progress, settings controls, bilingual module search, MT5 consent and Permission Center, with English-locale Compose regression coverage.
 - Planner and Daily Checklist screens now use paired English/Persian resources for summaries, task states, loading and empty states, with English-locale Compose regression coverage.
+- Planner task editing and template generation dialogs now use paired English/Persian resources for form fields, validation, preview, conflicts, and destructive confirmations, with an English-locale Compose regression added.
