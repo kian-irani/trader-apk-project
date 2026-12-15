@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: UI-I18N — migrate the remaining Personal/Finance, Reports, Backup/Restore, Onboarding/Settings, Planner/Checklist and Trading/MT5 UI strings; then scan the complete Native UI tree and remove the gate's --paths restriction.
+Next action: UI-I18N — migrate Reports strings and verify English/Persian report states, followed by Backup/Restore, Onboarding/Settings, Planner/Checklist and Trading/MT5 dialogs.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -26,7 +26,7 @@ Next action: UI-I18N — migrate the remaining Personal/Finance, Reports, Backup
 - [x] RESCUE-5.4: اتصال host/dialogهای closed-edit و manual-mark به TradingScreen؛ وضعیت و callbackها مستقل از Dialog window تست شدند؛ Android Debug + Room schema روی exact main commit سبز است. بررسی Dialog-window از Fast Gate خارج و فقط در صورت نیاز در Heavy انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
-**وضعیت: In Progress — Navigation، Wellness و Life ادغام شده‌اند؛ سایر صفحه‌ها باز هستند.**
+**وضعیت: In Progress — Navigation، Wellness، Life، Today/Dashboard و Personal/Finance مهاجرت و تست شده‌اند؛ Reports و صفحه‌های بعدی باز هستند.**
 
 - [x] جایگزینی labelهای مقصدها با @StringRes و stringResource؛ آیکون‌ها مستقل از متن باشند.
 - [x] انتقال عنوان بالای اپ، Back/Settings، labelهای ورودی Today و خطای قالب گم‌شده به منابع جفت‌شده values/strings.xml و values-fa/strings.xml.
@@ -35,9 +35,15 @@ Next action: UI-I18N — migrate the remaining Personal/Finance, Reports, Backup
 - [x] حذف متن Placeholder قدیمی و بلااستفادهٔ مقصدها که با وضعیت Native فعلی تعارض داشت.
 - [x] اعمال settings.localeTag روی Android Configuration/LocalContext و هم‌زمانی زبان متن با RTL/LTR؛ تست resolve واقعی رشتهٔ Today در en و fa و حفظ fontScale/ابعاد پنجره.
 - [x] افزودن کنترل برابری کلیدهای English/Persian و اسکنر Kotlin برای string literal فارسی/عربی، از جمله raw string و Unicode escape؛ تست کامنت، char literal و escape.
-- [x] اتصال اسکنر و تست policy به validate-native-quality.py؛ scope اکنون Navigation، Wellness و Life است؛ هر feature پس از مهاجرت و تست به scope اضافه می‌شود.
+- [x] اتصال اسکنر و تست policy به validate-native-quality.py؛ scope اکنون Navigation، Wellness، Life و Personal/Finance است؛ feature بعدی پس از مهاجرت و تست به scope اضافه می‌شود.
 - [ ] گسترش اسکنر به تمام app/src/main/java/ir/trader/journal/ui/**/*.kt و رسیدن به صفر literal فارسی/عربی؛ حذف --paths از gate نهایی.
-- [ ] مهاجرت صفحه‌ها به ترتیب: Today/Dashboard، Personal/Finance، Reports، Backup/Restore، Onboarding/Settings، Planner/Checklist و سپس Trading/MT5 dialogs.
+- [x] مهاجرت Today/Dashboard به منابع جفت‌شده و پوشش تست locale.
+- [x] مهاجرت Personal/Finance به منابع جفت‌شده، انتقال متن‌های validation/error/empty/loading و تست Compose برای locale انگلیسی و فارسی.
+- [ ] مهاجرت Reports (Life/Wellness/Finance) به منابع جفت‌شده و تست locale.
+- [ ] مهاجرت Backup/Restore.
+- [ ] مهاجرت Onboarding/Settings.
+- [ ] مهاجرت Planner/Checklist.
+- [ ] مهاجرت Trading/MT5 dialogs.
 - [ ] برای هر صفحه: متن عادی، placeholder، validation/error، empty/loading/permission state، accessibility description و محتوای dialog را استخراج کن؛ interpolation و %1$s/%1$d در دو locale یکسان بماند.
 - [ ] تاریخ/عدد/ارز/جهت متن از locale و LTR/RTL پیروی کند؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
