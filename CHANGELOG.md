@@ -4,3 +4,4 @@
 - Personal and Finance screens now use paired English/Persian Android string resources for labels, forms, validation and empty/loading states, with Compose locale regression coverage.
 - Life, wellness and finance reports now use paired English/Persian resources for sections, empty/loading states, recorded-data explanations and currency-isolated metrics, with English-locale Compose regression coverage.
 - Full-app Backup/Restore now uses paired English/Persian resources for passphrase guidance, validation, file errors, preview, restore warnings and confirmation, with English-locale Compose regression coverage.
+- Onboarding and Settings now use paired English/Persian resources for progress, settings controls, bilingual module search, MT5 consent and Permission Center, with English-locale Compose regression coverage.
