@@ -99,6 +99,7 @@ private fun SessionRow(status: SessionStatus) {
     )
     val stateLabel = stringResource(if (status.isOpen) R.string.session_open else R.string.session_closed)
     val time = status.localNow.format(sessionTimeFormat)
+    val accessibilitySeparator = stringResource(R.string.trading_accessibility_separator)
     val countdown = status.untilNextChange
     val next = if (countdown == null) {
         null
@@ -110,7 +111,7 @@ private fun SessionRow(status: SessionStatus) {
         Modifier.fillMaxWidth()
             .testTag(SessionClockTags.row(status.session.id))
             .semantics(mergeDescendants = true) {
-                contentDescription = listOfNotNull(name, time, stateLabel, next).joinToString(stringResource(R.string.trading_accessibility_separator))
+                contentDescription = listOfNotNull(name, time, stateLabel, next).joinToString(accessibilitySeparator)
             },
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
