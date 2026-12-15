@@ -7,11 +7,17 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.junit4.createComposeRule
 import ir.trader.journal.R
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeEditField
+import ir.trader.journal.domain.trading.FieldPatch
+import ir.trader.journal.domain.trading.ManualMarkResult
+import ir.trader.journal.domain.trading.TradeEdit
+import ir.trader.journal.domain.trading.TradeEditResult
+import ir.trader.journal.domain.trading.TradeManualMark
 import ir.trader.journal.domain.trading.TradeEditRecord
 import ir.trader.journal.domain.trading.TradeFieldChange
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -320,6 +326,103 @@ class TradeEditDialogContentTest {
         callbacks.onDismiss()
 
         assertEquals(listOf("price:102.5", "save", "clear", "dismiss"), events)
+    }
+
+
+    @Test
+    fun statefulClosedEditHostValidatesAndDispatchesRepositoryEdit() {
+        var savedEdit: TradeEdit? = null
+        var dismissed = false
+        val target = TradeEditDialogHostState().showClosedTrade(closedTrade).activeTarget
+
+        compose.setContent {
+            TraderJournalTheme {
+                TradeEditDialogHost(
+                    target = target,
+                    observeEditHistory = { kotlinx.coroutines.flow.flowOf(history) },
+                    localeTag = "en-US",
+                    timezoneId = "UTC",
+                    onDismiss = { dismissed = true },
+                    onEditClosedTrade = { _, edit ->
+                        savedEdit = edit
+                        TradeEditResult.Applied(closedTrade, history.single(), emptySet())
+                    },
+                    onSetManualMark = { _, _ ->
+                        ManualMarkResult.Rejected(ir.trader.journal.domain.trading.ManualMarkError.TRADE_NOT_FOUND)
+                    },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_closed_edit_entry").performTextReplacement("101")
+        compose.onNodeWithTag("trade_closed_edit_save").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.runOnIdle {
+            assertEquals(FieldPatch.Set(101.0), savedEdit?.entryPrice)
+            assertTrue(!dismissed)
+        }
+        compose.onNodeWithTag("trade_closed_edit_save").performScrollTo().performClick()
+        compose.runOnIdle { assertTrue(dismissed) }
+    }
+
+    @Test
+    fun statefulManualMarkHostDispatchesUserEnteredPrice() {
+        var savedPrice: Double? = null
+        val target = TradeEditDialogHostState().showManualMark(openTradeWithManualMark).activeTarget
+
+        compose.setContent {
+            TraderJournalTheme {
+                TradeEditDialogHost(
+                    target = target,
+                    observeEditHistory = { kotlinx.coroutines.flow.flowOf(emptyList()) },
+                    localeTag = "en-US",
+                    timezoneId = "UTC",
+                    onDismiss = {},
+                    onEditClosedTrade = { _, _ -> TradeEditResult.NoChange },
+                    onSetManualMark = { _, price ->
+                        savedPrice = price
+                        ManualMarkResult.Applied(
+                            openTradeWithManualMark.copy(manualMarkPrice = price, manualMarkAtEpochMillis = 4_000L),
+                        )
+                    },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_manual_mark_price").performTextReplacement("102.75")
+        compose.onNodeWithTag("trade_manual_mark_save").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(102.75, savedPrice!!, 0.0) }
+    }
+
+    @Test
+    fun statefulManualMarkHostDispatchesClearAsNull() {
+        var wasCalled = false
+        var clearedPrice: Double? = 1.0
+        val target = TradeEditDialogHostState().showManualMark(openTradeWithManualMark).activeTarget
+
+        compose.setContent {
+            TraderJournalTheme {
+                TradeEditDialogHost(
+                    target = target,
+                    observeEditHistory = { kotlinx.coroutines.flow.flowOf(emptyList()) },
+                    localeTag = "en-US",
+                    timezoneId = "UTC",
+                    onDismiss = {},
+                    onEditClosedTrade = { _, _ -> TradeEditResult.NoChange },
+                    onSetManualMark = { _, price ->
+                        wasCalled = true
+                        clearedPrice = price
+                        ManualMarkResult.Applied(TradeManualMark.clear(openTradeWithManualMark))
+                    },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_manual_mark_clear").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertTrue(wasCalled)
+            assertEquals(null, clearedPrice)
+        }
     }
 
 }
