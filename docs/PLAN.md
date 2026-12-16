@@ -54,9 +54,10 @@ Next action: UI-I18N — run the Heavy Compose regressions for Planner/Checklist
 - [x] تاریخ/زمان جلسهٔ فعال Workout، Focus، Hydration و Nutrition از locale فعال تنظیمات پیروی می‌کند؛ regressionهای fa/en برای timestampهای Wellness اضافه شدند.
 - [x] ردیف نوع وعده و زمان Nutrition از resource جفت‌شده استفاده می‌کند و آخرین فراخوانی DateFormatter بدون locale صریح حذف شد.
 - [x] قالب‌بندی زمان‌های نمایشی Planner، Daily Checklist و Today با locale فعال؛ ورودی TaskEditor با formatter اصلی HH:mm لاتین حفظ شد؛ تست JVM formatter در Fast Gate اجرا و PASS شد؛ regressionهای Compose fa/en اضافه و compile شدند.
-- [ ] اجرای Compose regressionهای fa/en برای Planner/Checklist/Today، SessionClock و DailyTimeline در Heavy؛ Fast Gate این کلاس‌ها را اجرا نمی‌کند.
+- [x] ساعتِ فهرست یادآورها با locale فعال قالب‌بندی می‌شود؛ ورودی و parsing ساعت یادآور همچنان HH:mm لاتین است؛ regressionهای Compose fa/en اضافه و compile شدند.
+- [ ] اجرای Compose regressionهای fa/en برای Planner/Checklist/Today، SessionClock، DailyTimeline و ReminderSection در Heavy؛ Fast Gate این کلاس‌ها را اجرا نمی‌کند.
 - [ ] برای هر صفحه: متن عادی، placeholder، validation/error، empty/loading/permission state، accessibility description و محتوای dialog را استخراج کن؛ interpolation و %1$s/%1$d در دو locale یکسان بماند.
-- [ ] تاریخ/عدد/ارز/جهت متن از locale و LTR/RTL پیروی کند؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
+- [ ] تاریخ/عدد/ارز/جهت متن از locale و LTR/RTL پیروی کند؛ محور ساعت heatmap گزارش و ساعت در اعلان دسترس‌پذیری نیز محلی شود؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
 
 ## 2. O4 — Tablet, Foldable و adaptive navigation
