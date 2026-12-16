@@ -839,10 +839,10 @@
     <string name="report_positive_habit_logs">ثبت‌های مثبت عادت در ۳۰ روز</string>
     <string name="report_habit_record_disclaimer">ثبت مثبت عادت الزاماً به معنی رسیدن به هدف روزانه نیست؛ فقط تعداد رکوردهای دارای مقدار بیشتر از صفر نمایش داده می‌شود.</string>
     <string name="report_completed_workouts">جلسه‌های تمرین تکمیل‌شده</string>
-    <string name="report_completed_count_of_total">%1$d از %2$d</string>
+    <string name="report_completed_count_of_total">%1$s از %2$s</string>
     <string name="report_recorded_workout_time">زمان تمرین ثبت‌شده</string>
     <string name="report_hydration_recorded">آب و نوشیدنی ثبت‌شده</string>
-    <string name="report_hydration_milliliters">%1$d میلی‌لیتر</string>
+    <string name="report_hydration_milliliters">%1$s میلی‌لیتر</string>
     <string name="report_recorded_meals">وعده‌های ثبت‌شده</string>
     <string name="report_recorded_calories">کالری ثبت‌شده</string>
     <string name="report_calories_kcal">%1$s کیلوکالری</string>
@@ -854,9 +854,9 @@
     <string name="report_finance_income">درآمد</string>
     <string name="report_finance_expense">هزینه</string>
     <string name="report_finance_net">خالص</string>
-    <string name="report_finance_transaction_count">تعداد تراکنش: %1$d</string>
-    <string name="report_duration_minutes">%1$d دقیقه</string>
-    <string name="report_duration_hours_minutes">%1$d ساعت و %2$d دقیقه</string>
+    <string name="report_finance_transaction_count">تعداد تراکنش: %1$s</string>
+    <string name="report_duration_minutes">%1$s دقیقه</string>
+    <string name="report_duration_hours_minutes">%1$s ساعت و %2$s دقیقه</string>
 
 
     <!-- Full-app backup and restore -->

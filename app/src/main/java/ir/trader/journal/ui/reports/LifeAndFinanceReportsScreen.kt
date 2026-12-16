@@ -209,7 +209,7 @@ private fun LifeReportContent(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         if (showSleep) {
-            MetricCard(stringResource(R.string.report_average_sleep), averageSleepMinutes?.let { formatDuration(it.toLong()) } ?: stringResource(R.string.report_no_recorded_data))
+            MetricCard(stringResource(R.string.report_average_sleep), averageSleepMinutes?.let { formatDuration(it.toLong(), localeTag) } ?: stringResource(R.string.report_no_recorded_data))
             MetricCard(stringResource(R.string.report_recorded_nights), formatReportNumber(sleepCount, localeTag))
         }
         if (showHabits) {
@@ -240,15 +240,15 @@ private fun WellnessReportContent(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         if (showFitness) {
-            MetricCard(stringResource(R.string.report_completed_workouts), stringResource(R.string.report_completed_count_of_total, completedWorkouts, workoutCount))
-            MetricCard(stringResource(R.string.report_recorded_workout_time), formatDuration(workoutMinutes))
-            MetricCard(stringResource(R.string.report_hydration_recorded), stringResource(R.string.report_hydration_milliliters, hydrationMl))
-            MetricCard(stringResource(R.string.report_recorded_meals), nutritionCount.toString())
+            MetricCard(stringResource(R.string.report_completed_workouts), stringResource(R.string.report_completed_count_of_total, formatReportNumber(completedWorkouts, localeTag), formatReportNumber(workoutCount, localeTag)))
+            MetricCard(stringResource(R.string.report_recorded_workout_time), formatDuration(workoutMinutes, localeTag))
+            MetricCard(stringResource(R.string.report_hydration_recorded), stringResource(R.string.report_hydration_milliliters, formatReportNumber(hydrationMl, localeTag)))
+            MetricCard(stringResource(R.string.report_recorded_meals), formatReportNumber(nutritionCount, localeTag))
             MetricCard(stringResource(R.string.report_recorded_calories), calories?.let { stringResource(R.string.report_calories_kcal, formatReportNumber(it, localeTag)) } ?: stringResource(R.string.report_no_recorded_data))
         }
         if (showStudy) {
-            MetricCard(stringResource(R.string.report_focus_sessions), focusCount.toString())
-            MetricCard(stringResource(R.string.report_recorded_focus_time), formatDuration(focusMinutes))
+            MetricCard(stringResource(R.string.report_focus_sessions), formatReportNumber(focusCount, localeTag))
+            MetricCard(stringResource(R.string.report_recorded_focus_time), formatDuration(focusMinutes, localeTag))
         }
     }
 }
@@ -277,7 +277,7 @@ private fun FinanceReportContent(byCurrency: Map<String, List<FinanceTransaction
                     FinanceValue(stringResource(R.string.report_finance_income), income, localeTag)
                     FinanceValue(stringResource(R.string.report_finance_expense), expense, localeTag)
                     FinanceValue(stringResource(R.string.report_finance_net), income - expense, localeTag)
-                    Text(stringResource(R.string.report_finance_transaction_count, rows.size), style = MaterialTheme.typography.labelSmall,
+                    Text(stringResource(R.string.report_finance_transaction_count, formatReportNumber(rows.size, localeTag)), style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -302,10 +302,18 @@ private fun MetricCard(label: String, value: String) {
 }
 
 @Composable
-private fun formatDuration(minutes: Long): String {
+private fun formatDuration(minutes: Long, localeTag: String): String {
     val safeMinutes = minutes.coerceAtLeast(0L)
     val hours = safeMinutes / 60L
     val remainder = safeMinutes % 60L
-    return if (hours == 0L) stringResource(R.string.report_duration_minutes, remainder) else stringResource(R.string.report_duration_hours_minutes, hours, remainder)
+    return if (hours == 0L) {
+        stringResource(R.string.report_duration_minutes, formatReportNumber(remainder, localeTag))
+    } else {
+        stringResource(
+            R.string.report_duration_hours_minutes,
+            formatReportNumber(hours, localeTag),
+            formatReportNumber(remainder, localeTag),
+        )
+    }
 }
 

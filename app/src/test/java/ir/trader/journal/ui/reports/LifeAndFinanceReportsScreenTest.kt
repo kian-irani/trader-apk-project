@@ -147,9 +147,22 @@ class LifeAndFinanceReportsScreenTest {
                         dateEpochDay = today.toEpochDay(),
                         value = 1.0,
                     )),
-                    workoutSessions = emptyList(),
-                    hydrationEntries = emptyList(),
-                    nutritionEntries = emptyList(),
+                    workoutSessions = listOf(
+                        WorkoutSession(
+                            title = "تمرین",
+                            startedAtEpochMillis = now - 60_000L,
+                            endedAtEpochMillis = now,
+                        ),
+                    ),
+                    hydrationEntries = listOf(HydrationEntry(consumedAtEpochMillis = now, amountMl = 250)),
+                    nutritionEntries = listOf(
+                        NutritionEntry(
+                            consumedAtEpochMillis = now,
+                            mealType = "lunch",
+                            description = "وعده",
+                            caloriesKcal = 180.5,
+                        ),
+                    ),
                     focusSessions = listOf(
                         FocusSession(subject = "مطالعه", startedAtEpochMillis = now),
                     ),
@@ -165,6 +178,12 @@ class LifeAndFinanceReportsScreenTest {
         assertEquals(0, compose.onAllNodesWithTag("life_report_empty").fetchSemanticsNodes().size)
 
         compose.onNodeWithTag("reports_section_wellness").performClick()
+        compose.onNodeWithText("جلسه‌های تمرین تکمیل‌شده").assertIsDisplayed()
+        compose.onNodeWithText("۱ از ۱").fetchSemanticsNode()
+        compose.onNodeWithText("۲۵۰ میلی‌لیتر").fetchSemanticsNode()
+        compose.onNodeWithText("وعده‌های ثبت‌شده").assertIsDisplayed()
+        assertEquals(2, compose.onAllNodesWithText("۱").fetchSemanticsNodes().size)
+        compose.onNodeWithText("۱۸۰.۵ کیلوکالری").fetchSemanticsNode()
         compose.onNodeWithText("جلسه‌های تمرکز").assertIsDisplayed()
         assertEquals(0, compose.onAllNodesWithTag("wellness_report_empty").fetchSemanticsNodes().size)
     }
@@ -254,6 +273,8 @@ class LifeAndFinanceReportsScreenTest {
         compose.onNodeWithText("مالی").performClick()
         compose.onNodeWithText("USD").fetchSemanticsNode()
         compose.onNodeWithText("EUR").fetchSemanticsNode()
+        compose.onNodeWithText("تعداد تراکنش: ۲").fetchSemanticsNode()
+        compose.onNodeWithText("تعداد تراکنش: ۱").fetchSemanticsNode()
         compose.onNodeWithText("۱۰۰,۰۰۰").fetchSemanticsNode()
         assertEquals(2, compose.onAllNodesWithText("۹۰,۰۰۰").fetchSemanticsNodes().size)
         compose.onNodeWithText("هر ارز جداگانه محاسبه می‌شود؛ مقادیر ارزهای متفاوت با یکدیگر جمع یا تبدیل نمی‌شوند. مبالغ به واحد خرد ذخیره‌شده نمایش داده می‌شوند.").fetchSemanticsNode()
@@ -288,7 +309,7 @@ class LifeAndFinanceReportsScreenTest {
 
         compose.onNodeWithText("زندگی").performClick()
         compose.onNodeWithText("میانگین خواب").fetchSemanticsNode()
-        compose.onNodeWithText("9 ساعت و 0 دقیقه").fetchSemanticsNode()
+        compose.onNodeWithText("۹ ساعت و ۰ دقیقه").fetchSemanticsNode()
         compose.onNodeWithText("شب‌های ثبت‌شده").fetchSemanticsNode()
     }
 

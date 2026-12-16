@@ -839,10 +839,10 @@
     <string name="report_positive_habit_logs">Positive habit records in 30 days</string>
     <string name="report_habit_record_disclaimer">A positive habit record does not necessarily mean the daily target was reached; only records with a value greater than zero are counted.</string>
     <string name="report_completed_workouts">Completed workout sessions</string>
-    <string name="report_completed_count_of_total">%1$d of %2$d</string>
+    <string name="report_completed_count_of_total">%1$s of %2$s</string>
     <string name="report_recorded_workout_time">Recorded workout time</string>
     <string name="report_hydration_recorded">Recorded water and drinks</string>
-    <string name="report_hydration_milliliters">%1$d ml</string>
+    <string name="report_hydration_milliliters">%1$s ml</string>
     <string name="report_recorded_meals">Recorded meals</string>
     <string name="report_recorded_calories">Recorded calories</string>
     <string name="report_calories_kcal">%1$s kcal</string>
@@ -854,9 +854,9 @@
     <string name="report_finance_income">Income</string>
     <string name="report_finance_expense">Expense</string>
     <string name="report_finance_net">Net</string>
-    <string name="report_finance_transaction_count">Transactions: %1$d</string>
-    <string name="report_duration_minutes">%1$d min</string>
-    <string name="report_duration_hours_minutes">%1$d hr %2$d min</string>
+    <string name="report_finance_transaction_count">Transactions: %1$s</string>
+    <string name="report_duration_minutes">%1$s min</string>
+    <string name="report_duration_hours_minutes">%1$s hr %2$s min</string>
 
 
     <!-- Full-app backup and restore -->
