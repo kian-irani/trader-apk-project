@@ -30,6 +30,7 @@ import ir.trader.journal.domain.model.ExerciseSet
 import ir.trader.journal.domain.model.WorkoutPlan
 import ir.trader.journal.domain.model.WorkoutSession
 import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.util.rememberDateFormatterResources
 import java.time.ZoneId
 import java.util.UUID
 
@@ -50,6 +51,7 @@ internal fun WorkoutSection(
     val workoutPlanNameRequired = stringResource(R.string.workout_plan_name_required)
     val workoutDaysRequired = stringResource(R.string.workout_days_required)
     val invalidWorkoutSet = stringResource(R.string.workout_set_invalid)
+    val dateFormatterResources = rememberDateFormatterResources()
 
     var pendingDelete by remember { mutableStateOf<Pair<String, String>?>(null) }
     var showPlanEditor by remember { mutableStateOf(false) }
@@ -145,7 +147,7 @@ internal fun WorkoutSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(session.title, style = MaterialTheme.typography.titleMedium)
-                Text("${DateFormatter.dateTime(session.startedAtEpochMillis, zone.id)} • ${DateFormatter.durationMinutes(session.durationMinutes ?: 0)}")
+                Text("${DateFormatter.dateTime(session.startedAtEpochMillis, zone.id)} • ${DateFormatter.durationMinutes(session.durationMinutes ?: 0, dateFormatterResources)}")
                 val sessionSets = sets.filter { it.sessionId == session.id }
                 Text(stringResource(R.string.workout_set_count, sessionSets.size))
                 sessionSets.forEach { set ->

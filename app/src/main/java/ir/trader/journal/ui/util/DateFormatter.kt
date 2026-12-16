@@ -2,6 +2,11 @@ package ir.trader.journal.ui.util
 
 import ir.trader.journal.domain.calendar.JalaliDate
 import ir.trader.journal.domain.calendar.PersianDigits
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -9,14 +14,36 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+internal data class DateFormatterResources(
+    val persianMonths: List<String>,
+    val persianWeekdays: List<String>,
+    val longJalaliDateFormat: String,
+    val monthYearFormat: String,
+    val durationHoursMinutesFormat: String,
+    val durationMinutesFormat: String,
+)
+
+@Composable
+internal fun rememberDateFormatterResources(): DateFormatterResources {
+    val months = stringArrayResource(R.array.jalali_months).toList()
+    val weekdays = stringArrayResource(R.array.jalali_weekdays).toList()
+    val longDateFormat = stringResource(R.string.date_formatter_long_jalali_date)
+    val monthYearFormat = stringResource(R.string.date_formatter_jalali_month_year)
+    val hoursMinutesFormat = stringResource(R.string.date_formatter_duration_hours_minutes)
+    val minutesFormat = stringResource(R.string.date_formatter_duration_minutes)
+    return remember(months, weekdays, longDateFormat, monthYearFormat, hoursMinutesFormat, minutesFormat) {
+        DateFormatterResources(
+            persianMonths = months,
+            persianWeekdays = weekdays,
+            longJalaliDateFormat = longDateFormat,
+            monthYearFormat = monthYearFormat,
+            durationHoursMinutesFormat = hoursMinutesFormat,
+            durationMinutesFormat = minutesFormat,
+        )
+    }
+}
+
 object DateFormatter {
-    private val persianMonths = listOf(
-        "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
-        "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند",
-    )
-    private val persianWeekdays = listOf(
-        "شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه",
-    )
 
     fun isPersianLocale(localeTag: String): Boolean =
         Locale.forLanguageTag(localeTag).language == "fa"
@@ -44,21 +71,34 @@ object DateFormatter {
         }
     }
 
-    fun longDate(date: LocalDate, localeTag: String = "fa-IR"): String {
+    internal fun longDate(
+        date: LocalDate,
+        localeTag: String,
+        resources: DateFormatterResources,
+    ): String {
         if (!isPersianLocale(localeTag)) {
             return date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM uuuu", Locale.forLanguageTag(localeTag)))
         }
         val jalali = JalaliDate.fromGregorian(date)
         val weekdayIndex = (date.dayOfWeek.value + 1) % 7
-        val raw = "${persianWeekdays[weekdayIndex]}، ${jalali.day} ${persianMonths[jalali.month - 1]} ${jalali.year}"
+        val raw = String.format(
+            Locale.ROOT,
+            resources.longJalaliDateFormat,
+            resources.persianWeekdays[weekdayIndex],
+            jalali.day,
+            resources.persianMonths[jalali.month - 1],
+            jalali.year,
+        )
         return PersianDigits.toPersian(raw)
     }
 
     fun formatDayNumber(day: Int, localeTag: String = "fa-IR"): String =
         if (isPersianLocale(localeTag)) PersianDigits.toPersian(day.toString()) else day.toString()
 
-    fun formatMonthYear(date: JalaliDate): String =
-        PersianDigits.toPersian("${persianMonths[date.month - 1]} ${date.year}")
+    internal fun formatMonthYear(date: JalaliDate, resources: DateFormatterResources): String =
+        PersianDigits.toPersian(
+            String.format(Locale.ROOT, resources.monthYearFormat, resources.persianMonths[date.month - 1], date.year),
+        )
 
     fun formatTime(time: LocalTime, localeTag: String = "fa-IR"): String {
         val formatted = time.format(DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT))
@@ -73,11 +113,14 @@ object DateFormatter {
         return "${formatDate(localDateTime.toLocalDate(), localeTag)} ${formatTime(localDateTime.toLocalTime(), localeTag)}"
     }
 
-    fun durationMinutes(minutes: Long): String {
+    internal fun durationMinutes(minutes: Long, resources: DateFormatterResources): String {
         val hours = minutes / 60
         val remainder = minutes % 60
-        return if (hours > 0) hours.toString() + " ساعت و " + remainder + " دقیقه"
-        else remainder.toString() + " دقیقه"
+        return if (hours > 0) {
+            String.format(Locale.ROOT, resources.durationHoursMinutesFormat, hours, remainder)
+        } else {
+            String.format(Locale.ROOT, resources.durationMinutesFormat, remainder)
+        }
     }
 
     private val DATE_PATTERN = Regex("""^(\d{3,4})[/-](\d{1,2})[/-](\d{1,2})$""")

@@ -25,6 +25,7 @@ import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.util.rememberDateFormatterResources
 import java.time.ZoneId
 
 @Composable
@@ -35,6 +36,7 @@ internal fun FocusSection(
     onDelete: (String) -> Unit,
 ) {
     val focusSubjectRequired = stringResource(R.string.focus_subject_required)
+    val dateFormatterResources = rememberDateFormatterResources()
 
     var pendingDeleteId by remember { mutableStateOf<String?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -75,7 +77,7 @@ internal fun FocusSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(session.subject, style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.focus_session_summary, DateFormatter.durationMinutes(session.durationMinutes ?: 0), session.interruptionCount))
+                Text(stringResource(R.string.focus_session_summary, DateFormatter.durationMinutes(session.durationMinutes ?: 0, dateFormatterResources), session.interruptionCount))
                 session.goal?.let { Text(it) }
                 TextButton(onClick = { pendingDeleteId = session.id }, modifier = Modifier.testTag("focus_delete_session")) {
                     Text(stringResource(R.string.focus_delete_session_action))

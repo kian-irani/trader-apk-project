@@ -29,6 +29,7 @@ import ir.trader.journal.ui.components.TraderScreenState
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.util.rememberDateFormatterResources
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
@@ -65,7 +66,8 @@ fun PlannerScreen(
     val locale = remember(localeTag) { Locale.forLanguageTag(localeTag) }
     val dayTasks = scheduledTasksForDate(tasks, selectedDate)
     val summary = summarizePlannerDay(tasks, statuses, selectedDate)
-    val label = DateFormatter.longDate(selectedDate, localeTag)
+    val dateFormatterResources = rememberDateFormatterResources()
+    val label = DateFormatter.longDate(selectedDate, localeTag, dateFormatterResources)
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),

@@ -1192,4 +1192,8 @@
     <string name="design_gallery_typography_body">Body text for readability at different sizes</string>
     <string name="design_gallery_typography_label">Helper text and label</string>
     <string name="design_gallery_disabled_button">Disabled control sample</string>
+    <string name="date_formatter_long_jalali_date">%1$s, %2$d %3$s %4$d</string>
+    <string name="date_formatter_jalali_month_year">%1$s %2$d</string>
+    <string name="date_formatter_duration_hours_minutes">%1$d hours and %2$d minutes</string>
+    <string name="date_formatter_duration_minutes">%1$d minutes</string>
 </resources>

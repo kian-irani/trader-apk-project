@@ -1192,4 +1192,8 @@
     <string name="design_gallery_typography_body">متن توضیحی برای خوانایی در اندازه‌های مختلف</string>
     <string name="design_gallery_typography_label">متن کمکی و برچسب</string>
     <string name="design_gallery_disabled_button">نمونه کنترل غیرفعال</string>
+    <string name="date_formatter_long_jalali_date">%1$s، %2$d %3$s %4$d</string>
+    <string name="date_formatter_jalali_month_year">%1$s %2$d</string>
+    <string name="date_formatter_duration_hours_minutes">%1$d ساعت و %2$d دقیقه</string>
+    <string name="date_formatter_duration_minutes">%1$d دقیقه</string>
 </resources>

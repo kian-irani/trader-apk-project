@@ -40,6 +40,7 @@ import ir.trader.journal.ui.components.v2.TraderSkeletonBlock
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.util.rememberDateFormatterResources
 import ir.trader.journal.ui.dashboard.DailyTimeline
 import ir.trader.journal.ui.trading.SessionClockCard
 import ir.trader.journal.domain.model.DailyTaskStatus
@@ -76,7 +77,10 @@ fun TodayScreen(
     val dayTasks = scheduledTasksForDate(tasks, date)
     val summary = summarizePlannerDay(tasks, statuses, date)
     val nextTask = nextPlannerTask(tasks, statuses, date, currentMinuteOfDay)
-    val dateLabel = remember(date, localeTag) { DateFormatter.longDate(date, localeTag) }
+    val dateFormatterResources = rememberDateFormatterResources()
+    val dateLabel = remember(date, localeTag, dateFormatterResources) {
+        DateFormatter.longDate(date, localeTag, dateFormatterResources)
+    }
     val resolvedLifeEntryLabel = lifeEntryLabel.ifBlank { stringResource(R.string.today_life_entry_title) }
     val resolvedWellnessEntryLabel = wellnessEntryLabel.ifBlank { stringResource(R.string.today_wellness_entry_title) }
     val activeSession = MarketSessionClock.statuses(sessionNow).firstOrNull { it.isOpen }
