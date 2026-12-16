@@ -26,7 +26,7 @@ Next action: UI-I18N — scan every Native UI Kotlin file, migrate remaining Per
 - [x] RESCUE-5.4: اتصال host/dialogهای closed-edit و manual-mark به TradingScreen؛ وضعیت و callbackها مستقل از Dialog window تست شدند؛ Android Debug + Room schema روی exact main commit سبز است. بررسی Dialog-window از Fast Gate خارج و فقط در صورت نیاز در Heavy انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
-**وضعیت: In Progress — Navigation، Wellness، Life، Today/Dashboard، Personal/Finance، Reports، Backup/Restore، Onboarding/Settings، Planner، MT5، Trading Editor، حذف معامله، Gallery و accessibility کامپوننت‌های مشترک به منابع جفت‌شده منتقل شده‌اند؛ DateFormatter و اسکن کامل UI tree باقی‌اند.**
+**وضعیت: In Progress — تمام مهاجرت‌های محتوای اصلی UI، MT5، Trading Editor، Gallery، accessibility مشترک و DateFormatter به منابع جفت‌شده انجام شده‌اند؛ فقط اجرای gate روی کل UI tree باقی است.**
 
 - [x] جایگزینی labelهای مقصدها با @StringRes و stringResource؛ آیکون‌ها مستقل از متن باشند.
 - [x] انتقال عنوان بالای اپ، Back/Settings، labelهای ورودی Today و خطای قالب گم‌شده به منابع جفت‌شده values/strings.xml و values-fa/strings.xml.
@@ -48,6 +48,7 @@ Next action: UI-I18N — scan every Native UI Kotlin file, migrate remaining Per
 - [x] رفع خطای کامپایل Fast Gate در TradeEditorProfileSelectionTest با حذف importهای تکراری Configuration، Locale و Compose؛ همهٔ regression testها حفظ شدند و اجرای exact-head سبز شد.
 - [x] مهاجرت TradeEditorDialogs، TradeManagementDialogHost و trading accessibility strings به منابع جفت‌شده؛ تست‌های locale انگلیسی برای ویرایش/حذف معامله و SessionClock حاضرند و MT5 ticket با assertion انگلیسی در TradingScreen پوشش داده شد.
 - [x] انتقال متن‌های داخلی DesignSystemGallery و اعلان دسترس‌پذیری metric card، stat tile و stepper به منابع جفت‌شده؛ تست‌های locale انگلیسی اضافه شدند و مقادیر ساختگی balance/win-rate به placeholder تبدیل شدند.
+- [x] انتقال DateFormatter به الگوهای جفت‌شدهٔ تاریخ بلند جلالی، ماه/سال و مدت؛ استفادهٔ مجدد از آرایه‌های ماه/روز دوزبانه و پوشش تست JVM برای فرمت فارسی و انگلیسی.
 - [ ] برای هر صفحه: متن عادی، placeholder، validation/error، empty/loading/permission state، accessibility description و محتوای dialog را استخراج کن؛ interpolation و %1$s/%1$d در دو locale یکسان بماند.
 - [ ] تاریخ/عدد/ارز/جهت متن از locale و LTR/RTL پیروی کند؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.

@@ -11,3 +11,4 @@
 - Trade Editor profile-selection unit-test compilation was restored by removing duplicate imports; the Android Debug + Room schema Fast Gate passed on the repair commit.
 - MT5 notification cards now localize ticket references through paired Persian/English resources, with an English-locale TradingScreen regression.
 - Shared component and DesignSystemGallery copy now use paired locale resources; TalkBack separators follow the active language, and fake gallery balance/performance samples were removed.
+- Jalali long-date, month/year and duration formatting now use paired locale resources across Planner, Today and Wellness, with Persian/English JVM regression coverage.
