@@ -886,7 +886,7 @@
     <string name="backup_preview_button">بررسی و پیش‌نمایش</string>
     <string name="backup_preview_version">پیش‌نمایش نسخه %1$s</string>
     <string name="backup_exported_at">زمان خروجی: %1$s</string>
-    <string name="backup_reminder_counts">یادآورها: %1$d • تاریخچه یادآورها: %2$d</string>
+    <string name="backup_reminder_counts">یادآورها: %1$s • تاریخچه یادآورها: %2$s</string>
     <string name="backup_restore_warning">بازیابی، داده‌های فعلی برنامه را با محتوای فایل جایگزین می‌کند. این کار قابل بازگشت از داخل برنامه نیست.</string>
     <string name="backup_restore_button">جایگزینی اطلاعات و بازیابی</string>
     <string name="backup_busy">در حال پردازش…</string>

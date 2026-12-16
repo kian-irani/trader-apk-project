@@ -41,6 +41,9 @@ import ir.trader.journal.ui.components.TraderStatusTone
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.FullAppBackupRestorePreview
 import ir.trader.journal.domain.model.FullAppBackupRestoreResult
+import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.util.currentLocaleTag
+import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -53,12 +56,57 @@ private const val MAX_BACKUP_FILE_BYTES = 15 * 1024 * 1024
 private const val BACKUP_HEADER = "LTA_BACKUP_V1."
 
 @Composable
+internal fun FullAppBackupPreviewSummary(
+    data: FullAppBackupRestorePreview,
+    localeTag: String,
+    timezoneId: String,
+) {
+    Text(
+        stringResource(R.string.backup_preview_version, data.schemaVersion.toString()),
+        style = MaterialTheme.typography.titleSmall,
+    )
+    Text(
+        stringResource(
+            R.string.backup_exported_at,
+            DateFormatter.dateTime(data.exportedAtEpochMillis, timezoneId, localeTag),
+        ),
+    )
+    data.roomTableCounts.forEach { (table, count) ->
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(table, style = MaterialTheme.typography.bodySmall)
+            Text(
+                DateFormatter.formatDayNumber(count, localeTag),
+                modifier = Modifier.testTag("backup_table_count_$table"),
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+    }
+    Text(
+        stringResource(
+            R.string.backup_reminder_counts,
+            DateFormatter.formatDayNumber(data.reminderCount, localeTag),
+            DateFormatter.formatDayNumber(data.reminderLogCount, localeTag),
+        ),
+    )
+    Text(
+        stringResource(R.string.backup_restore_warning),
+        color = MaterialTheme.colorScheme.error,
+        style = MaterialTheme.typography.bodySmall,
+    )
+}
+
+@Composable
 fun FullAppBackupScreen(
     onCreateBackup: suspend (CharArray) -> String,
     onPreviewBackup: (String, CharArray) -> FullAppBackupRestorePreview,
     onRestoreBackup: suspend (String, CharArray) -> FullAppBackupRestoreResult,
 ) {
     val context = LocalContext.current
+    val localeTag = currentLocaleTag()
+    val timezoneId = ZoneId.systemDefault().id
     val scope = rememberCoroutineScope()
     var exportPassphrase by remember { mutableStateOf("") }
     var confirmExportPassphrase by remember { mutableStateOf("") }
@@ -265,20 +313,7 @@ fun FullAppBackupScreen(
                     ) { Text(stringResource(R.string.backup_preview_button)) }
                 }
                 preview?.let { data ->
-                    Text(stringResource(R.string.backup_preview_version, data.schemaVersion.toString()), style = MaterialTheme.typography.titleSmall)
-                    Text(stringResource(R.string.backup_exported_at, data.exportedAtEpochMillis.toString()))
-                    data.roomTableCounts.forEach { (table, count) ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(table, style = MaterialTheme.typography.bodySmall)
-                            Text(count.toString(), style = MaterialTheme.typography.bodySmall)
-                        }
-                    }
-                    Text(stringResource(R.string.backup_reminder_counts, data.reminderCount, data.reminderLogCount))
-                    Text(
-                        stringResource(R.string.backup_restore_warning),
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall,
-                    )
+                    FullAppBackupPreviewSummary(data, localeTag, timezoneId)
                     Button(
                         onClick = { showRestoreConfirmation = true },
                         enabled = !busy,

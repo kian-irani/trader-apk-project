@@ -19,7 +19,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
 import ir.trader.journal.domain.model.FullAppBackupRestorePreview
+import java.time.Instant
 import ir.trader.journal.domain.model.FullAppBackupRestoreResult
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import kotlinx.coroutines.CompletableDeferred
@@ -169,6 +171,41 @@ class FullAppBackupScreenTest {
         compose.onNodeWithText("Select backup file").assertIsDisplayed()
         compose.onNodeWithText("Create and save file").performClick()
         compose.onNodeWithText("Passphrase must contain 12 to 128 characters.").assertIsDisplayed()
+    }
+
+    @Test
+    fun backupPreviewFormatsTimestampAndCountsForEnglishLocale() {
+        setBackupPreviewContent("en-US")
+
+        compose.onNodeWithText("Backup schema version 12").assertIsDisplayed()
+        compose.onNodeWithText("Export timestamp: 2026/01/05 07:05").assertIsDisplayed()
+        compose.onNodeWithTag("backup_table_count_planner_tasks").assertTextEquals("12")
+        compose.onNodeWithText("Reminders: 7 • Reminder history: 3").assertIsDisplayed()
+    }
+
+    @Test
+    fun backupPreviewFormatsTimestampAndCountsForPersianLocale() {
+        setBackupPreviewContent("fa-IR")
+
+        compose.onNodeWithText("پیش‌نمایش نسخه 12").assertIsDisplayed()
+        compose.onNodeWithText("زمان خروجی: ۱۴۰۴/۱۰/۱۵ ۰۷:۰۵").assertIsDisplayed()
+        compose.onNodeWithTag("backup_table_count_planner_tasks").assertTextEquals("۱۲")
+        compose.onNodeWithText("یادآورها: ۷ • تاریخچه یادآورها: ۳").assertIsDisplayed()
+    }
+
+    private fun setBackupPreviewContent(localeTag: String) {
+        val preview = FullAppBackupRestorePreview(
+            schemaVersion = 12,
+            exportedAtEpochMillis = Instant.parse("2026-01-05T07:05:00Z").toEpochMilli(),
+            roomTableCounts = mapOf("planner_tasks" to 12),
+            reminderCount = 7,
+            reminderLogCount = 3,
+        )
+        compose.setContent {
+            TraderJournalTheme(localeTag = localeTag) {
+                FullAppBackupPreviewSummary(preview, localeTag, "UTC")
+            }
+        }
     }
 
     private fun setPersianContent(content: @Composable () -> Unit) {

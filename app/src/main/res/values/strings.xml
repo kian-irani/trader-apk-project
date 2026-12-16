@@ -886,7 +886,7 @@
     <string name="backup_preview_button">Inspect and preview</string>
     <string name="backup_preview_version">Backup schema version %1$s</string>
     <string name="backup_exported_at">Export timestamp: %1$s</string>
-    <string name="backup_reminder_counts">Reminders: %1$d • Reminder history: %2$d</string>
+    <string name="backup_reminder_counts">Reminders: %1$s • Reminder history: %2$s</string>
     <string name="backup_restore_warning">Restoring replaces the current app data with the selected file. This action cannot be undone inside the app.</string>
     <string name="backup_restore_button">Replace data and restore</string>
     <string name="backup_busy">Processing…</string>
