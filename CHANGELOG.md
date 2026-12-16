@@ -9,3 +9,4 @@
 - Planner task editing and template generation dialogs now use paired English/Persian resources for form fields, validation, preview, conflicts, and destructive confirmations, with an English-locale Compose regression added.
 - MT5 inbox editing, reviewed-history clearing, open-trade import and existing-trade exit confirmation now use paired English/Persian resources for labels, validation and account-matching disclosures, with English-locale Compose regression coverage added.
 - Trade Editor profile-selection unit-test compilation was restored by removing duplicate imports; the Android Debug + Room schema Fast Gate passed on the repair commit.
+- MT5 notification cards now localize ticket references through paired Persian/English resources, with an English-locale TradingScreen regression.
