@@ -96,6 +96,7 @@ fun ChecklistScreen(
                 ChecklistTaskCard(
                     task = task,
                     state = status?.state ?: DailyTaskState.PLANNED,
+                    localeTag = localeTag,
                     onStateChange = { state ->
                         val updated = DailyTaskStatus(
                             taskId = task.id,
@@ -264,12 +265,12 @@ internal fun WeekDateSelector(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun PlannerTaskCard(task: PlannerTask, state: DailyTaskState, onEdit: () -> Unit) {
+internal fun PlannerTaskCard(task: PlannerTask, state: DailyTaskState, localeTag: String, onEdit: () -> Unit) {
     Card(onClick = onEdit, modifier = Modifier.fillMaxWidth().testTag("planner_task_${task.id}")) {
         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
             Text(task.title, style = MaterialTheme.typography.titleMedium)
             Text(
-                stringResource(R.string.planner_task_time_priority, task.startMinuteOfDay?.let(::formatMinute) ?: stringResource(R.string.planner_no_time), task.priority),
+                stringResource(R.string.planner_task_time_priority, task.startMinuteOfDay?.let { formatMinute(it, localeTag) } ?: stringResource(R.string.planner_no_time), task.priority),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -283,12 +284,13 @@ internal fun PlannerTaskCard(task: PlannerTask, state: DailyTaskState, onEdit: (
 private fun ChecklistTaskCard(
     task: PlannerTask,
     state: DailyTaskState,
+    localeTag: String,
     onStateChange: (DailyTaskState) -> Unit,
 ) {
     Card(modifier = Modifier.fillMaxWidth().testTag("checklist_task_${task.id}")) {
         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             Text(task.title, style = MaterialTheme.typography.titleMedium)
-            Text(task.startMinuteOfDay?.let(::formatMinute) ?: stringResource(R.string.planner_no_time_scheduled), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(task.startMinuteOfDay?.let { formatMinute(it, localeTag) } ?: stringResource(R.string.planner_no_time_scheduled), color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 listOf(
                     DailyTaskState.PLANNED to stringResource(R.string.planner_state_planned),

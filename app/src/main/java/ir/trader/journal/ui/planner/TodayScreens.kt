@@ -97,7 +97,7 @@ fun TodayScreen(
     }
     val heroHeadline = nextTask?.title ?: stringResource(R.string.v2_today_no_more_tasks)
     val heroSupporting = nextTask?.startMinuteOfDay?.let {
-        stringResource(R.string.v2_today_task_time, formatMinute(it))
+        stringResource(R.string.v2_today_task_time, formatMinute(it, localeTag))
     }
 
     Column(

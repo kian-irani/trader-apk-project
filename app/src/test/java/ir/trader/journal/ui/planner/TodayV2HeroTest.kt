@@ -58,6 +58,7 @@ class TodayV2HeroTest {
 
         composeRule.onNodeWithTag("today_hero").assertIsDisplayed()
         composeRule.onNodeWithText("مطالعه").assertIsDisplayed()
+        composeRule.onNodeWithText("زمان برنامه‌ریزی‌شده: ۱۰:۰۰").assertIsDisplayed()
         composeRule.onNodeWithTag(SessionClockTags.CARD).assertIsDisplayed()
         composeRule.onNodeWithTag(SessionClockTags.row("london")).assertIsDisplayed()
         composeRule.onNodeWithTag(SessionClockTags.TEHRAN).assertIsDisplayed()
@@ -140,6 +141,7 @@ class TodayV2HeroTest {
 
         composeRule.onNodeWithText("Today").assertIsDisplayed()
         composeRule.onNodeWithText("Today's progress").assertIsDisplayed()
+        composeRule.onNodeWithText("Scheduled for 10:00").assertIsDisplayed()
         composeRule.onNodeWithText("1 of 2 activities completed").assertIsDisplayed()
         composeRule.onNodeWithTag("today_progress").assertIsDisplayed()
         composeRule.onNodeWithText("Now").assertIsDisplayed()

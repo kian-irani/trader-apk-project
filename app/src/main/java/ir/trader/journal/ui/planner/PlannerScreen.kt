@@ -107,6 +107,7 @@ fun PlannerScreen(
                 PlannerTaskCard(
                     task = task,
                     state = status?.state ?: DailyTaskState.PLANNED,
+                    localeTag = localeTag,
                     onEdit = { editingTask = task; showEditor = true },
                 )
             }

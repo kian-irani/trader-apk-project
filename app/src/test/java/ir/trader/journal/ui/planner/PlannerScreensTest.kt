@@ -535,6 +535,7 @@ class PlannerScreensTest {
         composeRule.onNodeWithText("Next week").assertIsDisplayed()
         composeRule.onNodeWithText("Add activity").assertIsDisplayed()
         composeRule.onNodeWithText("Planned").assertIsDisplayed()
+        composeRule.onNodeWithText("10:00 • Priority 3").assertIsDisplayed()
 
         composeRule.setContent {
             val configuration = Configuration(LocalConfiguration.current).apply {
@@ -557,9 +558,42 @@ class PlannerScreensTest {
         composeRule.onNodeWithText("Daily checklist").assertIsDisplayed()
         composeRule.onNodeWithText("0 of 1 completed").assertIsDisplayed()
         composeRule.onNodeWithText("Planned").assertIsDisplayed()
+        composeRule.onNodeWithText("10:00").assertIsDisplayed()
         composeRule.onNodeWithText("Started").assertIsDisplayed()
         composeRule.onNodeWithText("Done").assertIsDisplayed()
         composeRule.onNodeWithText("Skipped").assertIsDisplayed()
+    }
+
+    @Test
+    fun plannerAndChecklistUsePersianDigitsForDisplayedTaskTimes() {
+        setPersianContent {
+            TraderJournalTheme {
+                PlannerScreen(
+                    tasks = listOf(sampleTask()),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "fa-IR",
+                    onDateChange = {},
+                    onSaveTask = {},
+                    onDeleteTask = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("۱۰:۰۰", substring = true).assertIsDisplayed()
+
+        setPersianContent {
+            TraderJournalTheme {
+                ChecklistScreen(
+                    tasks = listOf(sampleTask()),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "fa-IR",
+                    onDateChange = {},
+                    onStatusChange = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("۱۰:۰۰").assertIsDisplayed()
     }
 
     private fun setPersianContent(content: @Composable () -> Unit) {
