@@ -254,8 +254,8 @@ class LifeAndFinanceReportsScreenTest {
         compose.onNodeWithText("مالی").performClick()
         compose.onNodeWithText("USD").fetchSemanticsNode()
         compose.onNodeWithText("EUR").fetchSemanticsNode()
-        compose.onNodeWithText("100,000").fetchSemanticsNode()
-        assertEquals(2, compose.onAllNodesWithText("90,000").fetchSemanticsNodes().size)
+        compose.onNodeWithText("۱۰۰,۰۰۰").fetchSemanticsNode()
+        assertEquals(2, compose.onAllNodesWithText("۹۰,۰۰۰").fetchSemanticsNodes().size)
         compose.onNodeWithText("هر ارز جداگانه محاسبه می‌شود؛ مقادیر ارزهای متفاوت با یکدیگر جمع یا تبدیل نمی‌شوند. مبالغ به واحد خرد ذخیره‌شده نمایش داده می‌شوند.").fetchSemanticsNode()
     }
 

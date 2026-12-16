@@ -43,9 +43,8 @@ import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradingAccountProfile
 import ir.trader.journal.domain.model.WorkoutSession
-import java.text.NumberFormat
+import ir.trader.journal.domain.presentation.formatReportNumber
 import java.time.ZoneId
-import java.util.Locale
 
 private enum class ReportSection(val titleRes: Int) {
     TRADING(R.string.report_section_trading),
@@ -174,6 +173,7 @@ fun LifeAndFinanceReportsScreen(
                                 sleepCount = recentSleep.size,
                                 showSleep = "sleep" in enabledModules,
                                 showHabits = "habits" in enabledModules,
+                                localeTag = localeTag,
                             )
                             ReportSection.WELLNESS -> WellnessReportContent(
                                 completedWorkouts = completedWorkouts,
@@ -186,8 +186,9 @@ fun LifeAndFinanceReportsScreen(
                                 focusMinutes = focusMinutes,
                                 showFitness = "fitness" in enabledModules,
                                 showStudy = "study" in enabledModules,
+                                localeTag = localeTag,
                             )
-                            ReportSection.FINANCE -> FinanceReportContent(financeByCurrency)
+                            ReportSection.FINANCE -> FinanceReportContent(financeByCurrency, localeTag)
                         }
                     }
                 }
@@ -204,15 +205,16 @@ private fun LifeReportContent(
     sleepCount: Int,
     showSleep: Boolean,
     showHabits: Boolean,
+    localeTag: String,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         if (showSleep) {
             MetricCard(stringResource(R.string.report_average_sleep), averageSleepMinutes?.let { formatDuration(it.toLong()) } ?: stringResource(R.string.report_no_recorded_data))
-            MetricCard(stringResource(R.string.report_recorded_nights), sleepCount.toString())
+            MetricCard(stringResource(R.string.report_recorded_nights), formatReportNumber(sleepCount, localeTag))
         }
         if (showHabits) {
-            MetricCard(stringResource(R.string.report_active_habits), activeHabits.toString())
-            MetricCard(stringResource(R.string.report_positive_habit_logs), completedHabitLogs.toString())
+            MetricCard(stringResource(R.string.report_active_habits), formatReportNumber(activeHabits, localeTag))
+            MetricCard(stringResource(R.string.report_positive_habit_logs), formatReportNumber(completedHabitLogs, localeTag))
             Text(
                 stringResource(R.string.report_habit_record_disclaimer),
                 style = MaterialTheme.typography.bodySmall,
@@ -234,6 +236,7 @@ private fun WellnessReportContent(
     focusMinutes: Long,
     showFitness: Boolean,
     showStudy: Boolean,
+    localeTag: String,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         if (showFitness) {
@@ -241,7 +244,7 @@ private fun WellnessReportContent(
             MetricCard(stringResource(R.string.report_recorded_workout_time), formatDuration(workoutMinutes))
             MetricCard(stringResource(R.string.report_hydration_recorded), stringResource(R.string.report_hydration_milliliters, hydrationMl))
             MetricCard(stringResource(R.string.report_recorded_meals), nutritionCount.toString())
-            MetricCard(stringResource(R.string.report_recorded_calories), calories?.let { stringResource(R.string.report_calories_kcal, number(it)) } ?: stringResource(R.string.report_no_recorded_data))
+            MetricCard(stringResource(R.string.report_recorded_calories), calories?.let { stringResource(R.string.report_calories_kcal, formatReportNumber(it, localeTag)) } ?: stringResource(R.string.report_no_recorded_data))
         }
         if (showStudy) {
             MetricCard(stringResource(R.string.report_focus_sessions), focusCount.toString())
@@ -251,7 +254,7 @@ private fun WellnessReportContent(
 }
 
 @Composable
-private fun FinanceReportContent(byCurrency: Map<String, List<FinanceTransaction>>) {
+private fun FinanceReportContent(byCurrency: Map<String, List<FinanceTransaction>>, localeTag: String) {
     if (byCurrency.isEmpty()) {
         TraderEmptyState(stringResource(R.string.report_finance_empty_title), stringResource(R.string.report_finance_empty_description), Modifier.testTag("finance_report_empty"))
         return
@@ -271,9 +274,9 @@ private fun FinanceReportContent(byCurrency: Map<String, List<FinanceTransaction
                     verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
                 ) {
                     Text(currency, style = MaterialTheme.typography.titleMedium)
-                    FinanceValue(stringResource(R.string.report_finance_income), income)
-                    FinanceValue(stringResource(R.string.report_finance_expense), expense)
-                    FinanceValue(stringResource(R.string.report_finance_net), income - expense)
+                    FinanceValue(stringResource(R.string.report_finance_income), income, localeTag)
+                    FinanceValue(stringResource(R.string.report_finance_expense), expense, localeTag)
+                    FinanceValue(stringResource(R.string.report_finance_net), income - expense, localeTag)
                     Text(stringResource(R.string.report_finance_transaction_count, rows.size), style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -283,11 +286,11 @@ private fun FinanceReportContent(byCurrency: Map<String, List<FinanceTransaction
 }
 
 @Composable
-private fun FinanceValue(label: String, amountMinor: Long) {
+private fun FinanceValue(label: String, amountMinor: Long, localeTag: String) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(
-            number(amountMinor) ,
+            formatReportNumber(amountMinor, localeTag),
             style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
         )
     }
@@ -306,5 +309,3 @@ private fun formatDuration(minutes: Long): String {
     return if (hours == 0L) stringResource(R.string.report_duration_minutes, remainder) else stringResource(R.string.report_duration_hours_minutes, hours, remainder)
 }
 
-private fun number(value: Number): String =
-    NumberFormat.getNumberInstance(Locale.US).format(value)
