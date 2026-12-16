@@ -216,7 +216,7 @@
     <string name="report_heatmap_empty">No closed trades are recorded in this period. The empty cells remain visible for the full week and day.</string>
     <string name="report_heatmap_sample_warning">Cells with 1 to %1$d scored trades are descriptive only.</string>
     <string name="report_heatmap_pnl_unavailable">not comparable or unavailable</string>
-    <string name="report_heat_cell_accessibility">%1$s at %2$02d:00; closed trades: %3$d; scored: %4$d; recorded P/L: %5$s</string>
+    <string name="report_heat_cell_accessibility">%1$s at %2$s; closed trades: %3$d; scored: %4$d; recorded P/L: %5$s</string>
     <string name="state_loading">Loading…</string>
     <string name="state_retry">Try again</string>
     <string name="state_open_settings">Open settings</string>

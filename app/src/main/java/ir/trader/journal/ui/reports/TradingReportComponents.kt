@@ -56,7 +56,9 @@ import ir.trader.journal.ui.trading.formatTradePercent
 import ir.trader.journal.ui.trading.formatTradePrice
 import ir.trader.journal.ui.trading.formatTradeRatio
 import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.util.currentLocaleTag
 import java.time.DayOfWeek
+import java.time.LocalTime
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
@@ -77,6 +79,7 @@ internal fun weekdayLabel(day: DayOfWeek): String = stringResource(when (day) {
 
 @Composable
 internal fun TradeHeatmapGrid(cells: List<ir.trader.journal.domain.trading.TradeTimeBucket>) {
+    val localeTag = currentLocaleTag()
     val days = listOf(
         DayOfWeek.SATURDAY,
         DayOfWeek.SUNDAY,
@@ -105,7 +108,7 @@ internal fun TradeHeatmapGrid(cells: List<ir.trader.journal.domain.trading.Trade
                 )
                 (0..23).forEach { hour ->
                     Text(
-                        hour.toString().padStart(2, '0'),
+                        DateFormatter.formatTime(LocalTime.of(hour, 0), localeTag).substringBefore(':'),
                         modifier = Modifier.width(28.dp).testTag("report_heatmap_hour_${hour}"),
                         style = MaterialTheme.typography.labelSmall.copy(textDirection = TextDirection.Ltr),
                         textAlign = TextAlign.Center,
@@ -127,10 +130,11 @@ internal fun TradeHeatmapGrid(cells: List<ir.trader.journal.domain.trading.Trade
                         val pnlLabel = cell.netProfitLoss?.let {
                             "${formatTradePrice(it)} ${cell.profitCurrencyCode.orEmpty()}"
                         } ?: stringResource(R.string.report_heatmap_pnl_unavailable)
+                        val hourTimeLabel = DateFormatter.formatTime(LocalTime.of(cell.hour, 0), localeTag)
                         val baseDescription = stringResource(
                             R.string.report_heat_cell_accessibility,
                             weekdayLabel(day),
-                            cell.hour,
+                            hourTimeLabel,
                             cell.tradeCount,
                             cell.scoredCount,
                             pnlLabel,

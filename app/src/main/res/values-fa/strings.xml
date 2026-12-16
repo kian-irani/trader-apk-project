@@ -216,7 +216,7 @@
     <string name="report_heatmap_empty">در این بازه معامله بسته‌شده‌ای ثبت نشده است؛ خانه‌های خالی برای نمایش کامل روزها و ساعت‌ها باقی می‌مانند.</string>
     <string name="report_heatmap_sample_warning">خانه‌هایی با ۱ تا %1$d معامله دارای نتیجه، فقط توصیفی هستند.</string>
     <string name="report_heatmap_pnl_unavailable">ناموجود یا غیرقابل‌تجمیع</string>
-    <string name="report_heat_cell_accessibility">%1$s ساعت %2$02d؛ معاملات بسته: %3$d؛ دارای نتیجه: %4$d؛ سود/زیان ثبت‌شده: %5$s</string>
+    <string name="report_heat_cell_accessibility">%1$s ساعت %2$s؛ معاملات بسته: %3$d؛ دارای نتیجه: %4$d؛ سود/زیان ثبت‌شده: %5$s</string>
     <string name="state_loading">در حال بارگذاری…</string>
     <string name="state_retry">تلاش دوباره</string>
     <string name="state_open_settings">باز کردن تنظیمات</string>

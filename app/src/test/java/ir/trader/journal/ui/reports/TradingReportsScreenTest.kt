@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.hasTestTag
@@ -516,9 +517,12 @@ class TradingReportsScreenTest {
         compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_session_london"))
         compose.onNodeWithTag("report_session_london").assertIsDisplayed()
         compose.onNodeWithTag("report_heatmap_grid").assertExists()
+        compose.onNodeWithTag("report_heatmap_hour_9").assertTextEquals("۰۹")
+        compose.onNodeWithTag("report_heatmap_hour_23").assertTextEquals("۲۳")
         compose.onNodeWithTag("report_heat_monday_9")
             .assertContentDescriptionContains("دوشنبه ساعت", substring = true)
             .assertContentDescriptionContains("معاملات بسته:", substring = true)
+            .assertContentDescriptionContains("۰۹:۰۰", substring = true)
         compose.onNodeWithTag("report_heat_saturday_0").assertExists()
         compose.onNodeWithTag("report_heatmap_hour_23").assertExists()
         assertEquals(
@@ -529,5 +533,28 @@ class TradingReportsScreenTest {
             .forEach { day -> compose.onNodeWithTag("report_heatmap_row_$day").assertExists() }
         compose.onNodeWithTag("report_heatmap_sample_warning").assertExists()
         compose.onNodeWithText("کمتر از ۳۰ معامله دارای نتیجه؛ فقط توصیفی است.").assertExists()
+    }
+
+    @Test
+    fun heatmapHourAxisAndTalkBackUseEnglishDigits() {
+        val now = java.time.Instant.parse("2026-01-10T12:00:00Z").toEpochMilli()
+        val close = java.time.Instant.parse("2026-01-05T09:00:00Z").toEpochMilli()
+        val trade = TradeRecord(
+            id = "time-cell-en", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 2_000.0, exitPrice = 2_001.0,
+            openedAtEpochMillis = close - 60_000, closedAtEpochMillis = close,
+            profitLoss = 12.0, accountAlias = "Time Test", profitCurrencyCode = "USD",
+        )
+        compose.setContent {
+            TraderJournalTheme(localeTag = "en-US") {
+                TradingReportsScreen(listOf(trade), "Europe/London", false, nowEpochMillis = now)
+            }
+        }
+
+        compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_session_london"))
+        compose.onNodeWithTag("report_heatmap_hour_9").assertTextEquals("09")
+        compose.onNodeWithTag("report_heatmap_hour_23").assertTextEquals("23")
+        compose.onNodeWithTag("report_heat_monday_9")
+            .assertContentDescriptionContains("Monday at 09:00", substring = true)
     }
 }
