@@ -170,7 +170,13 @@ internal fun NutritionSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(entry.description, style = MaterialTheme.typography.titleMedium)
-                Text("${entry.mealType} • ${DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id)}")
+                Text(
+                    stringResource(
+                        R.string.nutrition_meal_type_with_time,
+                        entry.mealType,
+                        DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id, localeTag),
+                    ),
+                )
                 entry.caloriesKcal?.let { Text(stringResource(R.string.nutrition_energy_recorded, it)) }
                 Row {
                     TextButton(onClick = { openEditor(entry) }, modifier = Modifier.testTag("nutrition_edit")) { Text(stringResource(R.string.common_edit)) }

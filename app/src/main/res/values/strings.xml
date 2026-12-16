@@ -463,6 +463,7 @@
     <string name="hydration_delete_title">Delete water entry</string>
     <string name="hydration_delete_confirmation">Delete the %1$d mL entry?</string>
     <string name="nutrition_default_meal_type">Meal</string>
+    <string name="nutrition_meal_type_with_time">%1$s • %2$s</string>
     <string name="nutrition_title">Optional nutrition log</string>
     <string name="nutrition_disclaimer">Energy and macronutrient values are optional; nothing is estimated automatically.</string>
     <string name="nutrition_empty_title">No meals have been recorded yet.</string>

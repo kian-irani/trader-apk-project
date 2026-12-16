@@ -463,6 +463,7 @@
     <string name="hydration_delete_title">حذف ثبت آب</string>
     <string name="hydration_delete_confirmation">ثبت %1$d میلی‌لیتری حذف شود؟</string>
     <string name="nutrition_default_meal_type">وعده</string>
+    <string name="nutrition_meal_type_with_time">%1$s • %2$s</string>
     <string name="nutrition_title">ثبت اختیاری تغذیه</string>
     <string name="nutrition_disclaimer">مقادیر انرژی و درشت‌مغذی‌ها اختیاری هستند؛ هیچ مقداری به‌صورت خودکار تخمین زده نمی‌شود.</string>
     <string name="nutrition_empty_title">هنوز وعده‌ای ثبت نشده است.</string>
