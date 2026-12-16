@@ -1,9 +1,13 @@
 package ir.trader.journal.ui.trading
 
+import android.content.res.Configuration
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import ir.trader.journal.domain.trading.Mt5FieldChange
@@ -17,11 +21,39 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class Mt5ChangePreviewCardTest {
     @get:Rule val composeRule = createComposeRule()
+
+    private fun renderAccessibilityPreview(localeTag: String) {
+        val preview = Mt5JournalChangePreview.Ready(
+            "trade-1",
+            listOf(Mt5FieldChange(Mt5JournalField.EXIT_PRICE, null, "2650.5", applicable = true)),
+        )
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag(localeTag))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme { Mt5ChangePreviewCard(preview) }
+            }
+        }
+    }
+
+    @Test
+    fun changeAccessibilityDescriptionUsesEnglishJoinPhrase() {
+        renderAccessibilityPreview("en-US")
+        composeRule.onNodeWithContentDescription("Exit price. — to 2650.5").assertIsDisplayed()
+    }
+
+    @Test
+    fun changeAccessibilityDescriptionUsesPersianJoinPhrase() {
+        renderAccessibilityPreview("fa-IR")
+        composeRule.onNodeWithContentDescription("قیمت خروج؛ از — به 2650.5").assertIsDisplayed()
+    }
 
     @Test
     fun previewIsReadOnlyUnlessCallbacksAreExplicitlyProvided() {

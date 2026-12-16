@@ -55,9 +55,15 @@ fun Mt5ChangePreviewCard(
                 val label = fieldLabel(change.field)
                 val before = change.before ?: "—"
                 val after = change.after ?: "—"
+                val accessibilityDescription = stringResource(
+                    R.string.mt5_preview_change_accessibility,
+                    label,
+                    before,
+                    after,
+                )
                 Column(
                     Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
-                        contentDescription = label + ". " + before + " to " + after
+                        contentDescription = accessibilityDescription
                     },
                     verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
                 ) {

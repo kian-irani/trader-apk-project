@@ -232,6 +232,7 @@
     <string name="mt5_auto_apply_undone">ثبت خودکار لغو شد</string>
     <string name="mt5_preview_title">بازبینی تغییرات پیشنهادی ژورنال</string>
     <string name="mt5_preview_subtitle">تا تأیید شما چیزی ذخیره نمی‌شود. MT5 فقط‌خواندنی است و هیچ سفارشی ثبت یا تغییر نمی‌کند.</string>
+    <string name="mt5_preview_change_accessibility">%1$s؛ از %2$s به %3$s</string>
     <string name="mt5_preview_history_only">فقط در تاریخچه ثبت می‌شود؛ معامله ژورنال تغییر نمی‌کند.</string>
     <string name="mt5_preview_approve">تأیید و اعمال</string>
     <string name="mt5_preview_reject">رد کردن</string>

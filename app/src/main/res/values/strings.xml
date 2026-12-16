@@ -232,6 +232,7 @@
     <string name="mt5_auto_apply_undone">Automatic update undone</string>
     <string name="mt5_preview_title">Review proposed journal changes</string>
     <string name="mt5_preview_subtitle">Nothing is saved until you approve. MT5 is read-only; no order is placed or changed.</string>
+    <string name="mt5_preview_change_accessibility">%1$s. %2$s to %3$s</string>
     <string name="mt5_preview_history_only">Recorded in history only; the journal trade is not changed.</string>
     <string name="mt5_preview_approve">Approve and apply</string>
     <string name="mt5_preview_reject">Reject</string>
