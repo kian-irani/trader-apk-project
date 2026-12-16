@@ -116,7 +116,7 @@ internal fun WorkoutSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text(stringResource(R.string.workout_active_session, activeSession.title), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.wellness_started_at, DateFormatter.dateTime(activeSession.startedAtEpochMillis, zone.id)))
+                Text(stringResource(R.string.wellness_started_at, DateFormatter.dateTime(activeSession.startedAtEpochMillis, zone.id, localeTag)))
                 Button(
                     onClick = { onSaveSession(activeSession.copy(endedAtEpochMillis = System.currentTimeMillis())) },
                     modifier = Modifier.fillMaxWidth().testTag("workout_finish_session"),

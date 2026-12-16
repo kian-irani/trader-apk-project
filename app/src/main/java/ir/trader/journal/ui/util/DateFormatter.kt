@@ -4,6 +4,7 @@ import ir.trader.journal.domain.calendar.JalaliDate
 import ir.trader.journal.domain.calendar.PersianDigits
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
@@ -42,6 +43,10 @@ internal fun rememberDateFormatterResources(): DateFormatterResources {
         )
     }
 }
+
+@Composable
+internal fun currentLocaleTag(): String =
+    LocalConfiguration.current.locales[0].toLanguageTag()
 
 object DateFormatter {
 

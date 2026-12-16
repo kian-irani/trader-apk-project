@@ -38,6 +38,64 @@ class WellnessScreensTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    private fun renderActiveWellnessTimestamps(localeTag: String) {
+        val timestamp = Instant.parse("2026-12-16T08:30:00Z").toEpochMilli()
+        val activeWorkout = WorkoutSession(
+            id = "locale-active-workout",
+            title = "Active workout",
+            startedAtEpochMillis = timestamp,
+            createdAtEpochMillis = timestamp,
+        )
+        val focus = FocusSession(
+            id = "locale-active-focus",
+            subject = "Deep work",
+            startedAtEpochMillis = timestamp,
+        )
+        val hydration = HydrationEntry(
+            id = "locale-hydration",
+            consumedAtEpochMillis = timestamp,
+            amountMl = 250,
+        )
+        val meal = NutritionEntry(
+            id = "locale-nutrition",
+            consumedAtEpochMillis = timestamp,
+            mealType = if (localeTag.startsWith("fa")) "ناهار" else "Lunch",
+            description = "Oatmeal",
+        )
+        render(
+            workoutSessions = listOf(activeWorkout),
+            focusSessions = listOf(focus),
+            hydrationEntries = listOf(hydration),
+            nutritionEntries = listOf(meal),
+            enabledModules = setOf("fitness", "study"),
+            localeTag = localeTag,
+        )
+    }
+
+    @Test
+    fun activeWellnessTimestampsRespectEnglishLocale() {
+        renderActiveWellnessTimestamps("en-US")
+        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
+        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_nutrition").performClick()
+        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_focus").performClick()
+        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun activeWellnessTimestampsRespectPersianLocale() {
+        renderActiveWellnessTimestamps("fa-IR")
+        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
+        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_nutrition").performClick()
+        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_focus").performClick()
+        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).assertIsDisplayed()
+    }
+
     private fun renderCompletedWorkoutDate(localeTag: String) {
         val startedAt = Instant.parse("2026-12-16T08:30:00Z").toEpochMilli()
         val session = WorkoutSession(

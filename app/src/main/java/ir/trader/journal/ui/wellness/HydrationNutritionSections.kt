@@ -29,6 +29,7 @@ import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.HydrationEntry
 import ir.trader.journal.domain.model.NutritionEntry
 import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.util.currentLocaleTag
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -42,6 +43,7 @@ internal fun HydrationSection(
     onDelete: (String) -> Unit,
 ) {
     val invalidHydrationAmount = stringResource(R.string.hydration_amount_invalid)
+    val localeTag = currentLocaleTag()
 
     var amount by remember { mutableStateOf("250") }
     var error by remember { mutableStateOf<String?>(null) }
@@ -82,7 +84,7 @@ internal fun HydrationSection(
             Row(Modifier.fillMaxWidth().padding(TraderSpacing.md), horizontalArrangement = Arrangement.SpaceBetween) {
                 Column {
                     Text(stringResource(R.string.hydration_entry_amount, entry.amountMl), style = MaterialTheme.typography.titleMedium)
-                    Text(DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id, localeTag), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row {
                     TextButton(onClick = { editingEntry = entry; editingAmount = entry.amountMl.toString(); error = null }, modifier = Modifier.testTag("hydration_edit")) { Text(stringResource(R.string.common_edit)) }
@@ -128,6 +130,7 @@ internal fun NutritionSection(
     onDelete: (String) -> Unit,
 ) {
     val invalidNutrition = stringResource(R.string.nutrition_invalid)
+    val localeTag = currentLocaleTag()
 
     var showEditor by remember { mutableStateOf(false) }
     var editingEntry by remember { mutableStateOf<NutritionEntry?>(null) }

@@ -25,6 +25,7 @@ import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.util.currentLocaleTag
 import ir.trader.journal.ui.util.rememberDateFormatterResources
 import java.time.ZoneId
 
@@ -37,6 +38,7 @@ internal fun FocusSection(
 ) {
     val focusSubjectRequired = stringResource(R.string.focus_subject_required)
     val dateFormatterResources = rememberDateFormatterResources()
+    val localeTag = currentLocaleTag()
 
     var pendingDeleteId by remember { mutableStateOf<String?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -59,7 +61,7 @@ internal fun FocusSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text(active.subject, style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.wellness_started_at, DateFormatter.dateTime(active.startedAtEpochMillis, zone.id)))
+                Text(stringResource(R.string.wellness_started_at, DateFormatter.dateTime(active.startedAtEpochMillis, zone.id, localeTag)))
                 Text(stringResource(R.string.focus_interruptions, active.interruptionCount))
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = { onSave(active.copy(interruptionCount = active.interruptionCount + 1)) }) { Text(stringResource(R.string.focus_record_interruption)) }
