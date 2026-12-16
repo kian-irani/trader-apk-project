@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: UI-I18N — scan every Native UI Kotlin file, migrate remaining Persian/Arabic literals to paired resources, add locale regressions, and remove --paths from the Fast Gate.
+Next action: UI-I18N — finish the page-level locale audit, including remaining accessibility wording and date/number/direction regressions, then close the group only after every acceptance item is verified.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -26,7 +26,7 @@ Next action: UI-I18N — scan every Native UI Kotlin file, migrate remaining Per
 - [x] RESCUE-5.4: اتصال host/dialogهای closed-edit و manual-mark به TradingScreen؛ وضعیت و callbackها مستقل از Dialog window تست شدند؛ Android Debug + Room schema روی exact main commit سبز است. بررسی Dialog-window از Fast Gate خارج و فقط در صورت نیاز در Heavy انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
-**وضعیت: In Progress — تمام مهاجرت‌های محتوای اصلی UI، MT5، Trading Editor، Gallery، accessibility مشترک و DateFormatter به منابع جفت‌شده انجام شده‌اند؛ فقط اجرای gate روی کل UI tree باقی است.**
+**وضعیت: In Progress — مهاجرت‌های اصلی UI و اسکن کامل Native UI tree سبز شده‌اند؛ ممیزی نهایی رشته‌های قابل‌نمایش، عبارت‌های دسترس‌پذیری و رفتار locale هنوز باز است.**
 
 - [x] جایگزینی labelهای مقصدها با @StringRes و stringResource؛ آیکون‌ها مستقل از متن باشند.
 - [x] انتقال عنوان بالای اپ، Back/Settings، labelهای ورودی Today و خطای قالب گم‌شده به منابع جفت‌شده values/strings.xml و values-fa/strings.xml.
@@ -36,7 +36,7 @@ Next action: UI-I18N — scan every Native UI Kotlin file, migrate remaining Per
 - [x] اعمال settings.localeTag روی Android Configuration/LocalContext و هم‌زمانی زبان متن با RTL/LTR؛ تست resolve واقعی رشتهٔ Today در en و fa و حفظ fontScale/ابعاد پنجره.
 - [x] افزودن کنترل برابری کلیدهای English/Persian و اسکنر Kotlin برای string literal فارسی/عربی، از جمله raw string و Unicode escape؛ تست کامنت، char literal و escape.
 - [x] اتصال اسکنر و تست policy به validate-native-quality.py؛ scope اکنون Navigation، Wellness، Life، Personal/Finance، Reports، Backup/Restore، تمام فایل‌های Onboarding/Settings، پنج فایل Planner و Mt5InboxEditDialog/Mt5NotificationDialogHost است؛ featureهای بعدی پس از مهاجرت افزوده می‌شوند.
-- [ ] گسترش اسکنر به تمام app/src/main/java/ir/trader/journal/ui/**/*.kt و رسیدن به صفر literal فارسی/عربی؛ حذف --paths از gate نهایی.
+- [x] گسترش اسکنر به تمام ۸۴ فایل Kotlin در app/src/main/java/ir/trader/journal/ui/**/*.kt؛ Fast Gate بدون --paths اجرا شد و صفر literal فارسی/عربی یافت؛ برابری resource keyها تأیید شد.
 - [x] مهاجرت Today/Dashboard به منابع جفت‌شده و پوشش تست locale.
 - [x] مهاجرت Personal/Finance به منابع جفت‌شده، انتقال متن‌های validation/error/empty/loading و تست Compose برای locale انگلیسی و فارسی.
 - [x] مهاجرت Reports (Life/Wellness/Finance) به منابع جفت‌شده و تست locale انگلیسی/فارسی، توضیح تفکیک ارز و حالت‌های خالی.

@@ -12,3 +12,4 @@
 - MT5 notification cards now localize ticket references through paired Persian/English resources, with an English-locale TradingScreen regression.
 - Shared component and DesignSystemGallery copy now use paired locale resources; TalkBack separators follow the active language, and fake gallery balance/performance samples were removed.
 - Jalali long-date, month/year and duration formatting now use paired locale resources across Planner, Today and Wellness, with Persian/English JVM regression coverage.
+- The Fast Gate localization guard now scans all 84 Native UI Kotlin files without a path allowlist; the full-tree scan, English/Persian resource-key parity, unit tests, Debug APK assembly and Room schema history all passed.

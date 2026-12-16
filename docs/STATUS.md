@@ -2,7 +2,7 @@
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v15 · full-app backup codec v12.
 Room artifact: generated snapshots 1..15 are committed by KSP autorecord; Room v15 matches the source schema.
-CI: Android Debug + Room schema و Safe topic branch cleanup روی latest main سبز هستند؛ DateFormatter و آزمون‌های locale فارسی/انگلیسی روی exact-head تأیید شدند؛ docs-sync و suiteهای UI-I18N موفق‌اند.
+CI: Fast Gate روی آخرین code SHA سبز است؛ اسکن کامل ۸۴ فایل Kotlin در UI، resource-key parity، testDebugUnitTest، assembleDebug و Room schema v1..15 موفق‌اند.
 GitHub Settings: active branch protection cannot be verified through the integration; see Needs-User and REPO-STATE report.
 
 ## Milestone states
@@ -12,7 +12,7 @@ GitHub Settings: active branch protection cannot be verified through the integra
 | TRADE-EDIT B2/C | Implemented | stateless content، host-state/callbacks و closed-edit/manual-mark wiring در TradingScreen تکمیل؛ Dialog-window checks فقط Heavy. |
 | M3-M4 | Implemented | تمام معیارهای domain، Room v15، backup v12، repository، profile UI، trade-editor sizing preview و گزارش جداگانهٔ هر profile/currency روی Fast Gate دقیق سبز هستند. |
 | NATIVE-10 / MT5 | Partial | Inbox، exact account+source-ticket matching و auto-apply محدود به DEAL خروج کامل با audit/Undo حاضر؛ device lifecycle QA باز است. |
-| UI-I18N | Partial | همهٔ محتوای UI، Gallery، accessibility مشترک و DateFormatter دو‌زبانه شده‌اند؛ فقط اسکن کامل UI tree و حذف --paths از gate باقی است. |
+| UI-I18N | Partial | اسکن کامل UI tree بدون --paths سبز است؛ ممیزی نهایی عبارت‌های accessibility، متن‌های قابل‌نمایش و رفتار locale باقی است. |
 | O4 | Partial | NavigationBar در compact حاضر؛ NavigationRail برای Medium/Expanded با APIهای stable موجود باقی است. |
 | UI-MOTION / UI-A11Y | Partial | reduced-motion و semantics مشترک حاضر؛ Heavy UI و audit صفحه‌ای باز است. |
 | NATIVE-15 / RC | Blocked | Heavy gate، device QA، signing و پذیرش انتشار لازم‌اند. |
@@ -35,4 +35,4 @@ GitHub Settings: active branch protection cannot be verified through the integra
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. UI-I18N: اسکن کامل تمام فایل‌های app/src/main/java/ir/trader/journal/ui/**/*.kt و حذف --paths از gate نهایی.
+1. UI-I18N: ممیزی رشته‌های قابل‌نمایش و عبارت‌های accessibility؛ افزودن regressionهای فارسی/انگلیسی برای هر مورد باقی‌مانده، سپس بستن گروه.
