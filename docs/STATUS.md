@@ -12,7 +12,7 @@ GitHub Settings: active branch protection cannot be verified through the integra
 | TRADE-EDIT B2/C | Implemented | stateless content، host-state/callbacks و closed-edit/manual-mark wiring در TradingScreen تکمیل؛ Dialog-window checks فقط Heavy. |
 | M3-M4 | Implemented | تمام معیارهای domain، Room v15، backup v12، repository، profile UI، trade-editor sizing preview و گزارش جداگانهٔ هر profile/currency روی Fast Gate دقیق سبز هستند. |
 | NATIVE-10 / MT5 | Partial | Inbox، exact account+source-ticket matching و auto-apply محدود به DEAL خروج کامل با audit/Undo حاضر؛ device lifecycle QA باز است. |
-| UI-I18N | Partial | اسکن ۸۴ فایل و ۱۱۴۶ کلید جفت سبز؛ زمان‌های Sleep، Wellness، SessionClock، DailyTimeline، Planner و ReminderSection از locale فعال پیروی می‌کنند؛ JVM formatter در Fast Gate PASS؛ heatmap hour axis، Heavy Compose و audit صفحه‌ای باز است. |
+| UI-I18N | Partial | اسکن ۸۴ فایل و ۱۱۴۶ کلید جفت سبز؛ زمان‌های Sleep، Wellness، SessionClock، DailyTimeline، Planner، Reminder و heatmap از locale فعال پیروی می‌کنند؛ JVM formatter در Fast Gate PASS؛ Backup preview، Heavy Compose و audit صفحه‌ای باز است. |
 | O4 | Partial | NavigationBar در compact حاضر؛ NavigationRail برای Medium/Expanded با APIهای stable موجود باقی است. |
 | UI-MOTION / UI-A11Y | Partial | reduced-motion و semantics مشترک حاضر؛ Heavy UI و audit صفحه‌ای باز است. |
 | NATIVE-15 / RC | Blocked | Heavy gate، device QA، signing و پذیرش انتشار لازم‌اند. |
@@ -35,4 +35,4 @@ GitHub Settings: active branch protection cannot be verified through the integra
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. UI-I18N: محور ساعت heatmap گزارش و ساعت در اعلان TalkBack را با locale فعال هماهنگ کن؛ سپس Heavy Compose regressions و audit صفحه‌ای TalkBack/font-scale/date/number/direction را تکمیل کن.
+1. UI-I18N: timestamp و ارقام Backup preview را با locale/timezone فعال قالب‌بندی کن؛ سپس Heavy Compose regressions و audit صفحه‌ای TalkBack/font-scale/date/number/direction را تکمیل کن.

@@ -1,4 +1,5 @@
 ## Unreleased
+- Trading report heatmap hour-axis labels and TalkBack hour announcements now use the active locale while preserving the 00–23 LTR axis.
 - Reminder list times now follow the active locale; the editor's HH:mm input and parsing remain ASCII. Persian/English Compose regressions were added; their execution remains Heavy-only.
 - Planner, Daily Checklist and Today task-time displays now follow the active locale; TaskEditor retains its existing ASCII HH:mm formatter. The pure-JVM locale formatter regression is included in Fast Gate; Compose UI regressions remain Heavy-only.
 - SessionClock and DailyTimeline now format displayed times and TalkBack announcements with the active locale; Persian/English Compose regression coverage is included, while their UI execution remains Heavy-only.
