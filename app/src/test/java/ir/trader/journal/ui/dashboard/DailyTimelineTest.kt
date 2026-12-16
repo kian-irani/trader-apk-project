@@ -27,7 +27,7 @@ class DailyTimelineTest {
         val earlier = PlannerTask(id="earlier", title="مطالعه", scheduledDateEpochDay=date.toEpochDay(),
             startMinuteOfDay=600, priority=2, createdAtEpochMillis=1, updatedAtEpochMillis=1)
         composeRule.setContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 DailyTimeline(
                     tasks = listOf(later, earlier),
                     statuses = listOf(
@@ -64,7 +64,7 @@ class DailyTimelineTest {
             updatedAtEpochMillis = 1,
         )
         composeRule.setContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 DailyTimeline(
                     tasks = listOf(task),
                     statuses = listOf(DailyTaskStatus("screen-reader", date.toEpochDay(), DailyTaskState.STARTED)),
@@ -75,6 +75,34 @@ class DailyTimelineTest {
         }
 
         composeRule.onNodeWithContentDescription("07:30، تمرین قدرتی، شروع‌شده").fetchSemanticsNode()
+    }
+
+    @Test fun timelineUsesPersianDigitsForCurrentMarkerAndTaskAnnouncement() {
+        val date = LocalDate.of(2026, 12, 9)
+        val task = PlannerTask(
+            id = "persian-locale",
+            title = "تمرین قدرتی",
+            scheduledDateEpochDay = date.toEpochDay(),
+            startMinuteOfDay = 450,
+            priority = 1,
+            createdAtEpochMillis = 1,
+            updatedAtEpochMillis = 1,
+        )
+        composeRule.setContent {
+            TraderJournalTheme(localeTag = "fa-IR") {
+                DailyTimeline(
+                    tasks = listOf(task),
+                    statuses = listOf(DailyTaskStatus("persian-locale", date.toEpochDay(), DailyTaskState.STARTED)),
+                    date = date,
+                    currentMinuteOfDay = 420,
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("۰۷:۰۰").fetchSemanticsNode()
+        composeRule.onNodeWithText("۰۷:۳۰").fetchSemanticsNode()
+        composeRule.onNodeWithContentDescription("اکنون، ۰۷:۰۰").fetchSemanticsNode()
+        composeRule.onNodeWithContentDescription("۰۷:۳۰، تمرین قدرتی، شروع‌شده").fetchSemanticsNode()
     }
 
     @Test fun timelineKeepsUnscheduledTasksVisible() {
