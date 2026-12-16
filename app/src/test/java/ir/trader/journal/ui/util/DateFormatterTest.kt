@@ -8,17 +8,17 @@ class DateFormatterTest {
     private val persianResources = DateFormatterResources(
         persianMonths = listOf("فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"),
         persianWeekdays = listOf("شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"),
-        longJalaliDateFormat = "%1$s، %2$d %3$s %4$d",
-        monthYearFormat = "%1$s %2$d",
-        durationHoursMinutesFormat = "%1$d ساعت و %2$d دقیقه",
+        longJalaliDateFormat = "%1\$s، %2\$d %3\$s %4\$d",
+        monthYearFormat = "%1\$s %2\$d",
+        durationHoursMinutesFormat = "%1$d ساعت و %2\$d دقیقه",
         durationMinutesFormat = "%1$d دقیقه",
     )
     private val englishResources = DateFormatterResources(
         persianMonths = listOf("Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"),
         persianWeekdays = listOf("Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"),
-        longJalaliDateFormat = "%1$s, %2$d %3$s %4$d",
-        monthYearFormat = "%1$s %2$d",
-        durationHoursMinutesFormat = "%1$d hours and %2$d minutes",
+        longJalaliDateFormat = "%1\$s, %2\$d %3\$s %4\$d",
+        monthYearFormat = "%1\$s %2\$d",
+        durationHoursMinutesFormat = "%1$d hours and %2\$d minutes",
         durationMinutesFormat = "%1$d minutes",
     )
 
