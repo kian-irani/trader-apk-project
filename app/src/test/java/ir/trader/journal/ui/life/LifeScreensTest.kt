@@ -30,6 +30,29 @@ class LifeScreensTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    private fun renderReminderTime(localeTag: String) {
+        val reminder = Reminder(
+            id = "locale-reminder",
+            title = "Wake up",
+            hour = 7,
+            minute = 5,
+            daysMask = 127,
+            createdAtEpochMillis = 1L,
+            updatedAtEpochMillis = 1L,
+        )
+        composeRule.setContent {
+            TraderJournalTheme(localeTag = localeTag) {
+                ReminderSection(
+                    reminders = listOf(reminder),
+                    notificationsGranted = true,
+                    onRequestNotificationPermission = {},
+                    onSave = {},
+                    onDelete = {},
+                )
+            }
+        }
+    }
+
     private fun renderSleepDateRange(localeTag: String) {
         val bedtime = Instant.parse("2026-12-16T22:00:00Z").toEpochMilli()
         val wakeTime = Instant.parse("2026-12-17T05:30:00Z").toEpochMilli()
@@ -244,6 +267,18 @@ class LifeScreensTest {
         composeRule.onNodeWithTag("life_tab_sleep").assertIsDisplayed()
         composeRule.onNodeWithTag("life_tab_habits").assertIsDisplayed()
         assertEquals(0, composeRule.onAllNodesWithTag("life_tab_reminders").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun reminderDisplayTimeUsesEnglishDigits() {
+        renderReminderTime("en-US")
+        composeRule.onNodeWithText("07:05").assertIsDisplayed()
+    }
+
+    @Test
+    fun reminderDisplayTimeUsesPersianDigits() {
+        renderReminderTime("fa-IR")
+        composeRule.onNodeWithText("۰۷:۰۵").assertIsDisplayed()
     }
 
     @Test

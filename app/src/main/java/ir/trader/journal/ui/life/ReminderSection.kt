@@ -25,8 +25,9 @@ import ir.trader.journal.R
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.Reminder
+import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.util.currentLocaleTag
 import java.time.LocalTime
-import java.util.Locale
 
 @Composable
 internal fun ReminderSection(
@@ -36,6 +37,7 @@ internal fun ReminderSection(
     onSave: (Reminder) -> Unit,
     onDelete: (String) -> Unit,
 ) {
+    val localeTag = currentLocaleTag()
     var showEditor by remember { mutableStateOf(false) }
     var title by remember { mutableStateOf("") }
     var note by remember { mutableStateOf("") }
@@ -65,7 +67,7 @@ internal fun ReminderSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text(reminder.title, style = MaterialTheme.typography.titleMedium)
-                Text("%02d:%02d".format(Locale.ROOT, reminder.hour, reminder.minute))
+                Text(DateFormatter.formatTime(LocalTime.of(reminder.hour, reminder.minute), localeTag))
                 reminder.note?.takeIf(String::isNotBlank)?.let { Text(it) }
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = {
