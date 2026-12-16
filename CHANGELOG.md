@@ -1,4 +1,5 @@
 ## Unreleased
+- Life/Wellness report counts and Finance report amounts now use active-locale digits with stable grouping/decimal separators; financial amounts retain LTR presentation. A JVM fa/en formatter regression runs in Fast Gate.
 - Full-app Backup preview now formats export timestamps using the device timezone and active locale, and localizes table/reminder counts; schema version and table identifiers remain technical.
 - Trading report heatmap hour-axis labels and TalkBack hour announcements now use the active locale while preserving the 00–23 LTR axis.
 - Reminder list times now follow the active locale; the editor's HH:mm input and parsing remain ASCII. Persian/English Compose regressions were added; their execution remains Heavy-only.
