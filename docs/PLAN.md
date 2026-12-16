@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: UI-I18N — localize remaining Planner display times while preserving ASCII TaskEditor input, then complete the page-level locale audit and verify the full acceptance criteria.
+Next action: UI-I18N — run the Heavy Compose regressions for Planner/Checklist/Today, SessionClock and DailyTimeline, then complete the page-level TalkBack/font-scale/date/number/direction audit.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -53,7 +53,8 @@ Next action: UI-I18N — localize remaining Planner display times while preservi
 - [x] تاریخ و ساعت رکورد خواب و زمان شروع تمرین تکمیل‌شده با locale فعال قالب‌بندی می‌شوند؛ چهار regression Compose برای fa/en در Sleep و Workout اضافه شد.
 - [x] تاریخ/زمان جلسهٔ فعال Workout، Focus، Hydration و Nutrition از locale فعال تنظیمات پیروی می‌کند؛ regressionهای fa/en برای timestampهای Wellness اضافه شدند.
 - [x] ردیف نوع وعده و زمان Nutrition از resource جفت‌شده استفاده می‌کند و آخرین فراخوانی DateFormatter بدون locale صریح حذف شد.
-- [ ] قالب‌بندی زمان‌های نمایشی Planner، Daily Checklist و Today با locale فعال؛ ورودی زمان TaskEditor همچنان HH:mm لاتین بماند؛ regression JVM و fa/en Compose اضافه و اجرای تست‌های Compose در Heavy تأیید شود.
+- [x] قالب‌بندی زمان‌های نمایشی Planner، Daily Checklist و Today با locale فعال؛ ورودی TaskEditor با formatter اصلی HH:mm لاتین حفظ شد؛ تست JVM formatter در Fast Gate اجرا و PASS شد؛ regressionهای Compose fa/en اضافه و compile شدند.
+- [ ] اجرای Compose regressionهای fa/en برای Planner/Checklist/Today، SessionClock و DailyTimeline در Heavy؛ Fast Gate این کلاس‌ها را اجرا نمی‌کند.
 - [ ] برای هر صفحه: متن عادی، placeholder، validation/error، empty/loading/permission state، accessibility description و محتوای dialog را استخراج کن؛ interpolation و %1$s/%1$d در دو locale یکسان بماند.
 - [ ] تاریخ/عدد/ارز/جهت متن از locale و LTR/RTL پیروی کند؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
