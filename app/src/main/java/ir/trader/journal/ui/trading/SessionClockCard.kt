@@ -23,9 +23,10 @@ import ir.trader.journal.domain.sessions.SessionStatus
 import ir.trader.journal.ui.components.TraderStatusChip
 import ir.trader.journal.ui.components.TraderStatusTone
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.util.currentLocaleTag
 import java.time.Duration
 import java.time.Instant
-import java.time.format.DateTimeFormatter
 
 object SessionClockTags {
     const val CARD = "session_clock_card"
@@ -33,7 +34,6 @@ object SessionClockTags {
     fun row(id: String) = "session_clock_$id"
 }
 
-private val sessionTimeFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 /**
  * Local clocks for London/New York/Tokyo plus Tehran. The [now] parameter is hoisted to keep
@@ -45,6 +45,7 @@ fun SessionClockCard(
     modifier: Modifier = Modifier,
     serverUtcOffsetMinutes: Int? = null,
 ) {
+    val localeTag = currentLocaleTag()
     val tehran = MarketSessionClock.zoneClock("Asia/Tehran", now)
     val cardDescription = stringResource(R.string.session_clock_title)
     Card(
@@ -62,9 +63,9 @@ fun SessionClockCard(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            MarketSessionClock.statuses(now).forEach { SessionRow(it) }
+            MarketSessionClock.statuses(now).forEach { SessionRow(it, localeTag) }
             val tehranLabel = stringResource(R.string.session_tehran)
-            val tehranTime = tehran.localNow.format(sessionTimeFormat)
+            val tehranTime = DateFormatter.formatTime(tehran.localNow.toLocalTime(), localeTag)
             Row(
                 Modifier.fillMaxWidth()
                     .testTag(SessionClockTags.TEHRAN)
@@ -79,7 +80,7 @@ fun SessionClockCard(
             }
             MarketSessionClock.serverTime(now, serverUtcOffsetMinutes)?.let { server ->
                 Text(
-                    stringResource(R.string.session_server_time, server.format(sessionTimeFormat)),
+                    stringResource(R.string.session_server_time, DateFormatter.formatTime(server.toLocalTime(), localeTag)),
                     style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
                 )
             }
@@ -88,7 +89,7 @@ fun SessionClockCard(
 }
 
 @Composable
-private fun SessionRow(status: SessionStatus) {
+private fun SessionRow(status: SessionStatus, localeTag: String) {
     val name = stringResource(
         when (status.session.id) {
             "london" -> R.string.session_london
@@ -98,7 +99,7 @@ private fun SessionRow(status: SessionStatus) {
         },
     )
     val stateLabel = stringResource(if (status.isOpen) R.string.session_open else R.string.session_closed)
-    val time = status.localNow.format(sessionTimeFormat)
+    val time = DateFormatter.formatTime(status.localNow.toLocalTime(), localeTag)
     val accessibilitySeparator = stringResource(R.string.trading_accessibility_separator)
     val countdown = status.untilNextChange
     val next = if (countdown == null) {
