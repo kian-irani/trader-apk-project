@@ -1,9 +1,10 @@
-package ir.trader.journal.ui.planner
+package ir.trader.journal.domain.presentation
 
+import ir.trader.journal.ui.planner.formatMinute
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-class PlannerTextFormattersTest {
+class PlannerTimeFormattingTest {
     @Test
     fun timeDisplayUsesRequestedLocaleWhileEditorDefaultRemainsAscii() {
         assertEquals("10:00", formatMinute(600))
