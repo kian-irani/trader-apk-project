@@ -2,7 +2,7 @@
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v15 · full-app backup codec v12.
 Room artifact: generated snapshots 1..15 are committed by KSP autorecord; Room v15 matches the source schema.
-CI: Fast Gate on latest code SHA is green; the complete 84-file UI scan, resource-key parity, unit tests, Debug APK assembly and generated Room snapshot history are successful.
+CI: Fast Gate on latest main code is green; full 84-file UI scan, 1146 paired resource keys/placeholders, testDebugUnitTest, assembleDebug and generated Room snapshots 1..15 passed.
 GitHub Settings: active branch protection cannot be verified through the integration; see Needs-User and REPO-STATE report.
 
 ## Milestone states
@@ -12,7 +12,7 @@ GitHub Settings: active branch protection cannot be verified through the integra
 | TRADE-EDIT B2/C | Implemented | stateless content، host-state/callbacks و closed-edit/manual-mark wiring در TradingScreen تکمیل؛ Dialog-window checks فقط Heavy. |
 | M3-M4 | Implemented | تمام معیارهای domain، Room v15، backup v12، repository، profile UI، trade-editor sizing preview و گزارش جداگانهٔ هر profile/currency روی Fast Gate دقیق سبز هستند. |
 | NATIVE-10 / MT5 | Partial | Inbox، exact account+source-ticket matching و auto-apply محدود به DEAL خروج کامل با audit/Undo حاضر؛ device lifecycle QA باز است. |
-| UI-I18N | Partial | اسکن کامل UI tree بدون --paths سبز است؛ ممیزی نهایی عبارت‌های accessibility، متن‌های قابل‌نمایش و رفتار locale باقی است. |
+| UI-I18N | Partial | اسکن ۸۴ فایل و ۱۱۴۶ کلید جفت سبز؛ TalkBack MT5 و تاریخ/زمان Sleep و Wellness دوزبانه شد؛ SessionClock/Timeline/Planner و audit صفحه‌ای باقی است. |
 | O4 | Partial | NavigationBar در compact حاضر؛ NavigationRail برای Medium/Expanded با APIهای stable موجود باقی است. |
 | UI-MOTION / UI-A11Y | Partial | reduced-motion و semantics مشترک حاضر؛ Heavy UI و audit صفحه‌ای باز است. |
 | NATIVE-15 / RC | Blocked | Heavy gate، device QA، signing و پذیرش انتشار لازم‌اند. |
@@ -21,7 +21,7 @@ GitHub Settings: active branch protection cannot be verified through the integra
 - Runtime بومی Kotlin/Compose؛ داده محلی Room/DataStore؛ بدون WebView در Android.
 - Room schema v15، snapshotهای پیوسته 1..15؛ فایل‌ها فقط با KSP تولید می‌شوند.
 - Backup codec v12؛ backward decode نسخه‌های v1 تا v11 در Fast Gate دقیق تأیید شد.
-- 1143 کلید English/Persian جفت و یکتا هستند؛ Personal/Finance، Reports، Backup/Restore، Onboarding/Settings، Planner، Trading Editor، MT5، Gallery، metric/stat/stepper accessibility و الگوهای DateFormatter از منابع جفت‌شده استفاده می‌کنند؛ bottom navigation از Material vector icons استفاده می‌کند.
+- 1146 کلید English/Persian جفت و یکتا با placeholderهای همسان هستند؛ Personal/Finance، Reports، Backup/Restore، Onboarding/Settings، Planner، Trading Editor، MT5 preview, Gallery، metric/stat/stepper accessibility و تاریخ/زمان Wellness از منابع جفت‌شده استفاده می‌کنند؛ bottom navigation از Material vector icons استفاده می‌کند.
 - CI روی SHA دقیق؛ CI جایگزین تست فیزیکی یا release نیست.
 
 ## Open work
@@ -35,4 +35,4 @@ GitHub Settings: active branch protection cannot be verified through the integra
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. UI-I18N: ممیزی رشته‌های قابل‌نمایش و عبارت‌های accessibility؛ افزودن regressionهای فارسی/انگلیسی برای هر مورد باقی‌مانده، سپس بستن گروه.
+1. UI-I18N: locale فعال را به SessionClock، DailyTimeline و زمان‌های نمایشی Planner تعمیم بده؛ سپس audit صفحه‌ای TalkBack/font-scale را تکمیل کن.

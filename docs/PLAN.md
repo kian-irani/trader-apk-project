@@ -26,7 +26,7 @@ Next action: UI-I18N — finish the page-level locale audit, including remaining
 - [x] RESCUE-5.4: اتصال host/dialogهای closed-edit و manual-mark به TradingScreen؛ وضعیت و callbackها مستقل از Dialog window تست شدند؛ Android Debug + Room schema روی exact main commit سبز است. بررسی Dialog-window از Fast Gate خارج و فقط در صورت نیاز در Heavy انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
-**وضعیت: In Progress — مهاجرت‌های اصلی UI و اسکن کامل Native UI tree سبز شده‌اند؛ ممیزی نهایی رشته‌های قابل‌نمایش، عبارت‌های دسترس‌پذیری و رفتار locale هنوز باز است.**
+**وضعیت: In Progress — اسکن کامل Native UI tree، parity منابع و چند regression اصلی fa/en سبز شده‌اند؛ audit صفحه‌ای accessibility، اعداد/ساعت‌های باقی‌مانده و بررسی مستقل RTL/font-scale هنوز باز است.**
 
 - [x] جایگزینی labelهای مقصدها با @StringRes و stringResource؛ آیکون‌ها مستقل از متن باشند.
 - [x] انتقال عنوان بالای اپ، Back/Settings، labelهای ورودی Today و خطای قالب گم‌شده به منابع جفت‌شده values/strings.xml و values-fa/strings.xml.
@@ -49,6 +49,10 @@ Next action: UI-I18N — finish the page-level locale audit, including remaining
 - [x] مهاجرت TradeEditorDialogs، TradeManagementDialogHost و trading accessibility strings به منابع جفت‌شده؛ تست‌های locale انگلیسی برای ویرایش/حذف معامله و SessionClock حاضرند و MT5 ticket با assertion انگلیسی در TradingScreen پوشش داده شد.
 - [x] انتقال متن‌های داخلی DesignSystemGallery و اعلان دسترس‌پذیری metric card، stat tile و stepper به منابع جفت‌شده؛ تست‌های locale انگلیسی اضافه شدند و مقادیر ساختگی balance/win-rate به placeholder تبدیل شدند.
 - [x] انتقال DateFormatter به الگوهای جفت‌شدهٔ تاریخ بلند جلالی، ماه/سال و مدت؛ استفادهٔ مجدد از آرایه‌های ماه/روز دوزبانه و پوشش تست JVM برای فرمت فارسی و انگلیسی.
+- [x] توضیح TalkBack پیش‌نمایش تغییرات MT5 به جملهٔ کامل جفت‌شدهٔ en/fa منتقل شد؛ regression جداگانه برای عبارت اتصال هر دو زبان افزوده شد.
+- [x] تاریخ و ساعت رکورد خواب و زمان شروع تمرین تکمیل‌شده با locale فعال قالب‌بندی می‌شوند؛ چهار regression Compose برای fa/en در Sleep و Workout اضافه شد.
+- [x] تاریخ/زمان جلسهٔ فعال Workout، Focus، Hydration و Nutrition از locale فعال تنظیمات پیروی می‌کند؛ regressionهای fa/en برای timestampهای Wellness اضافه شدند.
+- [x] ردیف نوع وعده و زمان Nutrition از resource جفت‌شده استفاده می‌کند و آخرین فراخوانی DateFormatter بدون locale صریح حذف شد.
 - [ ] برای هر صفحه: متن عادی، placeholder، validation/error، empty/loading/permission state، accessibility description و محتوای dialog را استخراج کن؛ interpolation و %1$s/%1$d در دو locale یکسان بماند.
 - [ ] تاریخ/عدد/ارز/جهت متن از locale و LTR/RTL پیروی کند؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
