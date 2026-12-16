@@ -422,6 +422,7 @@
     <string name="workout_weight_kg">%1$s kg</string>
     <string name="workout_weight_not_recorded">Weight not recorded</string>
     <string name="workout_delete_active_session">Delete active session</string>
+    <string name="workout_session_time_duration">%1$s • %2$s</string>
     <string name="workout_set_count">Recorded exercises / sets: %1$d</string>
     <string name="workout_delete_session">Delete session</string>
     <string name="workout_delete_set_title">Delete exercise set</string>

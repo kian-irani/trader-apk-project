@@ -11,7 +11,9 @@ import androidx.compose.ui.test.performTextInput
 import ir.trader.journal.domain.model.Habit
 import ir.trader.journal.domain.model.HabitLog
 import ir.trader.journal.domain.model.Reminder
+import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
+import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import org.junit.Assert.assertEquals
@@ -27,6 +29,43 @@ import org.robolectric.annotation.Config
 class LifeScreensTest {
     @get:Rule
     val composeRule = createComposeRule()
+
+    private fun renderSleepDateRange(localeTag: String) {
+        val bedtime = Instant.parse("2026-12-16T22:00:00Z").toEpochMilli()
+        val wakeTime = Instant.parse("2026-12-17T05:30:00Z").toEpochMilli()
+        composeRule.setContent {
+            TraderJournalTheme(localeTag = localeTag) {
+                LifeScreen(
+                    sleepRecords = listOf(
+                        SleepRecord(id = "locale-sleep", bedtimeEpochMillis = bedtime, wakeTimeEpochMillis = wakeTime, createdAtEpochMillis = 1L),
+                    ),
+                    habits = emptyList(),
+                    todayLogs = emptyList(),
+                    reminders = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    onSaveSleep = {},
+                    onDeleteSleep = {},
+                    onSaveHabit = {},
+                    onSaveHabitLog = {},
+                    onSaveReminder = {},
+                    onDeleteReminder = {},
+                    enabledModules = setOf("sleep"),
+                )
+            }
+        }
+    }
+
+    @Test
+    fun sleepDateAndTimeRespectEnglishLocale() {
+        renderSleepDateRange("en-US")
+        composeRule.onNodeWithText("2026/12/17 • 01:30 to 09:00").assertIsDisplayed()
+    }
+
+    @Test
+    fun sleepDateAndTimeRespectPersianLocale() {
+        renderSleepDateRange("fa-IR")
+        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۶ • ۰۱:۳۰ تا ۰۹:۰۰").assertIsDisplayed()
+    }
 
     @Test
     fun englishLocaleUsesEnglishResourcesAcrossLifeSections() {

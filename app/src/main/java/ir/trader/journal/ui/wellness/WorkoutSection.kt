@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
@@ -52,6 +53,7 @@ internal fun WorkoutSection(
     val workoutDaysRequired = stringResource(R.string.workout_days_required)
     val invalidWorkoutSet = stringResource(R.string.workout_set_invalid)
     val dateFormatterResources = rememberDateFormatterResources()
+    val localeTag = LocalConfiguration.current.locales[0].toLanguageTag()
 
     var pendingDelete by remember { mutableStateOf<Pair<String, String>?>(null) }
     var showPlanEditor by remember { mutableStateOf(false) }
@@ -147,7 +149,13 @@ internal fun WorkoutSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(session.title, style = MaterialTheme.typography.titleMedium)
-                Text("${DateFormatter.dateTime(session.startedAtEpochMillis, zone.id)} • ${DateFormatter.durationMinutes(session.durationMinutes ?: 0, dateFormatterResources)}")
+                Text(
+                    stringResource(
+                        R.string.workout_session_time_duration,
+                        DateFormatter.dateTime(session.startedAtEpochMillis, zone.id, localeTag),
+                        DateFormatter.durationMinutes(session.durationMinutes ?: 0, dateFormatterResources),
+                    ),
+                )
                 val sessionSets = sets.filter { it.sessionId == session.id }
                 Text(stringResource(R.string.workout_set_count, sessionSets.size))
                 sessionSets.forEach { set ->

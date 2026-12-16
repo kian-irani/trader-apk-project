@@ -11,11 +11,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.util.DateFormatter
 import ir.trader.journal.domain.model.SleepRecord
 import java.time.Instant
 import java.time.ZoneId
@@ -32,6 +34,7 @@ internal fun SleepSection(
     onImport: () -> Unit,
     onDelete: (String) -> Unit,
 ) {
+    val localeTag = LocalConfiguration.current.locales[0].toLanguageTag()
     Text(stringResource(R.string.life_sleep_auto_title), style = MaterialTheme.typography.titleLarge)
     Text(
         stringResource(R.string.life_sleep_source_description),
@@ -61,7 +64,15 @@ internal fun SleepSection(
             val end = Instant.ofEpochMilli(record.wakeTimeEpochMillis).atZone(zone)
             Card {
                 Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                    Text(stringResource(R.string.life_sleep_time_range, start.toLocalDate().toString(), start.toLocalTime().toString(), end.toLocalTime().toString()), style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        stringResource(
+                            R.string.life_sleep_time_range,
+                            DateFormatter.formatDate(start.toLocalDate(), localeTag),
+                            DateFormatter.formatTime(start.toLocalTime(), localeTag),
+                            DateFormatter.formatTime(end.toLocalTime(), localeTag),
+                        ),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                     Text(stringResource(R.string.life_sleep_duration, record.durationMinutes / 60, record.durationMinutes % 60))
                     record.note?.takeIf(String::isNotBlank)?.let { Text(it) }
                     TextButton(onClick = { onDelete(record.id) }) { Text(stringResource(R.string.life_delete_local_sleep)) }

@@ -21,6 +21,7 @@ import ir.trader.journal.domain.model.HydrationEntry
 import ir.trader.journal.domain.model.NutritionEntry
 import ir.trader.journal.domain.model.WorkoutPlan
 import ir.trader.journal.domain.model.WorkoutSession
+import java.time.Instant
 import ir.trader.journal.domain.model.ExerciseSet
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
@@ -36,6 +37,34 @@ import org.robolectric.annotation.Config
 class WellnessScreensTest {
     @get:Rule
     val composeRule = createComposeRule()
+
+    private fun renderCompletedWorkoutDate(localeTag: String) {
+        val startedAt = Instant.parse("2026-12-16T08:30:00Z").toEpochMilli()
+        val session = WorkoutSession(
+            id = "locale-completed-workout",
+            title = "Completed workout",
+            startedAtEpochMillis = startedAt,
+            endedAtEpochMillis = startedAt + 65L * 60L * 1000L,
+            createdAtEpochMillis = startedAt,
+        )
+        render(
+            workoutSessions = listOf(session),
+            enabledModules = setOf("fitness"),
+            localeTag = localeTag,
+        )
+    }
+
+    @Test
+    fun completedWorkoutDateAndTimeRespectEnglishLocale() {
+        renderCompletedWorkoutDate("en-US")
+        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun completedWorkoutDateAndTimeRespectPersianLocale() {
+        renderCompletedWorkoutDate("fa-IR")
+        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).performScrollTo().assertIsDisplayed()
+    }
 
     private fun render(
         onSaveWorkoutPlan: (WorkoutPlan) -> Unit = {},
