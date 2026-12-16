@@ -127,7 +127,7 @@ private fun TimelineTaskRow(
     }
     Row(
         modifier = modifier.fillMaxWidth()
-            .testTag("timeline_task_\${task.id}")
+            .testTag("timeline_task_${task.id}")
             .semantics(mergeDescendants = true) {
                 contentDescription = announcement
             },

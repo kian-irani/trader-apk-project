@@ -40,14 +40,14 @@ class DailyTimelineTest {
             }
         }
         composeRule.onNodeWithText("08:20").fetchSemanticsNode()
-        composeRule.onNodeWithText("اکنون").fetchSemanticsNode()
+        composeRule.onNodeWithText("Now").fetchSemanticsNode()
         composeRule.onNodeWithText("مطالعه").fetchSemanticsNode()
         composeRule.onNodeWithText("تمرین").fetchSemanticsNode()
-        composeRule.onNodeWithText("انجام‌شده").fetchSemanticsNode()
-        composeRule.onNodeWithText("لغوشده").fetchSemanticsNode()
+        composeRule.onNodeWithText("Completed").fetchSemanticsNode()
+        composeRule.onNodeWithText("Cancelled").fetchSemanticsNode()
         composeRule.onNodeWithTag("timeline_now").fetchSemanticsNode()
-        composeRule.onNodeWithContentDescription("اکنون، 08:20").fetchSemanticsNode()
-        composeRule.onNodeWithContentDescription("10:00، مطالعه، انجام‌شده").fetchSemanticsNode()
+        composeRule.onNodeWithContentDescription("Now, 08:20").fetchSemanticsNode()
+        composeRule.onNodeWithContentDescription("10:00, مطالعه, Completed").fetchSemanticsNode()
         composeRule.onNodeWithTag("timeline_task_earlier").fetchSemanticsNode()
     }
 
@@ -74,7 +74,7 @@ class DailyTimelineTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("07:30، تمرین قدرتی، شروع‌شده").fetchSemanticsNode()
+        composeRule.onNodeWithContentDescription("07:30, تمرین قدرتی, Started").fetchSemanticsNode()
     }
 
     @Test fun timelineUsesPersianDigitsForCurrentMarkerAndTaskAnnouncement() {
