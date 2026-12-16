@@ -2,7 +2,7 @@
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v15 · full-app backup codec v12.
 Room artifact: generated snapshots 1..15 are committed by KSP autorecord; Room v15 matches the source schema.
-CI: Fast Gate روی آخرین code SHA سبز است؛ اسکن کامل ۸۴ فایل Kotlin در UI، resource-key parity، testDebugUnitTest، assembleDebug و Room schema v1..15 موفق‌اند.
+CI: Fast Gate on latest code SHA is green; the complete 84-file UI scan, resource-key parity, unit tests, Debug APK assembly and generated Room snapshot history are successful.
 GitHub Settings: active branch protection cannot be verified through the integration; see Needs-User and REPO-STATE report.
 
 ## Milestone states
