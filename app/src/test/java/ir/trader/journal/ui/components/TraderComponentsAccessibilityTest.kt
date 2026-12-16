@@ -10,6 +10,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
 import ir.trader.journal.ui.theme.TraderJournalTheme
+import ir.trader.journal.domain.presentation.PnlTone
+import ir.trader.journal.ui.components.v2.TraderStatTile
+import ir.trader.journal.ui.components.v2.TraderStepper
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -44,6 +47,32 @@ class TraderComponentsAccessibilityTest {
         composeRule.onNodeWithContentDescription("در انتظار بررسی").assertIsDisplayed()
     }
 
+
+
+    @Test
+    fun metricTilesAndStepperUseEnglishTalkBackSeparators() {
+        composeRule.setContent {
+            TraderJournalTheme(localeTag = "en-US") {
+                Column {
+                    TraderMetricCard(label = "Net profit", value = "125 USD")
+                    TraderStatTile(label = "Average R", value = "1.25", tone = PnlTone.PROFIT)
+                    TraderStepper(
+                        label = "Risk",
+                        valueText = "1%",
+                        onDecrement = {},
+                        onIncrement = {},
+                        stepAccessibilityDescription = "Step size 0.1%",
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("Net profit, 125 USD").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Average R, 1.25").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Decrease, Risk, Step size 0.1%").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Risk, 1%").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Increase, Risk, Step size 0.1%").assertIsDisplayed()
+    }
 
     @Test
     fun loadingAndErrorStatesExposeTextualMeaningWithoutRelyingOnColor() {

@@ -12,6 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDirection
 import ir.trader.journal.domain.presentation.PnlTone
@@ -28,7 +30,7 @@ fun TraderStatTile(
     modifier: Modifier = Modifier,
     tone: PnlTone = PnlTone.FLAT,
     supportingText: String? = null,
-    announcement: String = "$label، $value",
+    announcement: String = stringResource(R.string.trading_accessibility_label_value, label, value),
 ) {
     val semantic = traderSemanticColors()
     val scheme = MaterialTheme.colorScheme

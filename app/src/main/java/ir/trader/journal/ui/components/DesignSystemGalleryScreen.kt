@@ -12,6 +12,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import ir.trader.journal.ui.theme.TraderSpacing
 
 /**
@@ -30,9 +32,9 @@ fun DesignSystemGalleryScreen(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
         ) {
-            Text("کتابخانه طراحی", style = MaterialTheme.typography.headlineLarge)
+            Text(stringResource(R.string.design_gallery_title), style = MaterialTheme.typography.headlineLarge)
             Text(
-                "نمونه اجزای مشترک، سلسله‌مراتب تایپوگرافی و وضعیت‌های معنایی",
+                stringResource(R.string.design_gallery_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -40,52 +42,52 @@ fun DesignSystemGalleryScreen(
 
         Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
             TraderSectionHeader(
-                title = "شاخص‌ها",
-                subtitle = "کارت‌های عددی با اعلان یکپارچه برای صفحه‌خوان",
+                title = stringResource(R.string.design_gallery_metrics_title),
+                subtitle = stringResource(R.string.design_gallery_metrics_subtitle),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
                 TraderMetricCard(
-                    label = "مانده حساب",
-                    value = "۱۲٬۵۰۰ USD",
-                    supportingText = "نمونه نمایشی",
+                    label = stringResource(R.string.design_gallery_balance_label),
+                    value = stringResource(R.string.design_gallery_balance_value),
+                    supportingText = stringResource(R.string.design_gallery_sample_caption),
                     modifier = Modifier.weight(1f),
                 )
                 TraderMetricCard(
-                    label = "نرخ برد",
-                    value = "۶۸٪",
-                    supportingText = "۲۵ معامله دارای نتیجه",
+                    label = stringResource(R.string.design_gallery_win_rate_label),
+                    value = stringResource(R.string.design_gallery_win_rate_value),
+                    supportingText = stringResource(R.string.design_gallery_completed_trades),
                     modifier = Modifier.weight(1f),
                 )
             }
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
-            TraderSectionHeader("وضعیت‌ها", "رنگ به‌تنهایی وضعیت را منتقل نمی‌کند")
+            TraderSectionHeader(stringResource(R.string.design_gallery_statuses_title), stringResource(R.string.design_gallery_statuses_subtitle))
             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                TraderStatusChip("فعال", TraderStatusTone.POSITIVE)
-                TraderStatusChip("در حال بررسی", TraderStatusTone.ATTENTION)
-                TraderStatusChip("خطا", TraderStatusTone.NEGATIVE)
+                TraderStatusChip(stringResource(R.string.design_gallery_status_active), TraderStatusTone.POSITIVE)
+                TraderStatusChip(stringResource(R.string.design_gallery_status_review), TraderStatusTone.ATTENTION)
+                TraderStatusChip(stringResource(R.string.design_gallery_status_error), TraderStatusTone.NEGATIVE)
             }
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
-            TraderSectionHeader("حالت خالی", "وقتی داده‌ای ثبت نشده است")
+            TraderSectionHeader(stringResource(R.string.design_gallery_empty_title), stringResource(R.string.design_gallery_empty_subtitle))
             TraderEmptyState(
-                title = "معامله‌ای ثبت نشده است",
-                message = "پس از ثبت دستی یا واردکردن تأییدشده MT5، سوابق در این بخش نمایش داده می‌شوند.",
+                title = stringResource(R.string.design_gallery_empty_state_title),
+                message = stringResource(R.string.design_gallery_empty_state_message),
             )
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-            TraderSectionHeader("مقیاس تایپوگرافی")
-            Text("عنوان اصلی", style = MaterialTheme.typography.headlineMedium)
-            Text("عنوان بخش", style = MaterialTheme.typography.titleLarge)
-            Text("متن توضیحی برای خوانایی در اندازه‌های مختلف", style = MaterialTheme.typography.bodyMedium)
-            Text("متن کمکی و برچسب", style = MaterialTheme.typography.labelSmall)
+            TraderSectionHeader(stringResource(R.string.design_gallery_typography_title))
+            Text(stringResource(R.string.design_gallery_typography_headline), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.design_gallery_typography_section), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.design_gallery_typography_body), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.design_gallery_typography_label), style = MaterialTheme.typography.labelSmall)
         }
 
         OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
-            Text("نمونه کنترل غیرفعال")
+            Text(stringResource(R.string.design_gallery_disabled_button))
         }
     }
 }

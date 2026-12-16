@@ -38,6 +38,8 @@ fun TraderStepper(
 ) {
     val decrease = stringResource(R.string.v2_stepper_decrease)
     val increase = stringResource(R.string.v2_stepper_increase)
+    val accessibilitySeparator = stringResource(R.string.trading_accessibility_separator)
+    val defaultValueAnnouncement = stringResource(R.string.trading_accessibility_label_value, label, valueText)
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -46,7 +48,7 @@ fun TraderStepper(
         FilledTonalIconButton(
             onClick = onDecrement,
             enabled = canDecrement,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = listOfNotNull(decrease, label, stepAccessibilityDescription).filter { it.isNotBlank() }.joinToString("، ") },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = listOfNotNull(decrease, label, stepAccessibilityDescription).filter { it.isNotBlank() }.joinToString(accessibilitySeparator) },
         ) {
             Text("−", style = MaterialTheme.typography.titleLarge)
         }
@@ -62,7 +64,7 @@ fun TraderStepper(
             )
             Text(
                 valueText,
-                modifier = Modifier.semantics { contentDescription = valueAccessibilityDescription ?: "$label، $valueText" },
+                modifier = Modifier.semantics { contentDescription = valueAccessibilityDescription ?: defaultValueAnnouncement },
                 style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
@@ -71,7 +73,7 @@ fun TraderStepper(
         FilledTonalIconButton(
             onClick = onIncrement,
             enabled = canIncrement,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = listOfNotNull(increase, label, stepAccessibilityDescription).filter { it.isNotBlank() }.joinToString("، ") },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = listOfNotNull(increase, label, stepAccessibilityDescription).filter { it.isNotBlank() }.joinToString(accessibilitySeparator) },
         ) {
             Text("+", style = MaterialTheme.typography.titleLarge)
         }

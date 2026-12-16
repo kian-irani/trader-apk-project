@@ -29,10 +29,25 @@ class DesignSystemGalleryTest {
         }
 
         composeRule.onNodeWithText("کتابخانه طراحی").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("مانده حساب، ۱۲٬۵۰۰ USD").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("نمونه مانده حساب، — USD").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("در حال بررسی").assertIsDisplayed()
         composeRule.onNodeWithText("معامله‌ای ثبت نشده است").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("نمونه کنترل غیرفعال").performScrollTo().assertIsDisplayed()
+    }
+
+
+    @Test
+    fun galleryRendersEnglishCopyAndAccessibleMetrics() {
+        composeRule.setContent {
+            TraderJournalTheme(localeTag = "en-US") {
+                DesignSystemGalleryScreen()
+            }
+        }
+
+        composeRule.onNodeWithText("Design system gallery").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Balance sample, — USD").assertIsDisplayed()
+        composeRule.onNodeWithText("No trades recorded").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Disabled control sample").performScrollTo().assertIsDisplayed()
     }
 
     @Test

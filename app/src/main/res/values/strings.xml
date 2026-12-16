@@ -1166,4 +1166,30 @@
     <string name="trade_management_delete_message">This record will be removed from the local journal.</string>
     <string name="trading_accessibility_separator">, </string>
 
+    <string name="trading_accessibility_label_value">%1$s, %2$s</string>
+    <string name="design_gallery_title">Design system gallery</string>
+    <string name="design_gallery_description">Samples of shared components, typography hierarchy and semantic states</string>
+    <string name="design_gallery_metrics_title">Metrics</string>
+    <string name="design_gallery_metrics_subtitle">Accessible metric cards for screen readers</string>
+    <string name="design_gallery_balance_label">Balance sample</string>
+    <string name="design_gallery_balance_value">— USD</string>
+    <string name="design_gallery_sample_caption">Illustrative only; no account data</string>
+    <string name="design_gallery_win_rate_label">Win-rate sample</string>
+    <string name="design_gallery_win_rate_value">—%</string>
+    <string name="design_gallery_completed_trades">No completed trades</string>
+    <string name="design_gallery_statuses_title">Statuses</string>
+    <string name="design_gallery_statuses_subtitle">Color is never the only status indicator</string>
+    <string name="design_gallery_status_active">Active</string>
+    <string name="design_gallery_status_review">Needs review</string>
+    <string name="design_gallery_status_error">Error</string>
+    <string name="design_gallery_empty_title">Empty state</string>
+    <string name="design_gallery_empty_subtitle">When no data has been recorded</string>
+    <string name="design_gallery_empty_state_title">No trades recorded</string>
+    <string name="design_gallery_empty_state_message">Manually entered or approved MT5 records appear here.</string>
+    <string name="design_gallery_typography_title">Typography scale</string>
+    <string name="design_gallery_typography_headline">Headline</string>
+    <string name="design_gallery_typography_section">Section title</string>
+    <string name="design_gallery_typography_body">Body text for readability at different sizes</string>
+    <string name="design_gallery_typography_label">Helper text and label</string>
+    <string name="design_gallery_disabled_button">Disabled control sample</string>
 </resources>

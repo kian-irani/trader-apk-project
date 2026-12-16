@@ -23,6 +23,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import ir.trader.journal.ui.theme.TraderSpacing
 
 enum class TraderStatusTone { NEUTRAL, POSITIVE, ATTENTION, NEGATIVE }
@@ -64,7 +66,7 @@ fun TraderMetricCard(
     value: String,
     modifier: Modifier = Modifier,
     supportingText: String? = null,
-    announcement: String = "$label، $value",
+    announcement: String = stringResource(R.string.trading_accessibility_label_value, label, value),
 ) {
     Card(
         modifier = modifier.semantics(mergeDescendants = true) {

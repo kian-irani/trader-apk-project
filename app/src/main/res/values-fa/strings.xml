@@ -1166,4 +1166,30 @@
     <string name="trade_management_delete_message">این رکورد از ژورنال محلی حذف می‌شود.</string>
     <string name="trading_accessibility_separator">، </string>
 
+    <string name="trading_accessibility_label_value">%1$s، %2$s</string>
+    <string name="design_gallery_title">گالری سیستم طراحی</string>
+    <string name="design_gallery_description">نمونه‌هایی از اجزای مشترک، سلسله‌مراتب تایپوگرافی و وضعیت‌های معنایی</string>
+    <string name="design_gallery_metrics_title">شاخص‌ها</string>
+    <string name="design_gallery_metrics_subtitle">کارت‌های شاخص با اعلان مناسب برای صفحه‌خوان</string>
+    <string name="design_gallery_balance_label">نمونه مانده حساب</string>
+    <string name="design_gallery_balance_value">— USD</string>
+    <string name="design_gallery_sample_caption">صرفاً نمایشی؛ دادهٔ حساب واقعی نیست</string>
+    <string name="design_gallery_win_rate_label">نمونه نرخ برد</string>
+    <string name="design_gallery_win_rate_value">—٪</string>
+    <string name="design_gallery_completed_trades">معاملهٔ بسته‌شده‌ای ثبت نشده است</string>
+    <string name="design_gallery_statuses_title">وضعیت‌ها</string>
+    <string name="design_gallery_statuses_subtitle">رنگ به‌تنهایی وضعیت را منتقل نمی‌کند</string>
+    <string name="design_gallery_status_active">فعال</string>
+    <string name="design_gallery_status_review">نیازمند بررسی</string>
+    <string name="design_gallery_status_error">خطا</string>
+    <string name="design_gallery_empty_title">حالت خالی</string>
+    <string name="design_gallery_empty_subtitle">وقتی داده‌ای ثبت نشده است</string>
+    <string name="design_gallery_empty_state_title">معامله‌ای ثبت نشده است</string>
+    <string name="design_gallery_empty_state_message">سوابق دستی یا MT5 تأییدشده در این بخش نمایش داده می‌شوند.</string>
+    <string name="design_gallery_typography_title">مقیاس تایپوگرافی</string>
+    <string name="design_gallery_typography_headline">عنوان اصلی</string>
+    <string name="design_gallery_typography_section">عنوان بخش</string>
+    <string name="design_gallery_typography_body">متن توضیحی برای خوانایی در اندازه‌های مختلف</string>
+    <string name="design_gallery_typography_label">متن کمکی و برچسب</string>
+    <string name="design_gallery_disabled_button">نمونه کنترل غیرفعال</string>
 </resources>
