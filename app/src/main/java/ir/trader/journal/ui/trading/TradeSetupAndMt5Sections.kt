@@ -245,7 +245,7 @@ internal fun Mt5InboxSection(
                         Text(stringResource(R.string.mt5_event_volume_price, formatTradePrice(event.volume), event.price?.let(::formatTradePrice) ?: "—"))
                         Text(stringResource(R.string.mt5_event_levels, event.stopLoss?.let(::formatTradePrice) ?: "—", event.takeProfit?.let(::formatTradePrice) ?: "—"))
                         event.profit?.let { Text(stringResource(R.string.mt5_event_profit, formatTradePrice(it), event.profitCurrency.orEmpty())) }
-                        Text("Ticket: ${event.referenceTicket}", style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.mt5_ticket_label, event.referenceTicket), style = MaterialTheme.typography.bodySmall)
                         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                             TextButton(onClick = { onEdit(event) }) { Text(stringResource(R.string.mt5_edit_event)) }
                             if (event.eventKind == Mt5EventKind.DEAL) {

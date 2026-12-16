@@ -626,6 +626,7 @@
     <string name="mt5_event_volume_price">حجم: %1$s  |  قیمت: %2$s</string>
     <string name="mt5_event_levels">SL: %1$s  |  TP: %2$s</string>
     <string name="mt5_event_profit">سود/زیان اعلان: %1$s %2$s</string>
+    <string name="mt5_ticket_label">تیکت: %1$s</string>
     <string name="mt5_edit_event">اصلاح اطلاعات</string>
     <string name="mt5_register_open_trade">ثبت معامله باز</string>
     <string name="mt5_register_exit">ثبت خروج</string>

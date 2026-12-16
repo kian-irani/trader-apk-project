@@ -439,6 +439,7 @@ class TradingScreenTest {
         compose.onNodeWithText("Trading journal").assertIsDisplayed()
         compose.onNodeWithText("MT5 trading notifications").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Awaiting review: 1").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Ticket: 456").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Mark reviewed").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("trade_metric_open").assertIsDisplayed()
         compose.onNodeWithTag("trade_open_section").performScrollTo().assertIsDisplayed()
