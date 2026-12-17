@@ -526,7 +526,7 @@
 <string name="life_sleep_empty_title">No data has been imported from Health Connect yet.</string>
 <string name="life_sleep_empty_description">After granting sleep access, sleep records from your health app will appear here.</string>
 <string name="life_sleep_time_range">%1$s • %2$s to %3$s</string>
-<string name="life_sleep_duration">Sleep duration: %1$d h %2$d min</string>
+<string name="life_sleep_duration">Sleep duration: %1$s h %2$s min</string>
 <string name="life_delete_local_sleep">Delete local record</string>
 <string name="life_habits_title">My habits</string>
 <string name="life_habits_empty_title">No habits have been created yet.</string>

@@ -19,6 +19,7 @@ import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.util.DateFormatter
 import ir.trader.journal.domain.model.SleepRecord
+import ir.trader.journal.domain.presentation.formatReportNumber
 import java.time.Instant
 import java.time.ZoneId
 
@@ -73,7 +74,7 @@ internal fun SleepSection(
                         ),
                         style = MaterialTheme.typography.titleMedium,
                     )
-                    Text(stringResource(R.string.life_sleep_duration, record.durationMinutes / 60, record.durationMinutes % 60))
+                    Text(stringResource(R.string.life_sleep_duration, formatReportNumber(record.durationMinutes / 60, localeTag), formatReportNumber(record.durationMinutes % 60, localeTag)))
                     record.note?.takeIf(String::isNotBlank)?.let { Text(it) }
                     TextButton(onClick = { onDelete(record.id) }) { Text(stringResource(R.string.life_delete_local_sleep)) }
                 }

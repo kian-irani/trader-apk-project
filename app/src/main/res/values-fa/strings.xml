@@ -526,7 +526,7 @@
 <string name="life_sleep_empty_title">هنوز داده‌ای از Health Connect وارد نشده است.</string>
 <string name="life_sleep_empty_description">پس از اعطای دسترسی خواندن خواب، داده‌های ثبت‌شده در برنامه سلامت اینجا نمایش داده می‌شوند.</string>
 <string name="life_sleep_time_range">%1$s • %2$s تا %3$s</string>
-<string name="life_sleep_duration">مدت خواب: %1$d ساعت و %2$d دقیقه</string>
+<string name="life_sleep_duration">مدت خواب: %1$s ساعت و %2$s دقیقه</string>
 <string name="life_delete_local_sleep">حذف رکورد محلی</string>
 <string name="life_habits_title">عادت‌های من</string>
 <string name="life_habits_empty_title">هنوز عادتی تعریف نشده است.</string>

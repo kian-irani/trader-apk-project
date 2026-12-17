@@ -19,12 +19,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.Habit
 import ir.trader.journal.domain.model.HabitLog
+import ir.trader.journal.domain.calendar.PersianDigits
+import ir.trader.journal.domain.presentation.formatReportNumber
+import ir.trader.journal.ui.util.currentLocaleTag
 import java.time.LocalDate
 
 @Composable
@@ -40,6 +44,7 @@ internal fun HabitSection(
     var title by remember { mutableStateOf("") }
     val defaultHabitUnit = stringResource(R.string.life_default_habit_unit)
     val habitValidationMessage = stringResource(R.string.life_habit_validation_error)
+    val localeTag = currentLocaleTag()
     var unit by remember(defaultHabitUnit) { mutableStateOf(defaultHabitUnit) }
     var target by remember { mutableStateOf("1") }
     var validation by remember { mutableStateOf<String?>(null) }
@@ -51,7 +56,7 @@ internal fun HabitSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text(habit.title, style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.life_habit_progress, progress.toString().removeSuffix(".0"), habit.targetValue.toString().removeSuffix(".0"), habit.unit))
+                Text(stringResource(R.string.life_habit_progress, formatReportNumber(progress, localeTag), formatReportNumber(habit.targetValue, localeTag), habit.unit))
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = {
                         onSaveLog(HabitLog(habit.id, date.toEpochDay(), (progress + 1.0).coerceAtMost(habit.targetValue)))
@@ -87,13 +92,19 @@ internal fun HabitSection(
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     OutlinedTextField(title, { title = it; validation = null }, label = { Text(stringResource(R.string.life_habit_title_label)) }, modifier = Modifier.fillMaxWidth().testTag("habit_title"))
                     OutlinedTextField(unit, { unit = it }, label = { Text(stringResource(R.string.life_habit_unit_label)) }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(target, { target = it.filter { c -> c.isDigit() || c == '.' }.take(8); validation = null }, label = { Text(stringResource(R.string.life_habit_target_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(
+                        target,
+                        { target = it.filter { c -> c.isDigit() || c == '.' || c == '٫' }.take(8); validation = null },
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr),
+                        label = { Text(stringResource(R.string.life_habit_target_label)) },
+                        modifier = Modifier.fillMaxWidth().testTag("habit_target"),
+                    )
                     validation?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }
             },
             confirmButton = {
                 Button(onClick = {
-                    val amount = target.toDoubleOrNull()
+                    val amount = PersianDigits.toAscii(target.trim()).replace('٫', '.').toDoubleOrNull()
                     if (title.isBlank() || unit.isBlank() || amount == null || !amount.isFinite() || amount <= 0.0) {
                         validation = habitValidationMessage
                     } else {

@@ -82,12 +82,14 @@ class LifeScreensTest {
     fun sleepDateAndTimeRespectEnglishLocale() {
         renderSleepDateRange("en-US")
         composeRule.onNodeWithText("2026/12/17 • 01:30 to 09:00").assertIsDisplayed()
+        composeRule.onNodeWithText("Sleep duration: 7 h 30 min").assertIsDisplayed()
     }
 
     @Test
     fun sleepDateAndTimeRespectPersianLocale() {
         renderSleepDateRange("fa-IR")
         composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۶ • ۰۱:۳۰ تا ۰۹:۰۰").assertIsDisplayed()
+        composeRule.onNodeWithText("مدت خواب: ۷ ساعت و ۳۰ دقیقه").assertIsDisplayed()
     }
 
     @Test
@@ -210,7 +212,7 @@ class LifeScreensTest {
         val date = LocalDate.now(ZoneId.of("Asia/Tehran"))
         val habit = Habit(id = "water", title = "آب", unit = "لیوان", targetValue = 8.0, createdAtEpochMillis = 1L)
         composeRule.setContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "fa-IR") {
                 LifeScreen(
                     sleepRecords = emptyList(),
                     habits = listOf(habit),
@@ -228,15 +230,19 @@ class LifeScreensTest {
         }
 
         composeRule.onNodeWithText("عادت‌ها").performClick()
-        composeRule.onNodeWithText("آب").fetchSemanticsNode()
+        composeRule.onNodeWithText("آب").assertIsDisplayed()
+        composeRule.onNodeWithText("پیشرفت امروز: ۰ از ۸ لیوان").assertIsDisplayed()
         composeRule.onNodeWithText("ثبت +۱").performClick()
         composeRule.onNodeWithText("افزودن عادت").performClick()
         composeRule.onNodeWithTag("habit_title").performTextInput("مطالعه")
+        composeRule.onNodeWithTag("habit_target").performTextClearance()
+        composeRule.onNodeWithTag("habit_target").performTextInput("۸٫۵")
         composeRule.onNodeWithTag("habit_save").performClick()
 
         composeRule.runOnIdle {
             assertNotNull(savedHabit)
             assertEquals("مطالعه", savedHabit!!.title)
+            assertEquals(8.5, savedHabit!!.targetValue, 0.0)
             assertNotNull(savedLog)
             assertEquals("water", savedLog!!.habitId)
             assertEquals(date.toEpochDay(), savedLog!!.dateEpochDay)
