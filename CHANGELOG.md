@@ -1,4 +1,5 @@
 ## Unreleased
+- Life habit progress and sleep-duration values now use active-locale digits; Persian/Arabic habit target digits and decimal separators normalize before parsing while numeric entry remains LTR.
 - Planner, Daily Checklist and Today progress counts and percentages now explicitly format digits using the active locale; paired resource placeholders remain aligned.
 - Personal Finance summary and transaction amounts now use currency-aware minor-unit precision, locale digits and grouping with explicit LTR presentation; editable amount parsing is unchanged.
 - Remaining Life/Wellness report counters and durations, plus Finance transaction counts, now use active-locale digits; paired numeric placeholders and bilingual report regressions were updated.
