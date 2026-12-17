@@ -45,6 +45,7 @@ import ir.trader.journal.ui.dashboard.DailyTimeline
 import ir.trader.journal.ui.trading.SessionClockCard
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.presentation.formatReportNumber
 import ir.trader.journal.domain.scheduling.nextPlannerTask
 import ir.trader.journal.domain.scheduling.scheduledTasksForDate
 import ir.trader.journal.domain.scheduling.summarizePlannerDay
@@ -158,6 +159,7 @@ fun TodayScreen(
                         completed = summary.completed,
                         total = summary.total,
                         progressPercent = summary.progressPercent,
+                        localeTag = localeTag,
                         modifier = Modifier.testTag("today_progress"),
                     )
                 }
@@ -233,6 +235,7 @@ private fun TodayProgressSummary(
     completed: Int,
     total: Int,
     progressPercent: Int,
+    localeTag: String,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -247,13 +250,13 @@ private fun TodayProgressSummary(
             Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(stringResource(R.string.today_progress_title), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    stringResource(R.string.today_progress_count, completed, total),
+                    stringResource(R.string.today_progress_count, formatReportNumber(completed, localeTag), formatReportNumber(total, localeTag)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Text(
-                stringResource(R.string.today_progress_percent, progressPercent),
+                stringResource(R.string.today_progress_percent, formatReportNumber(progressPercent, localeTag)),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary,
             )

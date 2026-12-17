@@ -47,6 +47,7 @@ import ir.trader.journal.ui.util.DateFormatter
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.presentation.formatReportNumber
 import ir.trader.journal.domain.scheduling.scheduledTasksForDate
 import ir.trader.journal.domain.scheduling.summarizePlannerDay
 import kotlinx.coroutines.CancellationException
@@ -77,7 +78,7 @@ fun ChecklistScreen(
     ) {
         Text(stringResource(R.string.checklist_title), style = MaterialTheme.typography.headlineMedium)
         WeekDateSelector(selectedDate, locale, localeTag, onDateChange, onPickDate = null)
-        Text(stringResource(R.string.checklist_progress, summary.completed, summary.total), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.checklist_progress, formatReportNumber(summary.completed, localeTag), formatReportNumber(summary.total, localeTag)), style = MaterialTheme.typography.titleMedium)
         LinearProgressIndicator(progress = { summary.progressPercent / 100f }, modifier = Modifier.fillMaxWidth())
         actionError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         TraderStateHost(

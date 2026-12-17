@@ -33,6 +33,7 @@ import ir.trader.journal.ui.util.rememberDateFormatterResources
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.presentation.formatReportNumber
 import ir.trader.journal.domain.model.PlannerTemplate
 import ir.trader.journal.domain.model.PlannerGenerationPreview
 import ir.trader.journal.domain.scheduling.scheduledTasksForDate
@@ -90,7 +91,7 @@ fun PlannerScreen(
             TextButton(onClick = { onDateChange(selectedDate.minusWeeks(1)) }) { Text(stringResource(R.string.planner_previous_week)) }
             TextButton(onClick = { onDateChange(selectedDate.plusWeeks(1)) }) { Text(stringResource(R.string.planner_next_week)) }
         }
-        Text(stringResource(R.string.planner_summary, summary.total, summary.completed), style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.planner_summary, formatReportNumber(summary.total, localeTag), formatReportNumber(summary.completed, localeTag)), style = MaterialTheme.typography.bodyMedium)
         TraderStateHost(
             state = when {
                 isLoading -> TraderScreenState.Loading(stringResource(R.string.planner_loading), "planner_loading")

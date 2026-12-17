@@ -462,7 +462,8 @@ class PlannerScreensTest {
             }
         }
         composeRule.onNodeWithTag("today_screen_header").assertIsDisplayed()
-        composeRule.onNodeWithText("1 از 1 فعالیت انجام شده").fetchSemanticsNode()
+        composeRule.onNodeWithText("۱ از ۱ فعالیت انجام شده").assertIsDisplayed()
+        composeRule.onNodeWithText("۱۰۰%").assertIsDisplayed()
         composeRule.onNodeWithTag("today_progress").fetchSemanticsNode()
         composeRule.onNodeWithText("مطالعه").fetchSemanticsNode()
     }
@@ -565,7 +566,7 @@ class PlannerScreensTest {
     }
 
     @Test
-    fun plannerAndChecklistUsePersianDigitsForDisplayedTaskTimes() {
+    fun plannerAndChecklistUsePersianDigitsForTimesAndProgressCounters() {
         setPersianContent {
             TraderJournalTheme {
                 PlannerScreen(
@@ -580,6 +581,7 @@ class PlannerScreensTest {
             }
         }
         composeRule.onNodeWithText("۱۰:۰۰", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("فعالیت‌ها: ۱ • انجام‌شده: ۰").assertIsDisplayed()
 
         setPersianContent {
             TraderJournalTheme {
@@ -594,6 +596,7 @@ class PlannerScreensTest {
             }
         }
         composeRule.onNodeWithText("۱۰:۰۰").assertIsDisplayed()
+        composeRule.onNodeWithText("۰ از ۱ انجام شده").assertIsDisplayed()
     }
 
     private fun setPersianContent(content: @Composable () -> Unit) {

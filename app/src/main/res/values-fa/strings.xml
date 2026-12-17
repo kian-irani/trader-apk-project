@@ -569,8 +569,8 @@
     <string name="today_subtitle">نمای کلی برنامه و فعالیت‌های روزانه</string>
     <string name="today_life_section_title">بخش‌های زندگی</string>
     <string name="today_progress_title">پیشرفت امروز</string>
-    <string name="today_progress_count">%1$d از %2$d فعالیت انجام شده</string>
-    <string name="today_progress_percent">%1$d%%</string>
+    <string name="today_progress_count">%1$s از %2$s فعالیت انجام شده</string>
+    <string name="today_progress_percent">%1$s%%</string>
     <string name="today_empty_title">هنوز فعالیتی برای امروز برنامه‌ریزی نشده است.</string>
     <string name="today_empty_description">برای ساختن برنامه روزانه، یک فعالیت اضافه کنید.</string>
     <string name="today_add_activity">افزودن فعالیت</string>
@@ -999,7 +999,7 @@
     <string name="planner_subtitle">برنامه‌ریزی فعالیت‌ها و پیگیری پیشرفت روزانه</string>
     <string name="planner_previous_week">هفته قبل</string>
     <string name="planner_next_week">هفته بعد</string>
-    <string name="planner_summary">فعالیت‌ها: %1$d • انجام‌شده: %2$d</string>
+    <string name="planner_summary">فعالیت‌ها: %1$s • انجام‌شده: %2$s</string>
     <string name="planner_loading">در حال بارگذاری برنامه…</string>
     <string name="planner_empty_title">برای این روز فعالیتی وجود ندارد.</string>
     <string name="planner_empty_description">اولین فعالیت را اضافه کنید تا برنامه این روز شکل بگیرد.</string>
@@ -1010,7 +1010,7 @@
     <string name="planner_no_time_scheduled">بدون ساعت مشخص</string>
     <string name="planner_task_time_priority">%1$s • اولویت %2$d</string>
     <string name="checklist_title">چک‌لیست روزانه</string>
-    <string name="checklist_progress">%1$d از %2$d انجام شده</string>
+    <string name="checklist_progress">%1$s از %2$s انجام شده</string>
     <string name="checklist_loading">در حال بارگذاری چک‌لیست…</string>
     <string name="checklist_empty_title">چک‌لیست این روز خالی است.</string>
     <string name="checklist_empty_description">فعالیت‌های روز را از برنامه‌ریز اضافه کنید؛ هیچ موردی به‌صورت خودکار تکمیل نمی‌شود.</string>
