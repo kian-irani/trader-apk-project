@@ -61,6 +61,7 @@ Next action: UI-I18N — run the outstanding Heavy Compose regressions (Planner/
 - [ ] تاریخ/عدد/ارز/جهت سایر بخش‌ها از locale و LTR/RTL پیروی کند؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
 - [x] timestamp خروجی Backup preview با تاریخ/ساعت timezone دستگاه و locale فعال نمایش داده می‌شود؛ تعداد جدول‌ها و شمارش یادآورها با ارقام locale قالب‌بندی می‌شوند؛ schema version و نام جدول‌ها شناسهٔ فنی باقی می‌مانند؛ regressionهای Compose fa/en اضافه و compile شدند.
 - [x] مقادیر مالی Finance و شمارنده‌های sleep/habit و calories در گزارش‌های Life/Wellness با رقم‌های locale فعال نمایش داده می‌شوند؛ جداکننده‌های عددی ثابت و جهت LTR مبالغ حفظ شده‌اند؛ آزمون JVM مستقل fa/en در Fast Gate سبز است و assertion رابط مالی برای ارقام فارسی به‌روزرسانی شد؛ اجرای Compose همچنان Heavy-only است.
+- [x] مبالغ خلاصه و فهرست Personal Finance با ارقام و گروه‌بندی locale فعال و دقت اعشاری ISO currency نمایش داده می‌شوند؛ مقدار/کد ارز LTR است؛ ورودی قابل‌ویرایش و تبدیل ارقام فارسی برای parsing حفظ شد؛ تست JVM fa/en و regression رابط فارسی افزوده و Fast Gate دقیق سبز شد.
 - [x] شمارنده‌ها و مدت‌های باقی‌ماندهٔ گزارش‌های Wellness (تعداد تمرین، حجم hydration، وعده‌ها و focus، مدت Workout/Focus) و تعداد تراکنش‌های Finance با ارقام locale فعال قالب‌بندی می‌شوند؛ placeholderهای جفت‌شدهٔ منابع به نوع String تغییر کردند و regressionهای عددی fa/en اضافه شدند؛ اجرای Compose همچنان Heavy-only است.
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
 
