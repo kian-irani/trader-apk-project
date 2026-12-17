@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: UI-I18N — localize the remaining Wellness report counts (nutrition/focus and workout/hydration placeholders), then continue Heavy Compose regressions and the page-level TalkBack/font-scale/date/number/direction audit.
+Next action: UI-I18N — run the outstanding Heavy Compose regressions (Planner/Checklist/Today, SessionClock, DailyTimeline, ReminderSection, TradingReportsScreen and FullAppBackupScreen), then complete the page-level TalkBack/font-scale/date/number/direction audit.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -61,6 +61,7 @@ Next action: UI-I18N — localize the remaining Wellness report counts (nutritio
 - [ ] تاریخ/عدد/ارز/جهت سایر بخش‌ها از locale و LTR/RTL پیروی کند؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
 - [x] timestamp خروجی Backup preview با تاریخ/ساعت timezone دستگاه و locale فعال نمایش داده می‌شود؛ تعداد جدول‌ها و شمارش یادآورها با ارقام locale قالب‌بندی می‌شوند؛ schema version و نام جدول‌ها شناسهٔ فنی باقی می‌مانند؛ regressionهای Compose fa/en اضافه و compile شدند.
 - [x] مقادیر مالی Finance و شمارنده‌های sleep/habit و calories در گزارش‌های Life/Wellness با رقم‌های locale فعال نمایش داده می‌شوند؛ جداکننده‌های عددی ثابت و جهت LTR مبالغ حفظ شده‌اند؛ آزمون JVM مستقل fa/en در Fast Gate سبز است و assertion رابط مالی برای ارقام فارسی به‌روزرسانی شد؛ اجرای Compose همچنان Heavy-only است.
+- [x] شمارنده‌ها و مدت‌های باقی‌ماندهٔ گزارش‌های Wellness (تعداد تمرین، حجم hydration، وعده‌ها و focus، مدت Workout/Focus) و تعداد تراکنش‌های Finance با ارقام locale فعال قالب‌بندی می‌شوند؛ placeholderهای جفت‌شدهٔ منابع به نوع String تغییر کردند و regressionهای عددی fa/en اضافه شدند؛ اجرای Compose همچنان Heavy-only است.
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
 
 ## 2. O4 — Tablet, Foldable و adaptive navigation

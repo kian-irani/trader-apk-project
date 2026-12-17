@@ -1,4 +1,5 @@
 ## Unreleased
+- Remaining Life/Wellness report counters and durations, plus Finance transaction counts, now use active-locale digits; paired numeric placeholders and bilingual report regressions were updated.
 - Life/Wellness report counts and Finance report amounts now use active-locale digits with stable grouping/decimal separators; financial amounts retain LTR presentation. A JVM fa/en formatter regression runs in Fast Gate.
 - Full-app Backup preview now formats export timestamps using the device timezone and active locale, and localizes table/reminder counts; schema version and table identifiers remain technical.
 - Trading report heatmap hour-axis labels and TalkBack hour announcements now use the active locale while preserving the 00–23 LTR axis.
