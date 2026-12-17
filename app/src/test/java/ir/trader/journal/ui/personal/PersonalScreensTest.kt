@@ -115,6 +115,37 @@ class PersonalScreensTest {
     }
 
     @Test
+    fun financeSummaryAndTransactionsUsePersianDigitsAndGroupedCurrencyAmounts() {
+        val transactions = listOf(
+            FinanceTransaction(
+                kind = ir.trader.journal.domain.model.FinanceKind.INCOME,
+                amountMinor = 12_345_678L,
+                currencyCode = "USD",
+                category = "حقوق",
+                occurredAtEpochMillis = 1_767_430_800_000L,
+            ),
+        )
+        setPersianContent {
+            TraderJournalTheme {
+                PersonalScreen(
+                    events = emptyList(),
+                    transactions = transactions,
+                    timezoneId = "Asia/Tehran",
+                    localeTag = "fa-IR",
+                    onSaveEvent = {},
+                    onDeleteEvent = {},
+                    onSaveTransaction = {},
+                    onDeleteTransaction = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("درآمد و هزینه").performClick()
+        composeRule.onNodeWithText("۱۲۳,۴۵۶.۷۸", useUnmergedTree = true).assertIsDisplayed()
+        composeRule.onNodeWithText("۱۲۳,۴۵۶.۷۸ USD", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
     fun createsCalendarEventWithValidLocalTimes() {
         var saved: CalendarEvent? = null
         setPersianContent {

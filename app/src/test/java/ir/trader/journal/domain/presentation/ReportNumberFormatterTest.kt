@@ -16,4 +16,17 @@ class ReportNumberFormatterTest {
         assertEquals("12,345", formatReportNumber(12_345L, "en-US"))
         assertEquals("12,345.67", formatReportNumber(12_345.67, "en-US"))
     }
+
+    @Test
+    fun currencyMinorUnitsUseCurrencyPrecisionAndActiveLocaleDigits() {
+        assertEquals("۱۲۳,۴۵۶.۷۸", formatCurrencyMinorAmount(12_345_678L, "USD", "fa-IR"))
+        assertEquals("123,456.78", formatCurrencyMinorAmount(12_345_678L, "USD", "en-US"))
+        assertEquals("۱۲,۳۴۵", formatCurrencyMinorAmount(12_345L, "JPY", "fa-IR"))
+        assertEquals("۱۲۳", formatCurrencyMinorAmount(12_300L, "USD", "fa-IR"))
+    }
+
+    @Test
+    fun unsupportedCurrencyCodeFallsBackToLocalizedRawMinorUnits() {
+        assertEquals("۱۲,۳۴۵", formatCurrencyMinorAmount(12_345L, "INVALID", "fa-IR"))
+    }
 }

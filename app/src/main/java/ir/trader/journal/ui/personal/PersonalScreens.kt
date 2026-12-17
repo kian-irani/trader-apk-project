@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
@@ -38,6 +39,7 @@ import ir.trader.journal.domain.calendar.PersianDigits
 import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
+import ir.trader.journal.domain.presentation.formatCurrencyMinorAmount
 import ir.trader.journal.ui.util.DateFormatter
 import java.math.BigDecimal
 import java.time.LocalDate
@@ -115,23 +117,26 @@ fun PersonalScreen(
                     val income = rows.filter { it.kind == FinanceKind.INCOME }.sumOf { it.amountMinor }
                     val expense = rows.filter { it.kind == FinanceKind.EXPENSE }.sumOf { it.amountMinor }
                     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                        Text(currency, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(currency, style = MaterialTheme.typography.titleSmall.copy(textDirection = TextDirection.Ltr), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                                 TraderMetricCard(
                                     label = stringResource(R.string.personal_income),
-                                    value = formatMinor(income, currency),
+                                    value = formatCurrencyMinorAmount(income, currency, localeTag),
+                                    valueTextDirection = TextDirection.Ltr,
                                     modifier = Modifier.weight(1f).testTag("personal_income_$currency"),
                                 )
                                 TraderMetricCard(
                                     label = stringResource(R.string.personal_expense),
-                                    value = formatMinor(expense, currency),
+                                    value = formatCurrencyMinorAmount(expense, currency, localeTag),
+                                    valueTextDirection = TextDirection.Ltr,
                                     modifier = Modifier.weight(1f).testTag("personal_expense_$currency"),
                                 )
                             }
                             TraderMetricCard(
                                 label = stringResource(R.string.personal_balance),
-                                value = formatMinor(income - expense, currency),
+                                value = formatCurrencyMinorAmount(income - expense, currency, localeTag),
+                                    valueTextDirection = TextDirection.Ltr,
                                 modifier = Modifier.fillMaxWidth().testTag("personal_balance_$currency"),
                             )
                         }
@@ -142,7 +147,10 @@ fun PersonalScreen(
                     Card {
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(stringResource(if (transaction.kind == FinanceKind.INCOME) R.string.personal_transaction_income_category else R.string.personal_transaction_expense_category, transaction.category), style = MaterialTheme.typography.titleMedium)
-                            Text("${formatMinor(transaction.amountMinor, transaction.currencyCode)} ${transaction.currencyCode}")
+                            Text(
+                                "${formatCurrencyMinorAmount(transaction.amountMinor, transaction.currencyCode, localeTag)} ${transaction.currencyCode}",
+                                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                            )
                             Text(DateFormatter.formatDate(java.time.Instant.ofEpochMilli(transaction.occurredAtEpochMillis).atZone(zone).toLocalDate(), localeTag), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                                 TextButton(onClick = { editingTransaction = transaction; error = null }) { Text(stringResource(R.string.personal_edit)) }
@@ -269,7 +277,7 @@ private fun FinanceEditorDialog(
     onSave: (FinanceTransaction) -> Unit,
 ) {
     var kind by remember(transaction.id) { mutableStateOf(transaction.kind) }
-    var amount by remember(transaction.id) { mutableStateOf(formatMinor(transaction.amountMinor, transaction.currencyCode)) }
+    var amount by remember(transaction.id) { mutableStateOf(formatMinorForInput(transaction.amountMinor, transaction.currencyCode)) }
     var currency by remember(transaction.id) { mutableStateOf(transaction.currencyCode) }
     var category by remember(transaction.id) { mutableStateOf(transaction.category) }
     var date by remember(transaction.id) { mutableStateOf(DateFormatter.formatDate(java.time.Instant.ofEpochMilli(transaction.occurredAtEpochMillis).atZone(zone).toLocalDate(), localeTag)) }
@@ -285,8 +293,22 @@ private fun FinanceEditorDialog(
                     FilterChip(selected = kind == FinanceKind.INCOME, onClick = { kind = FinanceKind.INCOME }, label = { Text(stringResource(R.string.personal_income)) })
                     FilterChip(selected = kind == FinanceKind.EXPENSE, onClick = { kind = FinanceKind.EXPENSE }, label = { Text(stringResource(R.string.personal_expense)) })
                 }
-                OutlinedTextField(amount, { amount = it }, label = { Text(stringResource(R.string.personal_finance_field_amount)) }, singleLine = true, modifier = Modifier.testTag("personal_finance_amount"), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                OutlinedTextField(currency, { currency = it.uppercase(Locale.ROOT) }, label = { Text(stringResource(R.string.personal_finance_field_currency)) }, singleLine = true)
+                OutlinedTextField(
+                    amount,
+                    { amount = it },
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr),
+                    label = { Text(stringResource(R.string.personal_finance_field_amount)) },
+                    singleLine = true,
+                    modifier = Modifier.testTag("personal_finance_amount"),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                )
+                OutlinedTextField(
+                    currency,
+                    { currency = it.uppercase(Locale.ROOT) },
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr),
+                    label = { Text(stringResource(R.string.personal_finance_field_currency)) },
+                    singleLine = true,
+                )
                 OutlinedTextField(category, { category = it }, label = { Text(stringResource(R.string.personal_finance_field_category)) }, singleLine = true)
                 OutlinedTextField(date, { date = it }, label = { Text(stringResource(R.string.personal_finance_field_date)) }, singleLine = true, modifier = Modifier.testTag("personal_finance_date"))
                 OutlinedTextField(note, { note = it }, label = { Text(stringResource(R.string.personal_finance_field_note)) })
@@ -310,7 +332,7 @@ private fun FinanceEditorDialog(
     )
 }
 
-private fun formatMinor(amountMinor: Long, currencyCode: String): String = try {
+private fun formatMinorForInput(amountMinor: Long, currencyCode: String): String = try {
     val digits = Currency.getInstance(currencyCode).defaultFractionDigits.coerceAtLeast(0)
     BigDecimal.valueOf(amountMinor, digits).stripTrailingZeros().toPlainString()
 } catch (_: Exception) { amountMinor.toString() }

@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.testTag
@@ -67,6 +68,7 @@ fun TraderMetricCard(
     modifier: Modifier = Modifier,
     supportingText: String? = null,
     announcement: String = stringResource(R.string.trading_accessibility_label_value, label, value),
+    valueTextDirection: TextDirection? = null,
 ) {
     Card(
         modifier = modifier.semantics(mergeDescendants = true) {
@@ -87,7 +89,11 @@ fun TraderMetricCard(
             )
             Text(
                 value,
-                style = MaterialTheme.typography.headlineSmall,
+                style = if (valueTextDirection == null) {
+                    MaterialTheme.typography.headlineSmall
+                } else {
+                    MaterialTheme.typography.headlineSmall.copy(textDirection = valueTextDirection)
+                },
                 color = MaterialTheme.colorScheme.onSurface,
             )
             supportingText?.takeIf(String::isNotBlank)?.let {
