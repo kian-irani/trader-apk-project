@@ -36,4 +36,4 @@ GitHub Settings: active branch protection cannot be verified through the integra
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. UI-I18N: ارقام locale-aware در Hydration/Nutrition و شمارنده‌های Workout/Focus را تکمیل کن؛ Heavy Compose و audit صفحه‌ای تا فراهم‌شدن workflow dispatch از مسیر مجاز connector باز می‌مانند.
+1. UI-I18N: audit نهایی متن‌های بومی Health/notifications و سایر literalهای UI را تکمیل کن؛ Heavy Compose و audit صفحه‌ای تا فراهم‌شدن workflow dispatch باز می‌مانند.
