@@ -120,7 +120,7 @@ Next action: UI-I18N — run the outstanding Heavy Compose regressions (Planner/
 - [x] Trading: open/closed count و realized R / max drawdown R فقط از دادهٔ واقعی journal؛ R snapshot در هر account/currency group و هیچ جمع P/L بین ارزها ساخته نمی‌شود.
 - [x] Trading: header، تاریخچه، جهت/قیمت/ریسک/خروج، MT5 event/status/CTA به منابع جفت‌شدهٔ en/fa منتقل شد؛ MT5 همچنان review/import/undo/discard صریح و بدون ارسال سفارش است.
 - [x] Trading: native localization guard به فایل‌های Trading گسترش یافت؛ regression برای open/closed separation، account/currency isolation، English + dark theme و MT5 inbox اضافه شد.
-- [ ] Trading: responsive compact/expanded، dark/light، TalkBack و font scale؛ حالت‌های loading/error/empty/no results و فیلترها در اندازه‌های مختلف کامل شوند.
+- [ ] Trading: responsive compact/expanded، dark/light، TalkBack و font scale؛ حالت‌های loading/error/empty/no results و فیلترها در اندازه‌های مختلف کامل شوند. expanded summary stat grid 600dp+ در Fast Gate پوشش داده شد.
 - [ ] برای هر صفحه: تست fa/en، light/dark، font scale و Compact/Expanded؛ هیچ تست یا golden پیش از بررسی شاهد ضعیف/حذف نشود.
 - **پذیرش:** Today و Trading در موبایل و tablet قابل استفاده و یکپارچه؛ اعداد و stateها با domain/repository برابر باشند.
 ## 6. UI-SCREENSHOTS — موجودی تصاویر و شواهد تصویری

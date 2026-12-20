@@ -6,6 +6,7 @@
 - Final UI-MOTION inventory confirmed that entrance, hero progress and skeleton motion all use the shared reduced-motion policy; only decoratively animated components remain on the shared snap/static path.
 - UI-A11Y shared-component audit added explicit semantics coverage for state, metric, stat, empty/error/loading and 48dp stepper controls; physical/font-scale/Heavy audit remains.
 - Today expanded layouts now place Life/Wellness/Personal entry cards in a responsive 600dp+ grid while compact keeps the single-column flow.
+- Trading expanded layouts now place summary metrics in a 600dp+ four-column grid while compact keeps the two-column rows.
 - Life habit progress and sleep-duration values now use active-locale digits; Persian/Arabic habit target digits and decimal separators normalize before parsing while numeric entry remains LTR.
 - Planner, Daily Checklist and Today progress counts and percentages now explicitly format digits using the active locale; paired resource placeholders remain aligned.
 - Personal Finance summary and transaction amounts now use currency-aware minor-unit precision, locale digits and grouping with explicit LTR presentation; editable amount parsing is unchanged.
