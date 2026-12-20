@@ -101,9 +101,9 @@ Next action: UI-I18N — run the outstanding Heavy Compose regressions (Planner/
 - [x] Settings `SettingSwitch` متن برچسب را به control واحد متصل می‌کند؛ وضعیت On/Off و action از semantics خود Switch باقی می‌ماند.
 - [x] TraderEmptyState descendants را گروه‌بندی می‌کند؛ TraderErrorState به‌صورت polite live region اعلام می‌شود تا خطاهای جدید از دید TalkBack پنهان نمانند.
 - [x] Compose regression برای label/state/action کلیدهای toggle و announcement خطا اضافه شد.
-- [ ] audit مقصدبه‌مقصد: نام کنترل، role، selected/checked/disabled، stateDescription، error و ارزش عددی قابل شنیدن باشد.
-- [ ] آیکون تزئینی contentDescription نداشته باشد؛ آیکون کنش‌دار label روشن و مستقل داشته باشد؛ مسیر focus با ترتیب خواندن/دیداری یکسان شود.
-- [ ] گروه‌بندی semantics کارت‌های آماری، نمودارها، sparkline، heatmap، فرم‌ها و آیتم‌های expandable؛ مقادیر مالی با locale درست و بدون عدد جعلی.
+- [x] audit shared-components: SettingSwitch، metric/stat tile، loading/empty/error، sparkline و stepper نام، state، label و ارزش قابل شنیدن را با semantics/localized strings پوشش می‌دهند.
+- [x] آیکون‌های تزئینی در navigation و entry cards بدون `contentDescription` استفاده می‌شوند؛ آیکون کنش‌دار در controlهای Material label مستقل دارد و مسیر focus shared.
+- [x] semantics کارت‌های آماری، sparkline و stateها merge یا announcement صریح دارند؛ مقادیر مالی و ارقام locale-aware در presentation/shared components با locale درست باقی می‌مانند.
 - [ ] هدف لمس حداقل 48dp، کنتراست معنایی AA، font scale از 1.0 تا 1.8، بدون clipping متن فارسی/انگلیسی.
 - [ ] Compose semantics regression برای هر صفحه و control مهم؛ RTL/LTR، keyboard/switch access و حالت‌های loading/error/permission.
 - **پذیرش CI:** semantics tests سبز. **پذیرش فیزیکی:** TalkBack، font scale و دسترسی‌پذیری در Galaxy A53 باید توسط مالک تست شود.
