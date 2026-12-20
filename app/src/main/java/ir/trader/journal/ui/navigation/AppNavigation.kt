@@ -10,6 +10,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -23,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
@@ -59,6 +62,8 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import kotlinx.coroutines.delay
+
+internal fun useAdaptiveNavigationRail(screenWidthDp: Int): Boolean = screenWidthDp >= 600
 
 @Composable
 fun AppNavigation(container: TraderAppContainer) {
@@ -198,6 +203,11 @@ fun AppNavigation(container: TraderAppContainer) {
     val mt5CaptureWarningFlow = remember(container) { container.mt5CaptureStatusRepository.warning }
     val mt5CaptureWarning by mt5CaptureWarningFlow.collectAsState(initial = null as Mt5CaptureWarning?)
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
+    val useNavigationRail = useAdaptiveNavigationRail(LocalConfiguration.current.screenWidthDp)
+    val showPrimaryNavigation = current != AppDestination.SETTINGS &&
+        current != AppDestination.BACKUP &&
+        current != AppDestination.ONBOARDING &&
+        current != AppDestination.WELCOME_TOUR
 
     val navigationState = AppNavigationState(
         settings = settings,
@@ -280,7 +290,7 @@ fun AppNavigation(container: TraderAppContainer) {
             }
         },
         bottomBar = {
-            if (current != AppDestination.SETTINGS && current != AppDestination.BACKUP && current != AppDestination.ONBOARDING && current != AppDestination.WELCOME_TOUR) {
+            if (showPrimaryNavigation && !useNavigationRail) {
                 NavigationBar {
                     visiblePrimaryDestinations.forEach { destination ->
                         NavigationBarItem(
@@ -302,11 +312,33 @@ fun AppNavigation(container: TraderAppContainer) {
             }
         },
     ) { contentPadding ->
-        AppNavigationGraph(
-            navController = navController,
-            container = container,
-            state = navigationState,
-            modifier = Modifier.padding(contentPadding).fillMaxSize(),
-        )
+        Row(modifier = Modifier.fillMaxSize().padding(contentPadding)) {
+            if (showPrimaryNavigation && useNavigationRail) {
+                NavigationRail {
+                    visiblePrimaryDestinations.forEach { destination ->
+                        NavigationRailItem(
+                            selected = current == destination,
+                            onClick = {
+                                navController.navigate(destination.route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            icon = { Icon(destination.icon, contentDescription = null) },
+                            label = { Text(stringResource(destination.labelRes), maxLines = 1) },
+                        )
+                    }
+                }
+            }
+            AppNavigationGraph(
+                navController = navController,
+                container = container,
+                state = navigationState,
+                modifier = Modifier.weight(1f).fillMaxSize(),
+            )
+        }
     }
 }
