@@ -36,4 +36,4 @@ GitHub Settings: active branch protection cannot be verified through the integra
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. O4: NavigationBar/NavigationRail، route-state و responsive shell را تکمیل کن؛ UI-I18N Heavy Compose و audit صفحه‌ای تا فراهم‌شدن workflow dispatch باز می‌مانند.
+1. UI-TODAY-TRADING: Trading responsive/empty/error/filter and Today expanded states را تکمیل کن؛ UI-I18N/Heavy Compose و physical QA باز می‌مانند.
