@@ -90,7 +90,7 @@ Next action: UI-I18N — run the outstanding Heavy Compose regressions (Planner/
 - [x] مشاهدهٔ تغییر Animator duration scale در زمان اجرا با ContentObserver و آزادسازی observer در onDispose.
 - [x] list entrance هنگام تغییر preference دوباره‌سازی می‌شود؛ skeleton در reduced-motion ثابت می‌ماند و اصلاً InfiniteTransition ایجاد نمی‌کند؛ hero progress از snap policy موجود استفاده می‌کند.
 - [x] تست‌های DataStore default/persistence/revoke، policy combination، Settings save و system setting observer در Compose/Robolectric اضافه شدند.
-- [ ] audit نهایی بعد از ورود transitionهای جدید: هر animate*AsState/AnimatedVisibility/AnimatedContent باید از همین policy پیروی کند؛ انیمیشن تزئینی دائمی اضافه نشود.
+- [x] audit نهایی motion: فقط animateFloatAsState، Animatable و rememberInfiniteTransition در TraderMotionV2/TraderHeroCard باقی مانده‌اند؛ entrance/skeleton/hero هر سه reduced-motion یا static/snap policy را استفاده می‌کنند.
 - [ ] Heavy UI suite و regression صفحه‌های Today/Trading/Reports، fa/en، font scale و accessibility پس از تکمیل سایر گروه‌های UI.
 - **پذیرش:** local preference و system scale هر دو در زمان اجرا اعمال شوند؛ در حالت reduced هیچ skeleton pulse یا entrance movement اجرا نشود و اطلاعات/تعامل باقی بماند.
 

@@ -14,7 +14,7 @@ GitHub Settings: active branch protection cannot be verified through the integra
 | NATIVE-10 / MT5 | Partial | Inbox، exact account+source-ticket matching و auto-apply محدود به DEAL خروج کامل با audit/Undo حاضر؛ device lifecycle QA باز است. |
 | UI-I18N | Partial | اسکن ۸۴ فایل و ۱۱۴۶ کلید جفت سبز؛ زمان‌ها/اعداد Planner، Life، گزارش‌ها و Personal Finance از locale فعال پیروی می‌کنند؛ مبالغ/ورودی‌های عددی LTR هستند؛ Heavy Compose و audit صفحه‌ای باز است. |
 | O4 | Partial | NavigationBar در compact و NavigationRail برای 600dp به بالا، route restore/module gating و cap عرض 1200dp اجرا شده؛ expanded two-pane، fold/lifecycle و ریزآزمون‌های responsive باقی است. |
-| UI-MOTION / UI-A11Y | Partial | reduced-motion و semantics مشترک حاضر؛ Heavy UI و audit صفحه‌ای باز است. |
+| UI-MOTION / UI-A11Y | Partial | final motion audit سبز؛ hero/list/skeleton از shared reduced-motion policy استفاده می‌کنند؛ Heavy UI و audit صفحه‌ای/A11Y باز است. |
 | NATIVE-15 / RC | Blocked | Heavy gate، device QA، signing و پذیرش انتشار لازم‌اند. |
 
 ## Verified baseline
