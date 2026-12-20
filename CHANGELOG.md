@@ -1,6 +1,7 @@
 ## Unreleased
 - Wellness counters and durations now use active-locale digits for hydration totals, workout sets and focus interruptions; numeric inputs normalize Persian/Arabic digits before parsing.
 - Health Connect rationale and native reminder channel/actions now use paired English/Persian resources; complete UI localization guard and resource-key parity pass.
+- Adaptive navigation now switches from NavigationBar below 600dp to NavigationRail at Medium/Expanded widths with shared module gating and route state restore.
 - Life habit progress and sleep-duration values now use active-locale digits; Persian/Arabic habit target digits and decimal separators normalize before parsing while numeric entry remains LTR.
 - Planner, Daily Checklist and Today progress counts and percentages now explicitly format digits using the active locale; paired resource placeholders remain aligned.
 - Personal Finance summary and transaction amounts now use currency-aware minor-unit precision, locale digits and grouping with explicit LTR presentation; editable amount parsing is unchanged.
