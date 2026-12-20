@@ -75,7 +75,7 @@ Next action: UI-I18N — run the outstanding Heavy Compose regressions (Planner/
 - [x] نسخهٔ alpha و dependency ناسازگار به main وارد نشد؛ compileSdk 36 و AGP 8.13 حفظ می‌شوند.
 - [x] پیاده‌سازی NavigationBar در Compact و NavigationRail در Medium/Expanded با APIهای موجود و سازگار با Material3 BOM فعلی؛ بدون ارتقای toolchain صرفاً برای یک shell.
 - [x] حفظ route selection، module gating، back-stack save/restore و state حین resize در adaptive shell موجود؛ test threshold Compact/Medium/Expanded اضافه و در Fast Gate قرار گرفت.
-- [ ] محدودیت عرض صفحهٔ تبلت و فاصله‌گذاری خوانا بدون کش‌آمدن کارت‌ها.
+- [x] محدودیت عرض محتوای تبلت با حداکثر 1200dp در adaptive shell؛ فاصله‌گذاری و weight موجود حفظ شدند تا کارت‌ها کش‌آمده نشوند.
 - [ ] Today و Trading دوپنلی در فضای Expanded با حفظ state؛ compact همان جریان تک‌ستونه.
 - [ ] fold/unfold، hinge/occlusion، tabletop، multi-window و resize حین اجرا؛ محتوا زیر hinge قرار نگیرد.
 - [ ] Compose tests برای Compact/Medium/Expanded، RTL/LTR و restore state؛ smoke و screenshot روی tablet/foldable.
