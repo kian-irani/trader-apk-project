@@ -1199,4 +1199,15 @@
     <string name="date_formatter_jalali_month_year">%1$s %2$d</string>
     <string name="date_formatter_duration_hours_minutes">%1$d hours and %2$d minutes</string>
     <string name="date_formatter_duration_minutes">%1$d minutes</string>
+    <string name="health_permission_privacy_title">Health data privacy</string>
+    <string name="health_permission_read_scope">Trader Journal reads Sleep Session history from Health Connect only to show sleep records. Access is read-only and initial sync is limited to the latest 30 days.</string>
+    <string name="health_permission_local_storage">Sleep records entered into the local database remain on this device. This app does not send sleep data to a server or cloud service.</string>
+    <string name="health_permission_optional_revoke">This permission is optional. You can revoke sleep access from Health Connect settings at any time; sync stops after access is revoked.</string>
+    <string name="health_permission_back">Back</string>
+    <string name="reminder_channel_name">Daily reminders</string>
+    <string name="reminder_channel_description">Reminders for planned activities and habits</string>
+    <string name="reminder_default_content">Time for the planned activity.</string>
+    <string name="reminder_action_done">Done</string>
+    <string name="reminder_action_skip">Skip</string>
+    <string name="reminder_action_snooze">Snooze 10 minutes</string>
 </resources>

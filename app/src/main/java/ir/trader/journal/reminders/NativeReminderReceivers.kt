@@ -137,9 +137,9 @@ object ReminderAlarmScheduler {
     internal fun notificationChannel(context: Context) {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "یادآورهای روزانه",
+            context.getString(R.string.reminder_channel_name),
             NotificationManager.IMPORTANCE_HIGH,
-        ).apply { description = "یادآوری فعالیت‌ها و عادت‌های برنامه‌ریزی‌شده" }
+        ).apply { description = context.getString(R.string.reminder_channel_description) }
         context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
     }
 
@@ -157,12 +157,12 @@ object ReminderAlarmScheduler {
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.icon)
             .setContentTitle(reminder.title)
-            .setContentText(reminder.note ?: "زمان انجام فعالیت برنامه‌ریزی‌شده است.")
+            .setContentText(reminder.note ?: context.getString(R.string.reminder_default_content))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
-            .addAction(android.R.drawable.checkbox_on_background, "انجام شد", actionIntent(ACTION_DONE, notificationId + 1))
-            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "رد کردن", actionIntent(ACTION_SKIP, notificationId + 2))
-            .addAction(android.R.drawable.ic_lock_idle_alarm, "تعویق ۱۰ دقیقه", actionIntent(ACTION_SNOOZE, notificationId + 3))
+            .addAction(android.R.drawable.checkbox_on_background, context.getString(R.string.reminder_action_done), actionIntent(ACTION_DONE, notificationId + 1))
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, context.getString(R.string.reminder_action_skip), actionIntent(ACTION_SKIP, notificationId + 2))
+            .addAction(android.R.drawable.ic_lock_idle_alarm, context.getString(R.string.reminder_action_snooze), actionIntent(ACTION_SNOOZE, notificationId + 3))
             .build()
         val notificationsGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED

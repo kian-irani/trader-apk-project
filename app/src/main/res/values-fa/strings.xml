@@ -1199,4 +1199,15 @@
     <string name="date_formatter_jalali_month_year">%1$s %2$d</string>
     <string name="date_formatter_duration_hours_minutes">%1$d ساعت و %2$d دقیقه</string>
     <string name="date_formatter_duration_minutes">%1$d دقیقه</string>
+    <string name="health_permission_privacy_title">حریم خصوصی داده‌های سلامت</string>
+    <string name="health_permission_read_scope">ژورنال تریدر فقط برای نمایش تاریخچه خواب، رکوردهای Sleep Session را از Health Connect می‌خواند. دسترسی فقط‌خواندنی است و همگام‌سازی اولیه به ۳۰ روز اخیر محدود می‌شود.</string>
+    <string name="health_permission_local_storage">رکوردهای واردشده در پایگاه داده محلی همین دستگاه ذخیره می‌شوند. این برنامه داده خواب را به سرور یا سرویس ابری ارسال نمی‌کند.</string>
+    <string name="health_permission_optional_revoke">اعطای دسترسی اختیاری است. می‌توانید هر زمان از تنظیمات Health Connect دسترسی خواب را لغو کنید؛ در صورت لغو، همگام‌سازی متوقف می‌شود.</string>
+    <string name="health_permission_back">بازگشت</string>
+    <string name="reminder_channel_name">یادآورهای روزانه</string>
+    <string name="reminder_channel_description">یادآوری فعالیت‌ها و عادت‌های برنامه‌ریزی‌شده</string>
+    <string name="reminder_default_content">زمان انجام فعالیت برنامه‌ریزی‌شده است.</string>
+    <string name="reminder_action_done">انجام شد</string>
+    <string name="reminder_action_skip">رد کردن</string>
+    <string name="reminder_action_snooze">تعویق ۱۰ دقیقه</string>
 </resources>
