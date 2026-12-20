@@ -25,6 +25,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
+import ir.trader.journal.domain.calendar.PersianDigits
+import ir.trader.journal.domain.presentation.formatReportNumber
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.ExerciseSet
@@ -129,9 +131,9 @@ internal fun WorkoutSection(
                         Text(stringResource(
                             R.string.workout_set_summary,
                             set.exerciseName,
-                            set.setNumber,
-                            set.repetitions?.toString() ?: stringResource(R.string.common_not_recorded),
-                            set.weightKg?.let { stringResource(R.string.workout_weight_kg, it.toString()) }
+                            formatReportNumber(set.setNumber, localeTag),
+                            set.repetitions?.let { formatReportNumber(it, localeTag) } ?: stringResource(R.string.common_not_recorded),
+                            set.weightKg?.let { stringResource(R.string.workout_weight_kg, formatReportNumber(it, localeTag)) }
                                 ?: stringResource(R.string.workout_weight_not_recorded),
                         ))
                         TextButton(onClick = { pendingDelete = "set" to set.id }, modifier = Modifier.testTag("workout_delete_set")) {
@@ -157,15 +159,15 @@ internal fun WorkoutSection(
                     ),
                 )
                 val sessionSets = sets.filter { it.sessionId == session.id }
-                Text(stringResource(R.string.workout_set_count, sessionSets.size))
+                Text(stringResource(R.string.workout_set_count, formatReportNumber(sessionSets.size, localeTag)))
                 sessionSets.forEach { set ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(stringResource(
                             R.string.workout_set_summary,
                             set.exerciseName,
-                            set.setNumber,
-                            set.repetitions?.toString() ?: stringResource(R.string.common_not_recorded),
-                            set.weightKg?.let { stringResource(R.string.workout_weight_kg, it.toString()) }
+                            formatReportNumber(set.setNumber, localeTag),
+                            set.repetitions?.let { formatReportNumber(it, localeTag) } ?: stringResource(R.string.common_not_recorded),
+                            set.weightKg?.let { stringResource(R.string.workout_weight_kg, formatReportNumber(it, localeTag)) }
                                 ?: stringResource(R.string.workout_weight_not_recorded),
                         ))
                         TextButton(onClick = { pendingDelete = "set" to set.id }, modifier = Modifier.testTag("workout_delete_set")) {
@@ -252,8 +254,8 @@ internal fun WorkoutSection(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     OutlinedTextField(exerciseName, { exerciseName = it; editorError = null }, label = { Text(stringResource(R.string.workout_exercise_name_label)) }, modifier = Modifier.fillMaxWidth().testTag("workout_exercise_name"))
-                    OutlinedTextField(repetitions, { repetitions = it.filter(Char::isDigit).take(4); editorError = null }, label = { Text(stringResource(R.string.workout_repetitions_label)) }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(weight, { weight = it.filter { ch -> ch.isDigit() || ch == '.' }.take(8); editorError = null }, label = { Text(stringResource(R.string.workout_weight_optional_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(repetitions, { repetitions = PersianDigits.toAscii(it).filter(Char::isDigit).take(4); editorError = null }, label = { Text(stringResource(R.string.workout_repetitions_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(weight, { weight = PersianDigits.toAscii(it).replace('٫', '.').filter { ch -> ch.isDigit() || ch == '.' }.take(8); editorError = null }, label = { Text(stringResource(R.string.workout_weight_optional_label)) }, modifier = Modifier.fillMaxWidth())
                     editorError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }
             },

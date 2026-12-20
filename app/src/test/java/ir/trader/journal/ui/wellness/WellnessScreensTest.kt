@@ -96,6 +96,102 @@ class WellnessScreensTest {
         composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).assertIsDisplayed()
     }
 
+    @Test
+    fun wellnessCountersUseEnglishLocaleDigits() {
+        val timestamp = Instant.parse("2026-12-16T08:30:00Z").toEpochMilli()
+        render(
+            workoutSessions = listOf(
+                WorkoutSession(
+                    id = "english-workout",
+                    title = "English workout",
+                    startedAtEpochMillis = timestamp,
+                    endedAtEpochMillis = timestamp + 60L * 60L * 1000L,
+                    createdAtEpochMillis = timestamp,
+                ),
+            ),
+            exerciseSets = listOf(
+                ExerciseSet(
+                    id = "english-set",
+                    sessionId = "english-workout",
+                    exerciseName = "Squat",
+                    setNumber = 12,
+                    repetitions = 8,
+                    weightKg = 7.5,
+                ),
+            ),
+            hydrationEntries = listOf(
+                HydrationEntry(id = "english-hydration-1", consumedAtEpochMillis = timestamp, amountMl = 250),
+                HydrationEntry(id = "english-hydration-2", consumedAtEpochMillis = timestamp, amountMl = 500),
+            ),
+            focusSessions = listOf(
+                FocusSession(
+                    id = "english-focus",
+                    subject = "English focus",
+                    startedAtEpochMillis = timestamp,
+                    endedAtEpochMillis = timestamp + 60L * 60L * 1000L,
+                    interruptionCount = 12,
+                ),
+            ),
+            enabledModules = setOf("fitness", "hydration", "nutrition", "study"),
+            localeTag = "en-US",
+        )
+
+        composeRule.onNodeWithText("Recorded exercises / sets: 1", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("Squat", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
+        composeRule.onNodeWithText("Logged today: 750 mL", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_focus").performClick()
+        composeRule.onNodeWithText("12 interruptions", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun wellnessCountersUsePersianLocaleDigits() {
+        val timestamp = Instant.parse("2026-12-16T08:30:00Z").toEpochMilli()
+        render(
+            workoutSessions = listOf(
+                WorkoutSession(
+                    id = "persian-workout",
+                    title = "تمرین فارسی",
+                    startedAtEpochMillis = timestamp,
+                    endedAtEpochMillis = timestamp + 60L * 60L * 1000L,
+                    createdAtEpochMillis = timestamp,
+                ),
+            ),
+            exerciseSets = listOf(
+                ExerciseSet(
+                    id = "persian-set",
+                    sessionId = "persian-workout",
+                    exerciseName = "اسکوات",
+                    setNumber = 12,
+                    repetitions = 8,
+                    weightKg = 7.5,
+                ),
+            ),
+            hydrationEntries = listOf(
+                HydrationEntry(id = "persian-hydration-1", consumedAtEpochMillis = timestamp, amountMl = 250),
+                HydrationEntry(id = "persian-hydration-2", consumedAtEpochMillis = timestamp, amountMl = 500),
+            ),
+            focusSessions = listOf(
+                FocusSession(
+                    id = "persian-focus",
+                    subject = "تمرکز فارسی",
+                    startedAtEpochMillis = timestamp,
+                    endedAtEpochMillis = timestamp + 60L * 60L * 1000L,
+                    interruptionCount = 12,
+                ),
+            ),
+            enabledModules = setOf("fitness", "hydration", "nutrition", "study"),
+            localeTag = "fa-IR",
+        )
+
+        composeRule.onNodeWithText("حرکت/ست ثبت‌شده: ۱", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("اسکوات", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
+        composeRule.onNodeWithText("مجموع ثبت‌شده امروز: ۷۵۰ میلی‌لیتر", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_focus").performClick()
+        composeRule.onNodeWithText("۱۲ وقفه", substring = true).assertIsDisplayed()
+    }
+
     private fun renderCompletedWorkoutDate(localeTag: String) {
         val startedAt = Instant.parse("2026-12-16T08:30:00Z").toEpochMilli()
         val session = WorkoutSession(

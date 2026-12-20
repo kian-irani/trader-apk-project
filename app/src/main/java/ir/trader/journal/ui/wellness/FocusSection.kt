@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
+import ir.trader.journal.domain.presentation.formatReportNumber
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.FocusSession
@@ -62,7 +63,7 @@ internal fun FocusSection(
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text(active.subject, style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.wellness_started_at, DateFormatter.dateTime(active.startedAtEpochMillis, zone.id, localeTag)))
-                Text(stringResource(R.string.focus_interruptions, active.interruptionCount))
+                Text(stringResource(R.string.focus_interruptions, formatReportNumber(active.interruptionCount, localeTag)))
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = { onSave(active.copy(interruptionCount = active.interruptionCount + 1)) }) { Text(stringResource(R.string.focus_record_interruption)) }
                     Button(onClick = { onSave(active.copy(endedAtEpochMillis = System.currentTimeMillis())) }, modifier = Modifier.testTag("focus_finish")) {
@@ -79,7 +80,7 @@ internal fun FocusSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(session.subject, style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.focus_session_summary, DateFormatter.durationMinutes(session.durationMinutes ?: 0, dateFormatterResources), session.interruptionCount))
+                Text(stringResource(R.string.focus_session_summary, DateFormatter.durationMinutes(session.durationMinutes ?: 0, dateFormatterResources), formatReportNumber(session.interruptionCount, localeTag)))
                 session.goal?.let { Text(it) }
                 TextButton(onClick = { pendingDeleteId = session.id }, modifier = Modifier.testTag("focus_delete_session")) {
                     Text(stringResource(R.string.focus_delete_session_action))

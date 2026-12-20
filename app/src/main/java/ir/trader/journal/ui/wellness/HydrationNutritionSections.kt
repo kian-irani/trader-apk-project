@@ -24,6 +24,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
+import ir.trader.journal.domain.calendar.PersianDigits
+import ir.trader.journal.domain.presentation.formatReportNumber
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.HydrationEntry
@@ -54,7 +56,7 @@ internal fun HydrationSection(
         Instant.ofEpochMilli(it.consumedAtEpochMillis).atZone(zone).toLocalDate() == today
     }
     Text(stringResource(R.string.hydration_title), style = MaterialTheme.typography.titleLarge)
-    Text(stringResource(R.string.hydration_today_total, todayEntries.sumOf { it.amountMl }))
+    Text(stringResource(R.string.hydration_today_total, formatReportNumber(todayEntries.sumOf { it.amountMl }, localeTag)))
     if (todayEntries.isEmpty()) TraderEmptyState(
         stringResource(R.string.hydration_empty_title),
         stringResource(R.string.hydration_empty_description),
@@ -63,10 +65,10 @@ internal fun HydrationSection(
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
         listOf(250, 500, 750).forEach { value ->
-            FilterChip(selected = amount == value.toString(), onClick = { amount = value.toString() }, label = { Text(stringResource(R.string.hydration_preset_amount, value)) })
+            FilterChip(selected = amount == value.toString(), onClick = { amount = value.toString() }, label = { Text(stringResource(R.string.hydration_preset_amount, formatReportNumber(value, localeTag))) })
         }
     }
-    OutlinedTextField(amount, { amount = it.filter(Char::isDigit).take(5) }, label = { Text(stringResource(R.string.hydration_amount_label)) }, modifier = Modifier.fillMaxWidth().testTag("hydration_amount"))
+    OutlinedTextField(amount, { amount = PersianDigits.toAscii(it).filter(Char::isDigit).take(5) }, label = { Text(stringResource(R.string.hydration_amount_label)) }, modifier = Modifier.fillMaxWidth().testTag("hydration_amount"))
     Button(
         onClick = {
             val millilitres = amount.toIntOrNull()
@@ -83,7 +85,7 @@ internal fun HydrationSection(
         Card {
             Row(Modifier.fillMaxWidth().padding(TraderSpacing.md), horizontalArrangement = Arrangement.SpaceBetween) {
                 Column {
-                    Text(stringResource(R.string.hydration_entry_amount, entry.amountMl), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.hydration_entry_amount, formatReportNumber(entry.amountMl, localeTag)), style = MaterialTheme.typography.titleMedium)
                     Text(DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id, localeTag), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row {
@@ -98,7 +100,7 @@ internal fun HydrationSection(
             onDismissRequest = { editingEntry = null },
             title = { Text(stringResource(R.string.hydration_edit_title)) },
             text = {
-                OutlinedTextField(editingAmount, { editingAmount = it.filter(Char::isDigit).take(5) },
+                OutlinedTextField(editingAmount, { editingAmount = PersianDigits.toAscii(it).filter(Char::isDigit).take(5) },
                     label = { Text(stringResource(R.string.hydration_amount_label)) }, modifier = Modifier.testTag("hydration_edit_amount"))
             },
             confirmButton = {
@@ -115,7 +117,7 @@ internal fun HydrationSection(
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
             title = { Text(stringResource(R.string.hydration_delete_title)) },
-            text = { Text(stringResource(R.string.hydration_delete_confirmation, entry.amountMl)) },
+            text = { Text(stringResource(R.string.hydration_delete_confirmation, formatReportNumber(entry.amountMl, localeTag))) },
             confirmButton = { Button(onClick = { onDelete(entry.id); pendingDelete = null }, modifier = Modifier.testTag("hydration_confirm_delete")) { Text(stringResource(R.string.common_delete)) } },
             dismissButton = { TextButton(onClick = { pendingDelete = null }, modifier = Modifier.testTag("hydration_cancel_delete")) { Text(stringResource(R.string.cancel)) } },
         )
@@ -177,7 +179,7 @@ internal fun NutritionSection(
                         DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id, localeTag),
                     ),
                 )
-                entry.caloriesKcal?.let { Text(stringResource(R.string.nutrition_energy_recorded, it)) }
+                entry.caloriesKcal?.let { Text(stringResource(R.string.nutrition_energy_recorded, formatReportNumber(it, localeTag))) }
                 Row {
                     TextButton(onClick = { openEditor(entry) }, modifier = Modifier.testTag("nutrition_edit")) { Text(stringResource(R.string.common_edit)) }
                     TextButton(onClick = { pendingDelete = entry }, modifier = Modifier.testTag("nutrition_delete")) { Text(stringResource(R.string.common_delete)) }
@@ -193,10 +195,10 @@ internal fun NutritionSection(
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     OutlinedTextField(mealType, { mealType = it }, label = { Text(stringResource(R.string.nutrition_meal_type_label)) }, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(description, { description = it; error = null }, label = { Text(stringResource(R.string.nutrition_food_description_label)) }, modifier = Modifier.fillMaxWidth().testTag("nutrition_description"))
-                    OutlinedTextField(calories, { calories = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_calories_label)) }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(protein, { protein = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_protein_label)) }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(carbs, { carbs = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_carbs_label)) }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(fat, { fat = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_fat_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(calories, { calories = PersianDigits.toAscii(it).replace('٫', '.').filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_calories_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(protein, { protein = PersianDigits.toAscii(it).replace('٫', '.').filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_protein_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(carbs, { carbs = PersianDigits.toAscii(it).replace('٫', '.').filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_carbs_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(fat, { fat = PersianDigits.toAscii(it).replace('٫', '.').filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_fat_label)) }, modifier = Modifier.fillMaxWidth())
                     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }
             },
