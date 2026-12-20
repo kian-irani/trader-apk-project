@@ -65,6 +65,7 @@ Next action: UI-I18N — run the outstanding Heavy Compose regressions (Planner/
 - [x] شمارنده‌های پیشرفت Today، خلاصه Planner و شمارنده Checklist با `formatReportNumber` و `localeTag` صریح نمایش داده می‌شوند؛ placeholderهای دوزبانه به `%s` تغییر کردند و regressionهای فارسی برای تعداد/درصد و انگلیسی برای متن پیشرفت حفظ شدند؛ Fast Gate دقیق سبز شد.
 - [x] شمارنده‌ها و مدت‌های باقی‌ماندهٔ گزارش‌های Wellness (تعداد تمرین، حجم hydration، وعده‌ها و focus، مدت Workout/Focus) و تعداد تراکنش‌های Finance با ارقام locale فعال قالب‌بندی می‌شوند؛ placeholderهای جفت‌شدهٔ منابع به نوع String تغییر کردند و regressionهای عددی fa/en اضافه شدند؛ اجرای Compose همچنان Heavy-only است.
 - [x] شمارنده‌های Hydration/Nutrition/Workout/Focus و ورودی‌های عددی مرتبط با ارقام locale فعال قالب‌بندی می‌شوند؛ ورودی‌های حجم و وزن و پارامترهای تمرین ارقام فارسی/عربی و جداکننده اعشار فارسی را قبل از parsing نرمال می‌کنند؛ regressionهای fa/en دو زبان در Fast Gate اضافه شدند.
+- [x] متن‌های Health Connect rationale و کانال/اکشن‌های notification بومی به منابع جفت‌شدهٔ en/fa مهاجرت کردند؛ localization guard کامل و پاریتی کلیدها سبز است.
 - [x] پیشرفت Habit و مدت خواب با ارقام locale فعال نمایش داده می‌شوند؛ ورودی عددی هدف Habit جهت LTR دارد و ارقام فارسی/عربی به ASCII و جداکنندهٔ اعشار فارسی به نقطه نرمال می‌شوند؛ Compose regressionهای fa/en برای مدت خواب و ثبت هدف ۸٫۵ با ورودی فارسی اضافه و در Fast Gate کامپایل شدند؛ اجرای UI همچنان Heavy-only است.
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
 
