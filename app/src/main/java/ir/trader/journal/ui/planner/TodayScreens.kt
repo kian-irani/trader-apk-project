@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
@@ -51,6 +52,8 @@ import ir.trader.journal.domain.scheduling.scheduledTasksForDate
 import ir.trader.journal.domain.scheduling.summarizePlannerDay
 import java.time.Instant
 import java.time.LocalDate
+
+internal fun useTodayExpandedEntryGrid(screenWidthDp: Int): Boolean = screenWidthDp >= 600
 
 @Composable
 fun TodayScreen(
@@ -91,6 +94,7 @@ fun TodayScreen(
         "tokyo" -> stringResource(R.string.session_tokyo)
         else -> null
     }
+    val useExpandedEntryGrid = useTodayExpandedEntryGrid(LocalConfiguration.current.screenWidthDp)
     val heroTitle = if (activeSessionName != null) {
         stringResource(R.string.v2_today_active_session, activeSessionName)
     } else {
@@ -198,32 +202,70 @@ fun TodayScreen(
         }
         if (showLifeEntry || showWellnessEntry || showPersonalEntry) {
             Text(stringResource(R.string.today_life_section_title), style = MaterialTheme.typography.titleMedium)
-            if (showLifeEntry) {
-                TodayEntryCard(
-                    title = resolvedLifeEntryLabel,
-                    description = stringResource(R.string.today_life_entry_description),
-                    icon = Icons.Rounded.Favorite,
-                    testTag = "today_open_life",
-                    onClick = onOpenLife,
-                )
-            }
-            if (showWellnessEntry) {
-                TodayEntryCard(
-                    title = resolvedWellnessEntryLabel,
-                    description = stringResource(R.string.today_wellness_entry_description),
-                    icon = Icons.Rounded.FitnessCenter,
-                    testTag = "today_open_wellness",
-                    onClick = onOpenWellness,
-                )
-            }
-            if (showPersonalEntry) {
-                TodayEntryCard(
-                    title = stringResource(R.string.today_personal_entry_title),
-                    description = stringResource(R.string.today_personal_entry_description),
-                    icon = Icons.Rounded.Person,
-                    testTag = "today_open_personal",
-                    onClick = onOpenPersonal,
-                )
+            if (useExpandedEntryGrid) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(TraderSpacing.md),
+                ) {
+                    if (showLifeEntry) {
+                        TodayEntryCard(
+                            title = resolvedLifeEntryLabel,
+                            description = stringResource(R.string.today_life_entry_description),
+                            icon = Icons.Rounded.Favorite,
+                            testTag = "today_open_life",
+                            onClick = onOpenLife,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    if (showWellnessEntry) {
+                        TodayEntryCard(
+                            title = resolvedWellnessEntryLabel,
+                            description = stringResource(R.string.today_wellness_entry_description),
+                            icon = Icons.Rounded.FitnessCenter,
+                            testTag = "today_open_wellness",
+                            onClick = onOpenWellness,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    if (showPersonalEntry) {
+                        TodayEntryCard(
+                            title = stringResource(R.string.today_personal_entry_title),
+                            description = stringResource(R.string.today_personal_entry_description),
+                            icon = Icons.Rounded.Person,
+                            testTag = "today_open_personal",
+                            onClick = onOpenPersonal,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            } else {
+                if (showLifeEntry) {
+                    TodayEntryCard(
+                        title = resolvedLifeEntryLabel,
+                        description = stringResource(R.string.today_life_entry_description),
+                        icon = Icons.Rounded.Favorite,
+                        testTag = "today_open_life",
+                        onClick = onOpenLife,
+                    )
+                }
+                if (showWellnessEntry) {
+                    TodayEntryCard(
+                        title = resolvedWellnessEntryLabel,
+                        description = stringResource(R.string.today_wellness_entry_description),
+                        icon = Icons.Rounded.FitnessCenter,
+                        testTag = "today_open_wellness",
+                        onClick = onOpenWellness,
+                    )
+                }
+                if (showPersonalEntry) {
+                    TodayEntryCard(
+                        title = stringResource(R.string.today_personal_entry_title),
+                        description = stringResource(R.string.today_personal_entry_description),
+                        icon = Icons.Rounded.Person,
+                        testTag = "today_open_personal",
+                        onClick = onOpenPersonal,
+                    )
+                }
             }
         }
     }
@@ -271,10 +313,11 @@ private fun TodayEntryCard(
     icon: ImageVector,
     testTag: String,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Card(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp).testTag(testTag),
+        modifier = modifier.fillMaxWidth().heightIn(min = 76.dp).testTag(testTag),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Row(
