@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
@@ -23,6 +24,8 @@ import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.trading.formatTradePercent
 import ir.trader.journal.ui.trading.formatTradeRatio
 
+internal fun useTradingExpandedStatGrid(screenWidthDp: Int): Boolean = screenWidthDp >= 600
+
 @Composable
 internal fun TradeSummarySection(
     closed: List<TradeRecord>,
@@ -34,6 +37,7 @@ internal fun TradeSummarySection(
     val overallWinRate = if (scoredCount == 0) null else winCount * 100.0 / scoredCount
     val knownCurrencyCount = closed.count { it.profitLoss != null && it.profitCurrencyCode != null }
     val unknownCurrencyCount = closed.count { it.profitLoss != null && it.profitCurrencyCode == null }
+    val useExpandedStatGrid = useTradingExpandedStatGrid(LocalConfiguration.current.screenWidthDp)
 
     Card {
         Column(
@@ -41,33 +45,62 @@ internal fun TradeSummarySection(
             verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
         ) {
             Text(stringResource(R.string.v2_trade_summary_title), style = MaterialTheme.typography.titleMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                TraderStatTile(
-                    label = stringResource(R.string.trade_metric_open),
-                    value = openTradeCount.toString(),
-                    tone = PnlTone.FLAT,
-                    modifier = Modifier.weight(1f).testTag("trade_metric_open"),
-                )
-                TraderStatTile(
-                    label = stringResource(R.string.v2_trade_metric_closed),
-                    value = closed.size.toString(),
-                    tone = PnlTone.FLAT,
-                    modifier = Modifier.weight(1f).testTag("trade_metric_closed"),
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                TraderStatTile(
-                    label = stringResource(R.string.v2_trade_metric_scored),
-                    value = scoredCount.toString(),
-                    tone = PnlTone.FLAT,
-                    modifier = Modifier.weight(1f).testTag("trade_metric_scored"),
-                )
-                TraderStatTile(
-                    label = stringResource(R.string.v2_trade_metric_wins),
-                    value = winCount.toString(),
-                    tone = PnlTone.FLAT,
-                    modifier = Modifier.weight(1f).testTag("trade_metric_wins"),
-                )
+            if (useExpandedStatGrid) {
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                    TraderStatTile(
+                        label = stringResource(R.string.trade_metric_open),
+                        value = openTradeCount.toString(),
+                        tone = PnlTone.FLAT,
+                        modifier = Modifier.weight(1f).testTag("trade_metric_open"),
+                    )
+                    TraderStatTile(
+                        label = stringResource(R.string.v2_trade_metric_closed),
+                        value = closed.size.toString(),
+                        tone = PnlTone.FLAT,
+                        modifier = Modifier.weight(1f).testTag("trade_metric_closed"),
+                    )
+                    TraderStatTile(
+                        label = stringResource(R.string.v2_trade_metric_scored),
+                        value = scoredCount.toString(),
+                        tone = PnlTone.FLAT,
+                        modifier = Modifier.weight(1f).testTag("trade_metric_scored"),
+                    )
+                    TraderStatTile(
+                        label = stringResource(R.string.v2_trade_metric_wins),
+                        value = winCount.toString(),
+                        tone = PnlTone.FLAT,
+                        modifier = Modifier.weight(1f).testTag("trade_metric_wins"),
+                    )
+                }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                    TraderStatTile(
+                        label = stringResource(R.string.trade_metric_open),
+                        value = openTradeCount.toString(),
+                        tone = PnlTone.FLAT,
+                        modifier = Modifier.weight(1f).testTag("trade_metric_open"),
+                    )
+                    TraderStatTile(
+                        label = stringResource(R.string.v2_trade_metric_closed),
+                        value = closed.size.toString(),
+                        tone = PnlTone.FLAT,
+                        modifier = Modifier.weight(1f).testTag("trade_metric_closed"),
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                    TraderStatTile(
+                        label = stringResource(R.string.v2_trade_metric_scored),
+                        value = scoredCount.toString(),
+                        tone = PnlTone.FLAT,
+                        modifier = Modifier.weight(1f).testTag("trade_metric_scored"),
+                    )
+                    TraderStatTile(
+                        label = stringResource(R.string.v2_trade_metric_wins),
+                        value = winCount.toString(),
+                        tone = PnlTone.FLAT,
+                        modifier = Modifier.weight(1f).testTag("trade_metric_wins"),
+                    )
+                }
             }
             TraderStatTile(
                 label = stringResource(R.string.v2_trade_metric_win_rate),
