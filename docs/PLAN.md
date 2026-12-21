@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: UI-I18N — run the outstanding Heavy Compose regressions (Planner/Checklist/Today, SessionClock, DailyTimeline, ReminderSection, TradingReportsScreen and FullAppBackupScreen), then complete the page-level TalkBack/font-scale/date/number/direction audit.
+Next action: UI-I18N — repair Heavy regressions surfaced by the manual gate and resolve Dependency Review access, rerun Heavy on exact main, then complete the page-level TalkBack/font-scale/date/number/direction audit.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
