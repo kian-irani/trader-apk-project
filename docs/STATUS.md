@@ -2,7 +2,7 @@
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v15 · full-app backup codec v12.
 Room artifact: generated snapshots 1..15 are committed by KSP autorecord; Room v15 matches the source schema.
-CI: main Fast Gate passed unit tests, Debug assembly and Room snapshots 1..15; 84-file UI scan and all 1157 paired resource keys/placeholders pass. Heavy remains red.
+CI: push-triggered run was action_required with no jobs; manual Fast Gate passed unit tests, Debug assembly and Room snapshots 1..15. Heavy remains red.
 GitHub Settings: branch-protection and dependency-review access are blocked by HTTP 403; see Needs-User.
 
 ## Milestone states
@@ -32,7 +32,7 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 - REPOSITORY-RESCUE تا 5.4 و Trade Edit Slice C بسته‌اند؛ host-state/callback tests در Fast Gate و host wiring در TradingScreen تأیید شده‌اند. Dialog-window assertions در Fast Gate وجود ندارند و هر بررسی window فقط Heavy است.
 
 ## Needs-User
-- GitHub Settings: branch-protection API returned HTTP 403 "Resource not accessible by integration"; Dependency Review returned HTTP 403 "Forbidden". The generated Dependabot workflow is listed active, but no open PRs are present; verify ruleset/security-update settings and D15 in owner Settings.
+- GitHub Settings: branch-protection API returned HTTP 403 "Resource not accessible by integration"; Dependency Review returned HTTP 403 "Forbidden". Push-triggered CI had action_required with no jobs; verify Actions authorization, ruleset/security-update settings and D15 in owner Settings. The generated Dependabot workflow is listed active; no open PRs are present.
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
