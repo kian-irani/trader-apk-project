@@ -1,7 +1,8 @@
 package ir.trader.journal.ui.trading
 
+import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -21,7 +22,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35], qualifiers = "fa")
 class TradingTradeValidationTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     @Test
     fun invalidBuyStopLossShowsPersianErrorAndDoesNotSave() {

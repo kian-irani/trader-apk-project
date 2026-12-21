@@ -1,6 +1,7 @@
 package ir.trader.journal.ui.trading
 
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import kotlinx.coroutines.CompletableDeferred
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.unit.LayoutDirection
@@ -51,7 +52,7 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class TradingScreenTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
     fun riskAdvisoryBannerShowsWarningWithoutBlockingJournalContent() {

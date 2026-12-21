@@ -1,6 +1,7 @@
 package ir.trader.journal.ui.life
 
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsDisplayed
@@ -28,7 +29,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class LifeScreensTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     private fun renderReminderTime(localeTag: String) {
         val reminder = Reminder(
