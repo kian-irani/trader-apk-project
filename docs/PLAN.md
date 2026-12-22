@@ -26,7 +26,7 @@ Next action: UI-I18N — continue the page-level locale/number/currency/directio
 - [x] RESCUE-5.4: اتصال host/dialogهای closed-edit و manual-mark به TradingScreen؛ وضعیت و callbackها مستقل از Dialog window تست شدند؛ Android Debug + Room schema روی exact main commit سبز است. بررسی Dialog-window از Fast Gate خارج و فقط در صورت نیاز در Heavy انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
-**وضعیت: In Progress — اسکن کامل Native UI tree و parity منابع سبز؛ Fast Gate روی exact main با ۴۸۹ تست/۷۱ suite و بدون failure سبز است؛ Heavy Compose و audit صفحه‌ای RTL/font-scale/accessibility هنوز باز است.**
+**وضعیت: In Progress — اسکن کامل Native UI tree و parity منابع سبز؛ Fast Gate روی exact main با ۴۹۱ تست/۷۲ suite، صفر failure/error/skip، build APK و Room snapshots 1..15 سبز است؛ Heavy Compose و audit صفحه‌ای RTL/font-scale/accessibility هنوز باز است.**
 
 - [x] جایگزینی labelهای مقصدها با @StringRes و stringResource؛ آیکون‌ها مستقل از متن باشند.
 - [x] انتقال عنوان بالای اپ، Back/Settings، labelهای ورودی Today و خطای قالب گم‌شده به منابع جفت‌شده values/strings.xml و values-fa/strings.xml.
@@ -58,7 +58,7 @@ Next action: UI-I18N — continue the page-level locale/number/currency/directio
 - [x] اصلاح test-host هفت کلاس Compose/Robolectric با تزریق `LocalActivityResultRegistryOwner` از Activity واقعی؛ هیچ تست یا assertion حذف/تضعیف نشد؛ Fast Gate روی exact main با ۴۸۹ تست/۷۱ suite، صفر failure/error/skip، assembleDebug و Room snapshots 1..15 سبز شد.
 - [x] آزمون‌های خالص JVM برای `DateFormatter` صریحاً `fa-IR` و `en-US` را برای تاریخ/زمان Jalali/Gregorian و timezone بررسی می‌کنند؛ فایل از درخت `ui/` به `domain/presentation` منتقل شد تا Fast Gate هر دو تست را اجرا کند؛ exact-head با ۴۹۱ تست/۷۲ suite و صفر failure/error/skip سبز شد.
 - [ ] اجرای Heavy validation روی exact main پس از اصلاح Activity Result owner و اصلاح مستقل شکست‌های باقی‌مانده از نخستین خطای علّی؛ ابزار فعلی connector برای workflow_dispatch موجود نیست و اجرای مجدد SHA قدیمی جایگزین نمی‌شود؛ Dependency Review به دلیل مجوز GitHub (403) owner-only است.
-- [ ] اجرای Compose regressionهای fa/en برای Planner/Checklist/Today، SessionClock، DailyTimeline، ReminderSection، TradingReportsScreen و FullAppBackupScreen در Heavy؛ Fast Gate این کلاس‌ها را اجرا نمی‌کند.
+- [ ] اجرای Compose regressionهای fa/en برای Planner/Checklist/Today، SessionClock، DailyTimeline، ReminderSection، TradingReportsScreen و FullAppBackupScreen در Heavy؛ assertionهای TradingReports برای P/L مثبت signed با دو رقم اعشار، شمارنده‌های فارسی، locale صریح تاریخ و پیمایش lazy list به‌روزرسانی شدند، اما کلاس در Fast Gate اجرا نمی‌شود و runtime آن روی exact main هنوز تأیید نشده است.
 - [ ] برای هر صفحه: متن عادی، placeholder، validation/error، empty/loading/permission state، accessibility description و محتوای dialog را استخراج کن؛ interpolation و %1$s/%1$d در دو locale یکسان بماند.
 - [x] محور ساعت heatmap گزارش و ساعت در اعلان دسترس‌پذیری با locale فعال قالب‌بندی می‌شوند؛ ساعت ۰۰ تا ۲۳ و ترتیب LTR محور حفظ شده است؛ regressionهای fa/en اضافه و compile شدند.
 - [ ] تاریخ/عدد/ارز/جهت سایر بخش‌ها از locale و LTR/RTL پیروی کند؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
