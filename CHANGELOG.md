@@ -1,4 +1,5 @@
 ## Unreleased
+- Planner/Today Compose regressions now scroll off-screen targets before assertions, use stable timeline tags, keep Dialog buttons out of nested scroll actions, and isolate Planner/Checklist locale tests per Activity.
 - Trading Reports Compose regressions now assert signed two-decimal P/L, Persian accessibility counts and explicit date locale; lazy-list targets are scrolled into view and loading/empty states use separate test activities. Heavy runtime verification remains open.
 - DateFormatter's pure JVM regressions now specify fa-IR/en-US explicitly and run in Fast Gate; both timezone/date tests pass.
 - Seven Robolectric Compose test classes now explicitly use the real Activity Result registry owner; exact-main Fast Gate passes 489 tests across 71 suites with no failures, errors or skips, while Heavy acceptance remains open.
