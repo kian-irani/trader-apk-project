@@ -13,7 +13,7 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 | M3-M4 | Implemented | تمام معیارهای domain، Room v15، backup v12، repository، profile UI، trade-editor sizing preview و گزارش جداگانهٔ هر profile/currency روی Fast Gate دقیق سبز هستند. |
 | NATIVE-10 / MT5 | Partial | Inbox، exact account+source-ticket matching و auto-apply محدود به DEAL خروج کامل با audit/Undo حاضر؛ device lifecycle QA باز است. |
 | UI-I18N | Partial | اسکن ۸۴ فایل و ۱۱۵۷ کلید جفت سبز؛ Fast Gate روی main با ۴۹۱ تست/۷۲ suite سبز؛ locale/اعداد/زمان‌ها و LTR مالی حاضر؛ Heavy Compose و audit صفحه‌ای باز است. |
-| O4 | Partial | NavigationBar/NavigationRail و route restore موجود؛ Today و Trading در >=840dp دوپنلی با compact fallback، scroll و History LazyListState hoisted؛ Fast-Gate width rules سبز است؛ Heavy Compose/resize state tests و hinge/occlusion/device QA باقی است. |
+| O4 | Partial | NavigationBar/NavigationRail و route restore موجود؛ Today و Trading در >=840dp دوپنلی با compact fallback، scroll و History LazyListState hoisted؛ Fast Gate روی آخرین main سبز است؛ resize-state Compose tests نوشته و compile شده‌اند اما Heavy runtime، hinge/occlusion و device QA باقی است. |
 | UI-MOTION / UI-A11Y | Partial | final motion audit سبز؛ shared component semantics و 48dp stepper audit شده‌اند؛ physical TalkBack/font-scale و صفحه‌ای/A11Y/Heavy باز است. |
 | NATIVE-15 / RC | Blocked | Heavy gate، device QA، signing و پذیرش انتشار لازم‌اند. |
 
@@ -36,4 +36,4 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. O4: add resize/state-restoration Compose tests for Today and Trading, and verify/document hinge geometry using only supported existing APIs.
+1. O4: inspect fold/hinge geometry using stable APIs already present; do not add dependencies. Heavy-only resize-state Compose runtime remains unverified.
