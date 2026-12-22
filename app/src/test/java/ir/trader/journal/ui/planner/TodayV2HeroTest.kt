@@ -6,6 +6,8 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -24,6 +26,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.util.concurrent.atomic.AtomicReference
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,6 +73,39 @@ class TodayV2HeroTest {
         assertEquals(1, composeRule.onAllNodesWithTag("today_open_life").fetchSemanticsNodes().size)
         assertEquals(1, composeRule.onAllNodesWithTag("today_open_wellness").fetchSemanticsNodes().size)
         assertEquals(1, composeRule.onAllNodesWithTag("today_open_personal").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun expandedTodayPanesFollowRtlReadingOrder() {
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                screenWidthDp = 840
+            }
+            CompositionLocalProvider(
+                LocalConfiguration provides configuration,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                TraderJournalTheme(localeTag = "fa-IR") {
+                    TodayScreen(
+                        tasks = listOf(nextTask()),
+                        statuses = emptyList(),
+                        date = date,
+                        localeTag = "fa-IR",
+                        currentMinuteOfDay = 540,
+                        sessionNow = now,
+                        onOpenPlanner = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("today_expanded_primary_pane").assertIsDisplayed()
+        composeRule.onNodeWithTag("today_expanded_entries_pane").assertIsDisplayed()
+        val primaryLeft = composeRule.onNodeWithTag("today_expanded_primary_pane")
+            .fetchSemanticsNode().boundsInRoot.left
+        val entriesLeft = composeRule.onNodeWithTag("today_expanded_entries_pane")
+            .fetchSemanticsNode().boundsInRoot.left
+        assertTrue("RTL places the first (primary) pane to the right", primaryLeft > entriesLeft)
     }
 
     @Test
