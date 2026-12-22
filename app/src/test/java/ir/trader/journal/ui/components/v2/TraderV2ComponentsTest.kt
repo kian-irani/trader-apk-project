@@ -7,12 +7,15 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.performClick
 import ir.trader.journal.domain.presentation.PnlTone
 import ir.trader.journal.domain.presentation.TradeReviewDraft
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -69,9 +72,12 @@ class TraderV2ComponentsTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Breakout").performClick()
-        composeRule.onNodeWithText("FOMO").performClick()
-        composeRule.onNodeWithText("Save review").performClick()
+        composeRule.onNodeWithTag("trader_choice_s1").performClick()
+        composeRule.onNodeWithTag("trader_choice_FOMO").performClick()
+        composeRule.onNodeWithTag("trader_choice_s1").assertIsSelected()
+        composeRule.onNodeWithTag("trader_choice_FOMO").assertIsSelected()
+        composeRule.onNodeWithTag("trade_review_save").performClick()
+        assertNotNull(saved)
         assertEquals("s1", saved?.setupId)
         assertEquals(setOf("FOMO"), saved?.mistakeTags)
     }

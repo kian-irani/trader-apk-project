@@ -125,7 +125,7 @@ fun TradeReviewContent(
         Button(
             onClick = { onSave(draft.sanitized()) },
             enabled = !isSaving,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("trade_review_save"),
         ) {
             Text(stringResource(if (isSaving) R.string.v2_review_saving else R.string.v2_review_save))
         }
