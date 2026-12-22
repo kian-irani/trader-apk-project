@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -141,7 +142,10 @@ class PersonalScreensTest {
         }
 
         composeRule.onNodeWithText("درآمد و هزینه").performClick()
-        composeRule.onNodeWithText("۱۲۳,۴۵۶.۷۸", useUnmergedTree = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("personal_income_USD")
+            .assertContentDescriptionContains("۱۲۳,۴۵۶.۷۸")
+        composeRule.onNodeWithTag("personal_balance_USD")
+            .assertContentDescriptionContains("۱۲۳,۴۵۶.۷۸")
         composeRule.onNodeWithText("۱۲۳,۴۵۶.۷۸ USD", useUnmergedTree = true).assertIsDisplayed()
     }
 
@@ -229,7 +233,7 @@ class PersonalScreensTest {
                 LocalConfiguration provides configuration,
                 LocalLayoutDirection provides LayoutDirection.Ltr,
             ) {
-                TraderJournalTheme {
+                TraderJournalTheme(localeTag = "en-US") {
                     PersonalScreen(
                         events = emptyList(),
                         transactions = emptyList(),
