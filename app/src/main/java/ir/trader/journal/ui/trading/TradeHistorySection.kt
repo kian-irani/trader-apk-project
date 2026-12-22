@@ -34,7 +34,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -111,6 +113,7 @@ internal fun TradeHistorySection(
     onEdit: (TradeRecord) -> Unit,
     onDelete: (TradeRecord) -> Unit,
     onManualMark: (TradeRecord) -> Unit = {},
+    listState: LazyListState = rememberLazyListState(),
 ) {
     val openTrades = filteredTrades.filterNot { it.closedAtEpochMillis != null || it.exitPrice != null }
     val closedTrades = filteredTrades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
@@ -133,6 +136,7 @@ internal fun TradeHistorySection(
         },
     ) {
         LazyColumn(
+            state = listState,
             modifier = Modifier.heightIn(max = 480.dp).testTag("trade_list"),
             verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
         ) {

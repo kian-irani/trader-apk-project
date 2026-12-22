@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import ir.trader.journal.domain.model.SavedTradeFilter
 import ir.trader.journal.domain.model.TradeFilterCriteria
 import ir.trader.journal.domain.trading.TradeExportFormat
@@ -28,9 +29,13 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +58,8 @@ import ir.trader.journal.domain.trading.TradeEditResult
 import ir.trader.journal.domain.trading.ManualMarkError
 import ir.trader.journal.domain.trading.ManualMarkResult
 
+
+internal fun useTradingExpandedTwoPane(screenWidthDp: Int): Boolean = screenWidthDp >= 840
 
 @Composable
 fun TradingScreen(
@@ -130,6 +137,11 @@ fun TradingScreen(
     var datePickerTarget by remember { mutableStateOf<TradeDateTarget?>(null) }
     var pickerInitialDate by remember { mutableStateOf(LocalDate.now()) }
     val context = LocalContext.current
+    val useExpandedTwoPane = useTradingExpandedTwoPane(LocalConfiguration.current.screenWidthDp)
+    // Keep pane and history positions above the width branch so resizing preserves navigation within the screen.
+    val primaryPaneScrollState = rememberScrollState()
+    val historyPaneScrollState = rememberScrollState()
+    val tradeHistoryListState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
     val activeSetups = setups.filterNot { it.isArchived }
     val setupSummaries = TradeSetupAnalytics.summarize(trades, setups)
@@ -175,7 +187,7 @@ fun TradingScreen(
         }
     }
 
-    Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
+    val primaryPaneContent: @Composable () -> Unit = {
         TradingScreenHeader(riskEvaluations = riskEvaluations, showSessionClock = showSessionClock, brokerUtcOffsetHours = brokerUtcOffsetHours)
         TradingProfilesSection(
             accounts = accountProfiles,
@@ -186,7 +198,6 @@ fun TradingScreen(
             onArchiveInstrument = onArchiveInstrumentProfile,
         )
         TradeSummarySection(closed = closed, openTradeCount = trades.size - closed.size, groups = closedGroups)
-
         TradeSetupsSection(
             activeSetups = activeSetups,
             setupSummaries = setupSummaries,
@@ -251,6 +262,8 @@ fun TradingScreen(
                 }
             },
         )
+    }
+    val historyPaneContent: @Composable () -> Unit = {
         TradeHistorySection(
             isLoading = isLoading,
             trades = trades,
@@ -274,7 +287,40 @@ fun TradingScreen(
                 tradeEditHostState = tradeEditHostState.showManualMark(trade)
             },
             onDelete = { deleteTarget = it },
+            listState = tradeHistoryListState,
         )
+    }
+
+    if (useExpandedTwoPane) {
+        Row(
+            modifier = Modifier.fillMaxSize().padding(TraderSpacing.lg).testTag("trading_expanded_two_pane"),
+            horizontalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
+        ) {
+            Column(
+                modifier = Modifier.weight(1.1f).fillMaxHeight()
+                    .verticalScroll(primaryPaneScrollState)
+                    .testTag("trading_expanded_primary_pane"),
+                verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
+            ) {
+                primaryPaneContent()
+            }
+            Column(
+                modifier = Modifier.weight(1f).fillMaxHeight()
+                    .verticalScroll(historyPaneScrollState)
+                    .testTag("trading_expanded_history_pane"),
+                verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
+            ) {
+                historyPaneContent()
+            }
+        }
+    } else {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg).verticalScroll(primaryPaneScrollState),
+            verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
+        ) {
+            primaryPaneContent()
+            historyPaneContent()
+        }
     }
     TradeFilterDialogHost(
         showSaveFilterDialog = showSaveFilterDialog,

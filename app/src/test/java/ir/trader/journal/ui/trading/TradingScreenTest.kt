@@ -92,6 +92,37 @@ class TradingScreenTest {
         assertTrue(compose.onAllNodesWithText("هنوز معامله‌ای ثبت نشده است.").fetchSemanticsNodes().isEmpty())
     }
 
+    private fun renderTradingAtWidth(widthDp: Int) {
+        compose.setContentWithActivityResultRegistryOwner {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                screenWidthDp = widthDp
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme {
+                    TradingScreen(emptyList(), "XAUUSD", false, {}, {})
+                }
+            }
+        }
+    }
+
+    @Test
+    fun expandedWidthSplitsTradingControlsAndHistoryPanes() {
+        renderTradingAtWidth(840)
+
+        compose.onNodeWithTag("trading_expanded_two_pane").assertIsDisplayed()
+        compose.onNodeWithTag("trading_expanded_primary_pane").assertIsDisplayed()
+        compose.onNodeWithTag("trading_expanded_history_pane").assertIsDisplayed()
+    }
+
+    @Test
+    fun mediumWidthKeepsTradingInTheSingleColumnFlow() {
+        renderTradingAtWidth(839)
+
+        assertEquals(0, compose.onAllNodesWithTag("trading_expanded_two_pane").fetchSemanticsNodes().size)
+        assertEquals(0, compose.onAllNodesWithTag("trading_expanded_primary_pane").fetchSemanticsNodes().size)
+        assertEquals(0, compose.onAllNodesWithTag("trading_expanded_history_pane").fetchSemanticsNodes().size)
+    }
+
     @Test
     fun tradingLoadingStateDoesNotShowAnEmptyHistoryMessage() {
         compose.setContentWithActivityResultRegistryOwner {
