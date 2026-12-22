@@ -75,30 +75,31 @@ class WellnessScreensTest {
     @Test
     fun activeWellnessTimestampsRespectEnglishLocale() {
         renderActiveWellnessTimestamps("en-US")
-        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
-        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("wellness_tab_nutrition").performClick()
-        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("wellness_tab_focus").performClick()
-        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("2026/12/16 12:00", substring = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun activeWellnessTimestampsRespectPersianLocale() {
         renderActiveWellnessTimestamps("fa-IR")
-        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
-        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("wellness_tab_nutrition").performClick()
-        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("wellness_tab_focus").performClick()
-        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("۱۴۰۵/۰۹/۲۵ ۱۲:۰۰", substring = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun wellnessCountersUseEnglishLocaleDigits() {
         val timestamp = Instant.parse("2026-12-16T08:30:00Z").toEpochMilli()
+        val hydrationTimestamp = System.currentTimeMillis()
         render(
             workoutSessions = listOf(
                 WorkoutSession(
@@ -120,8 +121,8 @@ class WellnessScreensTest {
                 ),
             ),
             hydrationEntries = listOf(
-                HydrationEntry(id = "english-hydration-1", consumedAtEpochMillis = timestamp, amountMl = 250),
-                HydrationEntry(id = "english-hydration-2", consumedAtEpochMillis = timestamp, amountMl = 500),
+                HydrationEntry(id = "english-hydration-1", consumedAtEpochMillis = hydrationTimestamp, amountMl = 250),
+                HydrationEntry(id = "english-hydration-2", consumedAtEpochMillis = hydrationTimestamp, amountMl = 500),
             ),
             focusSessions = listOf(
                 FocusSession(
@@ -136,8 +137,8 @@ class WellnessScreensTest {
             localeTag = "en-US",
         )
 
-        composeRule.onNodeWithText("Recorded exercises / sets: 1", substring = true).assertIsDisplayed()
-        composeRule.onNodeWithText("Squat", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("Recorded exercises / sets: 1", substring = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Squat", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
         composeRule.onNodeWithText("Logged today: 750 mL", substring = true).assertIsDisplayed()
         composeRule.onNodeWithTag("wellness_tab_focus").performClick()
@@ -147,6 +148,7 @@ class WellnessScreensTest {
     @Test
     fun wellnessCountersUsePersianLocaleDigits() {
         val timestamp = Instant.parse("2026-12-16T08:30:00Z").toEpochMilli()
+        val hydrationTimestamp = System.currentTimeMillis()
         render(
             workoutSessions = listOf(
                 WorkoutSession(
@@ -168,8 +170,8 @@ class WellnessScreensTest {
                 ),
             ),
             hydrationEntries = listOf(
-                HydrationEntry(id = "persian-hydration-1", consumedAtEpochMillis = timestamp, amountMl = 250),
-                HydrationEntry(id = "persian-hydration-2", consumedAtEpochMillis = timestamp, amountMl = 500),
+                HydrationEntry(id = "persian-hydration-1", consumedAtEpochMillis = hydrationTimestamp, amountMl = 250),
+                HydrationEntry(id = "persian-hydration-2", consumedAtEpochMillis = hydrationTimestamp, amountMl = 500),
             ),
             focusSessions = listOf(
                 FocusSession(
@@ -184,8 +186,8 @@ class WellnessScreensTest {
             localeTag = "fa-IR",
         )
 
-        composeRule.onNodeWithText("حرکت/ست ثبت‌شده: ۱", substring = true).assertIsDisplayed()
-        composeRule.onNodeWithText("اسکوات", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("حرکت/ست ثبت‌شده: ۱", substring = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("اسکوات", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
         composeRule.onNodeWithText("مجموع ثبت‌شده امروز: ۷۵۰ میلی‌لیتر", substring = true).assertIsDisplayed()
         composeRule.onNodeWithTag("wellness_tab_focus").performClick()
@@ -336,7 +338,7 @@ class WellnessScreensTest {
         composeRule.onNodeWithText("ورزش، تغذیه و تمرکز").assertIsDisplayed()
         composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
         composeRule.onNodeWithTag("hydration_empty").assertIsDisplayed()
-        composeRule.onNodeWithTag("hydration_save").assertIsDisplayed()
+        composeRule.onNodeWithTag("hydration_save").performScrollTo().assertIsDisplayed()
         composeRule.runOnIdle { assertEquals(LayoutDirection.Rtl, renderedDirection) }
     }
 
@@ -423,7 +425,7 @@ class WellnessScreensTest {
         composeRule.onNodeWithText("جلسه فعال: تمرین").fetchSemanticsNode()
         composeRule.onNodeWithTag("workout_add_set").performScrollTo().performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("ثبت حرکت", substring = false).fetchSemanticsNode()
+        composeRule.onNodeWithTag("workout_exercise_name").assertIsDisplayed()
         composeRule.onNodeWithTag("workout_exercise_name").performTextInput("اسکوات")
         composeRule.onNodeWithTag("workout_save_set").performClick()
         composeRule.runOnIdle {
@@ -442,7 +444,7 @@ class WellnessScreensTest {
         render(workoutSessions = listOf(active), exerciseSets = listOf(set), onDeleteExerciseSet = { deletedId = it })
 
         composeRule.onNodeWithTag("workout_delete_set").performScrollTo().performClick()
-        composeRule.onNodeWithText("حذف ست تمرین", substring = false).fetchSemanticsNode()
+        composeRule.onNodeWithTag("workout_cancel_delete").assertIsDisplayed()
         composeRule.onNodeWithTag("workout_cancel_delete").performClick()
         composeRule.runOnIdle { assertEquals(null, deletedId) }
 
@@ -460,7 +462,7 @@ class WellnessScreensTest {
         render(workoutSessions = listOf(completed), onDeleteWorkoutSession = { deletedId = it })
 
         composeRule.onNodeWithTag("workout_delete_session").performScrollTo().performClick()
-        composeRule.onNodeWithText("حذف جلسه تمرین", substring = false).fetchSemanticsNode()
+        composeRule.onNodeWithTag("workout_cancel_delete").assertIsDisplayed()
         composeRule.onNodeWithTag("workout_cancel_delete").performClick()
         composeRule.runOnIdle { assertEquals(null, deletedId) }
 
@@ -476,9 +478,9 @@ class WellnessScreensTest {
             id = "focus-completed-delete", subject = "مطالعه", startedAtEpochMillis = 100L, endedAtEpochMillis = 200L,
         )
         render(focusSessions = listOf(completed), onDeleteFocusSession = { deletedId = it })
-        composeRule.onNodeWithText("مطالعه و تمرکز").performClick()
+        composeRule.onNodeWithTag("wellness_tab_focus").performClick()
         composeRule.onNodeWithTag("focus_delete_session").performScrollTo().performClick()
-        composeRule.onNodeWithText("حذف جلسه تمرکز", substring = false).fetchSemanticsNode()
+        composeRule.onNodeWithTag("focus_cancel_delete").assertIsDisplayed()
         composeRule.onNodeWithTag("focus_cancel_delete").performClick()
         composeRule.runOnIdle { assertEquals(null, deletedId) }
 
@@ -491,8 +493,8 @@ class WellnessScreensTest {
     fun logsHydrationInMillilitres() {
         var saved: HydrationEntry? = null
         render(onSaveHydration = { saved = it })
-        composeRule.onNodeWithText("آب").performClick()
-        composeRule.onNodeWithText("500 ml").performClick()
+        composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
+        composeRule.onNodeWithTag("hydration_preset_500").performClick()
         composeRule.onNodeWithTag("hydration_save").performClick()
         composeRule.runOnIdle {
             assertNotNull(saved)
@@ -504,7 +506,7 @@ class WellnessScreensTest {
     fun nutritionFieldsRemainOptional() {
         var saved: NutritionEntry? = null
         render(onSaveNutrition = { saved = it })
-        composeRule.onNodeWithText("تغذیه").performClick()
+        composeRule.onNodeWithTag("wellness_tab_nutrition").performClick()
         composeRule.onNodeWithTag("nutrition_add").performClick()
         composeRule.onNodeWithTag("nutrition_description").performTextInput("عدس پلو")
         composeRule.onNodeWithTag("nutrition_save").performClick()
@@ -520,7 +522,7 @@ class WellnessScreensTest {
     fun startsFocusSessionWithExplicitSubject() {
         var saved: FocusSession? = null
         render(onSaveFocus = { saved = it })
-        composeRule.onNodeWithText("مطالعه و تمرکز").performClick()
+        composeRule.onNodeWithTag("wellness_tab_focus").performClick()
         composeRule.onNodeWithTag("focus_start").performClick()
         composeRule.onNodeWithTag("focus_subject").performTextInput("مطالعه زبان")
         composeRule.onNodeWithTag("focus_save").performClick()
@@ -536,7 +538,7 @@ class WellnessScreensTest {
         val plan = WorkoutPlan(id = "plan-delete", title = "برنامه حذف", createdAtEpochMillis = 100L)
         render(workoutPlans = listOf(plan), onDeleteWorkoutPlan = { deletedId = it })
         composeRule.onNodeWithTag("workout_delete_plan").performScrollTo().performClick()
-        composeRule.onNodeWithText("حذف برنامه تمرین", substring = false).fetchSemanticsNode()
+        composeRule.onNodeWithTag("workout_cancel_delete").assertIsDisplayed()
         composeRule.onNodeWithTag("workout_cancel_delete").performClick()
         composeRule.runOnIdle { assertEquals(null, deletedId) }
         composeRule.onNodeWithTag("workout_delete_plan").performScrollTo().performClick()
@@ -549,7 +551,7 @@ class WellnessScreensTest {
         var saved: HydrationEntry? = null
         val original = HydrationEntry(id = "water-edit", consumedAtEpochMillis = 1_700_000_000_000L, amountMl = 250)
         render(hydrationEntries = listOf(original), onSaveHydration = { saved = it })
-        composeRule.onNodeWithText("آب").performClick()
+        composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
         composeRule.onNodeWithTag("hydration_edit").performScrollTo().performClick()
         composeRule.onNodeWithTag("hydration_edit_amount").performTextClearance()
         composeRule.onNodeWithTag("hydration_edit_amount").performTextInput("500")
@@ -567,7 +569,7 @@ class WellnessScreensTest {
         var deletedId: String? = null
         val entry = HydrationEntry(id = "water-delete", consumedAtEpochMillis = 1_700_000_000_000L, amountMl = 250)
         render(hydrationEntries = listOf(entry), onDeleteHydration = { deletedId = it })
-        composeRule.onNodeWithText("آب").performClick()
+        composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
         composeRule.onNodeWithTag("hydration_delete").performScrollTo().performClick()
         composeRule.onNodeWithTag("hydration_cancel_delete").performClick()
         composeRule.runOnIdle { assertEquals(null, deletedId) }
@@ -585,7 +587,7 @@ class WellnessScreensTest {
             proteinGrams = 20.0,
         )
         render(nutritionEntries = listOf(original), onSaveNutrition = { saved = it })
-        composeRule.onNodeWithText("تغذیه").performClick()
+        composeRule.onNodeWithTag("wellness_tab_nutrition").performClick()
         composeRule.onNodeWithTag("nutrition_edit").performScrollTo().performClick()
         composeRule.onNodeWithTag("nutrition_description").performTextClearance()
         composeRule.onNodeWithTag("nutrition_description").performTextInput("غذای اصلاح‌شده")
@@ -608,7 +610,7 @@ class WellnessScreensTest {
             mealType = "ناهار", description = "غذای حذف",
         )
         render(nutritionEntries = listOf(entry), onDeleteNutrition = { deletedId = it })
-        composeRule.onNodeWithText("تغذیه").performClick()
+        composeRule.onNodeWithTag("wellness_tab_nutrition").performClick()
         composeRule.onNodeWithTag("nutrition_delete").performScrollTo().performClick()
         composeRule.onNodeWithTag("nutrition_cancel_delete").performClick()
         composeRule.runOnIdle { assertEquals(null, deletedId) }

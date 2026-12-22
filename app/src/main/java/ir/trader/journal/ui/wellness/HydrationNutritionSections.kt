@@ -65,7 +65,12 @@ internal fun HydrationSection(
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
         listOf(250, 500, 750).forEach { value ->
-            FilterChip(selected = amount == value.toString(), onClick = { amount = value.toString() }, label = { Text(stringResource(R.string.hydration_preset_amount, formatReportNumber(value, localeTag))) })
+            FilterChip(
+                selected = amount == value.toString(),
+                onClick = { amount = value.toString() },
+                modifier = Modifier.testTag("hydration_preset_$value"),
+                label = { Text(stringResource(R.string.hydration_preset_amount, formatReportNumber(value, localeTag))) },
+            )
         }
     }
     OutlinedTextField(amount, { amount = PersianDigits.toAscii(it).filter(Char::isDigit).take(5) }, label = { Text(stringResource(R.string.hydration_amount_label)) }, modifier = Modifier.fillMaxWidth().testTag("hydration_amount"))
