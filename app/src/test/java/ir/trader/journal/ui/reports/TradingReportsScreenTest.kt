@@ -33,13 +33,17 @@ class TradingReportsScreenTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
-    fun emptyAndLoadingReportStatesAreDistinct() {
+    fun loadingReportStateShowsLoadingIndicator() {
         compose.setContent {
             TraderJournalTheme {
                 TradingReportsScreen(trades = emptyList(), timezoneId = "Asia/Tehran", isLoading = true)
             }
         }
         compose.onNodeWithTag("trading_reports_loading").assertIsDisplayed()
+    }
+
+    @Test
+    fun emptyReportStateShowsNoDataContent() {
         compose.setContent {
             TraderJournalTheme {
                 TradingReportsScreen(trades = emptyList(), timezoneId = "Asia/Tehran", isLoading = false)
@@ -97,10 +101,12 @@ class TradingReportsScreenTest {
             }
         }
 
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_maximum_drawdown_r"))
         compose.onNodeWithTag("report_maximum_drawdown_r").assertTextContains("1.00R")
         compose.onNodeWithTag("report_maximum_loss_streak").assertTextContains("1")
         compose.onNodeWithTag("report_small_sample_warning").assertIsDisplayed()
-        compose.onNodeWithText("معاملات دارای R معتبر: 2").assertIsDisplayed()
+        compose.onNodeWithText("معاملات دارای R معتبر: ۲").assertIsDisplayed()
     }
 
     @Test
@@ -131,13 +137,14 @@ class TradingReportsScreenTest {
                     timezoneId = zone.id,
                     isLoading = false,
                     nowEpochMillis = now,
+                    localeTag = "en-US",
                 )
             }
         }
 
         compose.onNodeWithText("۷ روز").performClick()
-        compose.onNodeWithText("شروع بازه: 2026-03-02").assertIsDisplayed()
-        compose.onNodeWithTag("report_net_inside-window").assertTextContains("100 USD")
+        compose.onNodeWithText("شروع بازه: 2026/03/02").assertIsDisplayed()
+        compose.onNodeWithTag("report_net_inside-window").assertTextContains("+100.00 USD")
         assertEquals(
             0,
             compose.onAllNodesWithTag("report_net_before-window").fetchSemanticsNodes().size,
@@ -175,7 +182,7 @@ class TradingReportsScreenTest {
         compose.onNodeWithTag("report_overview_win_rate").assertTextContains("50.0%")
         compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_net_winner"))
         compose.onNodeWithText("خالص سود/زیان").fetchSemanticsNode()
-        compose.onNodeWithText("60 USD").fetchSemanticsNode()
+        compose.onNodeWithTag("report_net_winner").assertTextContains("+60.00 USD")
         compose.onNodeWithText("ضریب سود").fetchSemanticsNode()
         compose.onNodeWithText("حساب: Monta Primary").fetchSemanticsNode()
         compose.onNodeWithText("ارز سود/زیان: USD").fetchSemanticsNode()
@@ -244,12 +251,12 @@ class TradingReportsScreenTest {
         compose.onNodeWithTag("trading_reports_list")
             .performScrollToNode(hasTestTag("report_net_profile-trade-a"))
         compose.onNodeWithText("حساب: Demo Account A").assertIsDisplayed()
-        compose.onNodeWithTag("report_net_profile-trade-a").assertTextContains("100 USD")
+        compose.onNodeWithTag("report_net_profile-trade-a").assertTextContains("+100.00 USD")
 
         compose.onNodeWithTag("trading_reports_list")
             .performScrollToNode(hasTestTag("report_net_profile-trade-b"))
         compose.onNodeWithText("حساب: Demo Account B").assertIsDisplayed()
-        compose.onNodeWithTag("report_net_profile-trade-b").assertTextContains("25 USD")
+        compose.onNodeWithTag("report_net_profile-trade-b").assertTextContains("+25.00 USD")
     }
 
     @Test
@@ -276,9 +283,9 @@ class TradingReportsScreenTest {
         }
 
         compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_net_eur"))
-        compose.onNodeWithTag("report_net_eur").assertTextContains("40 EUR")
+        compose.onNodeWithTag("report_net_eur").assertTextContains("+40.00 EUR")
         compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_net_usd"))
-        compose.onNodeWithTag("report_net_usd").assertTextContains("100 USD")
+        compose.onNodeWithTag("report_net_usd").assertTextContains("+100.00 USD")
     }
 
     @Test
@@ -305,10 +312,10 @@ class TradingReportsScreenTest {
         }
 
         compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_net_known-usd"))
-        compose.onNodeWithTag("report_net_known-usd").assertTextContains("100 USD")
+        compose.onNodeWithTag("report_net_known-usd").assertTextContains("+100.00 USD")
         compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_net_unknown-currency"))
         compose.onNodeWithTag("report_net_unknown-currency").assertTextContains("—")
-        compose.onNodeWithText("نتیجهٔ ثبت‌شده بدون کد ارز: 1").fetchSemanticsNode()
+        compose.onNodeWithText("نتیجه ثبت‌شده بدون کد ارز: ۱").fetchSemanticsNode()
         compose.onNodeWithText("سود ناخالص: — ارز نامشخص", substring = true).fetchSemanticsNode()
         compose.onNodeWithText("حداکثر افت سرمایه مطلق").fetchSemanticsNode()
     }
@@ -346,9 +353,11 @@ class TradingReportsScreenTest {
         }
 
         compose.onNodeWithText("همه").performClick()
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasText("عملکرد بر اساس روز هفته"))
         compose.onNodeWithText("عملکرد بر اساس روز هفته").assertIsDisplayed()
-        compose.onNodeWithTag("report_weekday_saturday").assertTextContains("75 USD")
-        compose.onNodeWithTag("report_weekday_monday").assertTextContains("25 USD")
+        compose.onNodeWithTag("report_weekday_saturday").assertTextContains("+75.00 USD")
+        compose.onNodeWithTag("report_weekday_monday").assertTextContains("+25.00 USD")
     }
 
     @Test
@@ -379,14 +388,14 @@ class TradingReportsScreenTest {
         compose.onNodeWithText("۷ روز").performClick()
         compose.onNodeWithTag("trading_reports_list")
             .performScrollToNode(hasTestTag("report_net_within-week"))
-        compose.onNodeWithTag("report_net_within-week").assertTextContains("100 USD")
+        compose.onNodeWithTag("report_net_within-week").assertTextContains("+100.00 USD")
 
         compose.onNodeWithTag("trading_reports_list")
             .performScrollToNode(hasText("همه"))
         compose.onNodeWithText("همه").performClick()
         compose.onNodeWithTag("trading_reports_list")
             .performScrollToNode(hasTestTag("report_net_older-than-week"))
-        compose.onNodeWithTag("report_net_older-than-week").assertTextContains("300 USD")
+        compose.onNodeWithTag("report_net_older-than-week").assertTextContains("+300.00 USD")
     }
 
     @Test
@@ -423,10 +432,16 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithTag("report_session_empty").assertExists()
-        compose.onNodeWithTag("report_heatmap_empty").assertExists()
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_cumulative_r_sparkline"))
         compose.onNodeWithTag("report_cumulative_r_sparkline")
             .assertContentDescriptionContains("برای رسم روند", substring = true)
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_session_empty"))
+        compose.onNodeWithTag("report_session_empty").assertIsDisplayed()
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_heatmap_empty"))
+        compose.onNodeWithTag("report_heatmap_empty").assertIsDisplayed()
         assertEquals(
             168,
             compose.onAllNodesWithTag("report_heatmap_cell").fetchSemanticsNodes().size,
@@ -469,7 +484,7 @@ class TradingReportsScreenTest {
             .performScrollToNode(hasTestTag("report_cumulative_r_sparkline"))
         compose.onNodeWithTag("report_cumulative_r_sparkline")
             .assertContentDescriptionContains("حساب R Trend", substring = true)
-            .assertContentDescriptionContains("تعداد نقاط معتبر: 2", substring = true)
+            .assertContentDescriptionContains("تعداد نقاط معتبر: ۲", substring = true)
     }
 
     @Test
