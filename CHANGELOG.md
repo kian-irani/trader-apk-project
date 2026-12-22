@@ -1,4 +1,5 @@
 ## Unreleased
+- Trading Profile dialog tests now scroll to validation errors in the bounded form, while MT5 preview locale tests configure the matching Theme and inspect history-only child tags in the unmerged semantics tree.
 - Personal finance Compose regressions now assert duplicate currency values through their tagged semantic cards and use an explicit en-US Theme, avoiding ambiguous matches between summary and transaction text.
 - Backup and Life/Finance Reports Compose regressions now provide explicit fa/en Theme locales, scroll to off-screen status/section nodes, and supply recorded Habit/Study data when asserting those metrics; Heavy runtime verification remains open.
 - Planner preview test fixtures now construct generated metadata and fingerprints atomically, assert untouched fingerprints, and separate English Planner/Checklist/editor/template scenarios into independent Compose activities; Heavy execution remains pending.
