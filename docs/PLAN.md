@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: O4 — implement the Expanded two-pane Today layout while retaining the existing compact single-column flow; preserve date/task state across width changes and add Fast-Gate width-boundary tests. UI-I18N Heavy Compose acceptance remains open because this connector cannot dispatch Heavy on current main; exact-main Fast Gate stays green.
+Next action: O4 — add Heavy-only Compose assertions for Today at Medium/Expanded widths, then implement the matching Expanded two-pane Trading layout with independent scroll positions and preserved screen state. Fast-Gate width rules and Today implementation are green on exact main.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -79,9 +79,9 @@ Next action: O4 — implement the Expanded two-pane Today layout while retaining
 - [x] پیاده‌سازی NavigationBar در Compact و NavigationRail در Medium/Expanded با APIهای موجود و سازگار با Material3 BOM فعلی؛ بدون ارتقای toolchain صرفاً برای یک shell.
 - [x] حفظ route selection، module gating، back-stack save/restore و state حین resize در adaptive shell موجود؛ test threshold Compact/Medium/Expanded اضافه و در Fast Gate قرار گرفت.
 - [x] محدودیت عرض محتوای تبلت با حداکثر 1200dp در adaptive shell؛ فاصله‌گذاری و weight موجود حفظ شدند تا کارت‌ها کش‌آمده نشوند.
-- [ ] Today و Trading دوپنلی در فضای Expanded با حفظ state؛ compact همان جریان تک‌ستونه.
+- [ ] Today و Trading دوپنلی در فضای Expanded با حفظ state؛ compact همان جریان تک‌ستونه. Today اکنون در >=840dp برنامه/Timeline را در pane اصلی و میانبرهای Life/Wellness/Personal را در pane دوم نشان می‌دهد؛ در 600–839dp grid فعلی و زیر 600dp single-column حفظ شده‌اند؛ scroll state صفحه بالای شاخهٔ responsive نگه داشته شده و thresholdهای 839/840 در Fast Gate تست JVM دارند. Trading هنوز تک‌ستونه است.
 - [ ] fold/unfold، hinge/occlusion، tabletop، multi-window و resize حین اجرا؛ محتوا زیر hinge قرار نگیرد.
-- [ ] Compose tests برای Compact/Medium/Expanded، RTL/LTR و restore state؛ smoke و screenshot روی tablet/foldable.
+- [ ] Compose tests برای Compact/Medium/Expanded، RTL/LTR و restore state؛ smoke و screenshot روی tablet/foldable. Today screen-level pane assertions هنوز Heavy-only هستند؛ آزمون JVM boundary در Fast Gate سبز است و تست Compose width در برش بعدی ثبت می‌شود.
 - **رفع Blocked:** انتخاب API موجود و stable روی baseline فعلی، سپس اجرای exact-head Android Debug + Room schema قبل از ادغام.
 
 ## 3. UI-MOTION — حرکت هدفمند و reduced-motion کامل

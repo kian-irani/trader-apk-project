@@ -13,7 +13,7 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 | M3-M4 | Implemented | تمام معیارهای domain، Room v15، backup v12، repository، profile UI، trade-editor sizing preview و گزارش جداگانهٔ هر profile/currency روی Fast Gate دقیق سبز هستند. |
 | NATIVE-10 / MT5 | Partial | Inbox، exact account+source-ticket matching و auto-apply محدود به DEAL خروج کامل با audit/Undo حاضر؛ device lifecycle QA باز است. |
 | UI-I18N | Partial | اسکن ۸۴ فایل و ۱۱۵۷ کلید جفت سبز؛ Fast Gate روی main با ۴۹۱ تست/۷۲ suite سبز؛ locale/اعداد/زمان‌ها و LTR مالی حاضر؛ Heavy Compose و audit صفحه‌ای باز است. |
-| O4 | Partial | NavigationBar در compact و NavigationRail برای 600dp به بالا، route restore/module gating و cap عرض 1200dp اجرا شده؛ expanded two-pane، fold/lifecycle و ریزآزمون‌های responsive باقی است. |
+| O4 | Partial | NavigationBar/NavigationRail، route restore/module gating و cap عرض 1200dp موجود؛ Today در >=840dp به pane برنامه و pane میانبرها تقسیم شده و threshold 839/840 در Fast Gate تست شده؛ Trading two-pane، Compose screen tests و fold/lifecycle باقی است. |
 | UI-MOTION / UI-A11Y | Partial | final motion audit سبز؛ shared component semantics و 48dp stepper audit شده‌اند؛ physical TalkBack/font-scale و صفحه‌ای/A11Y/Heavy باز است. |
 | NATIVE-15 / RC | Blocked | Heavy gate، device QA، signing و پذیرش انتشار لازم‌اند. |
 
@@ -36,4 +36,4 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. O4: implement Expanded two-pane Today while preserving compact flow and state; add Fast-Gate width-boundary tests.
+1. O4: add Heavy-only Today Compose tests for Medium/Expanded pane visibility; then split Trading into two panes at Expanded width.
