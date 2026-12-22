@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: UI-I18N — repair Heavy regressions surfaced by the manual gate and resolve Dependency Review access, rerun Heavy on exact main, then complete the page-level TalkBack/font-scale/date/number/direction audit.
+Next action: UI-I18N — run Heavy on the exact current main after the Activity Result test-host repair; fix remaining Compose regressions from the first causal failures, then complete the page-level TalkBack/font-scale/date/number/direction audit. Dependency Review access remains owner-only.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -26,7 +26,7 @@ Next action: UI-I18N — repair Heavy regressions surfaced by the manual gate an
 - [x] RESCUE-5.4: اتصال host/dialogهای closed-edit و manual-mark به TradingScreen؛ وضعیت و callbackها مستقل از Dialog window تست شدند؛ Android Debug + Room schema روی exact main commit سبز است. بررسی Dialog-window از Fast Gate خارج و فقط در صورت نیاز در Heavy انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
-**وضعیت: In Progress — اسکن کامل Native UI tree، parity منابع و چند regression اصلی fa/en سبز شده‌اند؛ audit صفحه‌ای accessibility، اعداد/ساعت‌های باقی‌مانده و بررسی مستقل RTL/font-scale هنوز باز است.**
+**وضعیت: In Progress — اسکن کامل Native UI tree و parity منابع سبز؛ Fast Gate روی exact main با ۴۸۹ تست/۷۱ suite و بدون failure سبز است؛ Heavy Compose و audit صفحه‌ای RTL/font-scale/accessibility هنوز باز است.**
 
 - [x] جایگزینی labelهای مقصدها با @StringRes و stringResource؛ آیکون‌ها مستقل از متن باشند.
 - [x] انتقال عنوان بالای اپ، Back/Settings، labelهای ورودی Today و خطای قالب گم‌شده به منابع جفت‌شده values/strings.xml و values-fa/strings.xml.
@@ -55,6 +55,8 @@ Next action: UI-I18N — repair Heavy regressions surfaced by the manual gate an
 - [x] ردیف نوع وعده و زمان Nutrition از resource جفت‌شده استفاده می‌کند و آخرین فراخوانی DateFormatter بدون locale صریح حذف شد.
 - [x] قالب‌بندی زمان‌های نمایشی Planner، Daily Checklist و Today با locale فعال؛ ورودی TaskEditor با formatter اصلی HH:mm لاتین حفظ شد؛ تست JVM formatter در Fast Gate اجرا و PASS شد؛ regressionهای Compose fa/en اضافه و compile شدند.
 - [x] ساعتِ فهرست یادآورها با locale فعال قالب‌بندی می‌شود؛ ورودی و parsing ساعت یادآور همچنان HH:mm لاتین است؛ regressionهای Compose fa/en اضافه و compile شدند.
+- [x] اصلاح test-host هفت کلاس Compose/Robolectric با تزریق `LocalActivityResultRegistryOwner` از Activity واقعی؛ هیچ تست یا assertion حذف/تضعیف نشد؛ Fast Gate روی `ef92d5968be15a79c0c1fedb9ffbfe1aa0bb9a1c` با ۴۸۹ تست/۷۱ suite، صفر failure/error/skip، assembleDebug و Room snapshots 1..15 سبز شد.
+- [ ] اجرای Heavy validation روی exact main پس از اصلاح Activity Result owner و اصلاح مستقل شکست‌های باقی‌مانده از نخستین خطای علّی؛ Dependency Review به دلیل مجوز GitHub (403) owner-only است.
 - [ ] اجرای Compose regressionهای fa/en برای Planner/Checklist/Today، SessionClock، DailyTimeline، ReminderSection، TradingReportsScreen و FullAppBackupScreen در Heavy؛ Fast Gate این کلاس‌ها را اجرا نمی‌کند.
 - [ ] برای هر صفحه: متن عادی، placeholder، validation/error، empty/loading/permission state، accessibility description و محتوای dialog را استخراج کن؛ interpolation و %1$s/%1$d در دو locale یکسان بماند.
 - [x] محور ساعت heatmap گزارش و ساعت در اعلان دسترس‌پذیری با locale فعال قالب‌بندی می‌شوند؛ ساعت ۰۰ تا ۲۳ و ترتیب LTR محور حفظ شده است؛ regressionهای fa/en اضافه و compile شدند.
