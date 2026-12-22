@@ -119,6 +119,42 @@ class TradingScreenTest {
     }
 
     @Test
+    fun expandedTradingPanesFollowLayoutDirectionDuringComposition() {
+        val directionState = AtomicReference<MutableState<LayoutDirection>?>(null)
+        compose.setContentWithActivityResultRegistryOwner {
+            val direction = remember { mutableStateOf(LayoutDirection.Rtl) }
+            directionState.set(direction)
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                screenWidthDp = 840
+            }
+            CompositionLocalProvider(
+                LocalConfiguration provides configuration,
+                LocalLayoutDirection provides direction.value,
+            ) {
+                TraderJournalTheme {
+                    TradingScreen(emptyList(), "XAUUSD", false, {}, {})
+                }
+            }
+        }
+
+        compose.onNodeWithTag("trading_expanded_primary_pane").assertIsDisplayed()
+        compose.onNodeWithTag("trading_expanded_history_pane").assertIsDisplayed()
+        val rtlPrimaryLeft = compose.onNodeWithTag("trading_expanded_primary_pane")
+            .fetchSemanticsNode().boundsInRoot.left
+        val rtlHistoryLeft = compose.onNodeWithTag("trading_expanded_history_pane")
+            .fetchSemanticsNode().boundsInRoot.left
+        assertTrue("RTL places the first (primary) pane to the right", rtlPrimaryLeft > rtlHistoryLeft)
+
+        compose.runOnIdle { directionState.get()!!.value = LayoutDirection.Ltr }
+        compose.waitForIdle()
+        val ltrPrimaryLeft = compose.onNodeWithTag("trading_expanded_primary_pane")
+            .fetchSemanticsNode().boundsInRoot.left
+        val ltrHistoryLeft = compose.onNodeWithTag("trading_expanded_history_pane")
+            .fetchSemanticsNode().boundsInRoot.left
+        assertTrue("LTR places the first (primary) pane to the left", ltrPrimaryLeft < ltrHistoryLeft)
+    }
+
+    @Test
     fun tradingErrorStateOffersRetryAndDoesNotShowAnEmptyHistoryMessage() {
         var retryCount = 0
         compose.setContentWithActivityResultRegistryOwner {
