@@ -26,6 +26,7 @@ import ir.trader.journal.ui.theme.TraderJournalTheme
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -170,10 +171,13 @@ class PlannerScreensTest {
             isEnabled = true,
             createdAtEpochMillis = 10L,
             updatedAtEpochMillis = 10L,
+        )
+        val generated = draft.copy(
             generatedFromTemplateId = template.id,
             generatedFromTemplateVersion = template.version,
+            generatedFingerprint = PlannerTaskFingerprint.compute(draft),
         )
-        val generated = draft.copy(generatedFingerprint = PlannerTaskFingerprint.compute(draft))
+        assertTrue(PlannerTaskFingerprint.isUntouchedGenerated(generated))
         val preview = PlannerGenerationPreview(
             templateId = template.id,
             templateName = template.name,
@@ -511,59 +515,53 @@ class PlannerScreensTest {
 
 
     @Test
-    fun plannerAndChecklistUseEnglishResourcesForScreenStatesAndTaskStatuses() {
-        composeRule.setContent {
-            val configuration = Configuration(LocalConfiguration.current).apply {
-                setLocale(Locale.forLanguageTag("en-US"))
-            }
-            CompositionLocalProvider(LocalConfiguration provides configuration) {
-                TraderJournalTheme {
-                    PlannerScreen(
-                        tasks = listOf(sampleTask()),
-                        statuses = emptyList(),
-                        selectedDate = date,
-                        localeTag = "en-US",
-                        onDateChange = {},
-                        onSaveTask = {},
-                        onDeleteTask = {},
-                    )
-                }
+    fun plannerUsesEnglishResourcesForScreenStatesAndTaskStatuses() {
+        setEnglishContent {
+            TraderJournalTheme {
+                PlannerScreen(
+                    tasks = listOf(sampleTask()),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "en-US",
+                    onDateChange = {},
+                    onSaveTask = {},
+                    onDeleteTask = {},
+                )
             }
         }
 
+        composeRule.onNodeWithTag("planner_screen_header").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Planner").assertIsDisplayed()
         composeRule.onNodeWithText("Plan activities and track daily progress").assertIsDisplayed()
-        composeRule.onNodeWithText("Previous week").assertIsDisplayed()
-        composeRule.onNodeWithText("Next week").assertIsDisplayed()
-        composeRule.onNodeWithText("Add activity").assertIsDisplayed()
-        composeRule.onNodeWithText("Planned").assertIsDisplayed()
-        composeRule.onNodeWithText("10:00 • Priority 3").assertIsDisplayed()
+        composeRule.onNodeWithText("Previous week").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Next week").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Add activity").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Planned").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("10:00 • Priority 3").performScrollTo().assertIsDisplayed()
+    }
 
-        composeRule.setContent {
-            val configuration = Configuration(LocalConfiguration.current).apply {
-                setLocale(Locale.forLanguageTag("en-US"))
-            }
-            CompositionLocalProvider(LocalConfiguration provides configuration) {
-                TraderJournalTheme {
-                    ChecklistScreen(
-                        tasks = listOf(sampleTask()),
-                        statuses = emptyList(),
-                        selectedDate = date,
-                        localeTag = "en-US",
-                        onDateChange = {},
-                        onStatusChange = {},
-                    )
-                }
+    @Test
+    fun checklistUsesEnglishResourcesForScreenStatesAndTaskStatuses() {
+        setEnglishContent {
+            TraderJournalTheme {
+                ChecklistScreen(
+                    tasks = listOf(sampleTask()),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "en-US",
+                    onDateChange = {},
+                    onStatusChange = {},
+                )
             }
         }
 
-        composeRule.onNodeWithText("Daily checklist").assertIsDisplayed()
-        composeRule.onNodeWithText("0 of 1 completed").assertIsDisplayed()
-        composeRule.onNodeWithText("Planned").assertIsDisplayed()
-        composeRule.onNodeWithText("10:00").assertIsDisplayed()
-        composeRule.onNodeWithText("Started").assertIsDisplayed()
-        composeRule.onNodeWithText("Done").assertIsDisplayed()
-        composeRule.onNodeWithText("Skipped").assertIsDisplayed()
+        composeRule.onNodeWithText("Daily checklist").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("0 of 1 completed").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Planned").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("10:00").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Started").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Done").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Skipped").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -616,7 +614,7 @@ class PlannerScreensTest {
 
 
     @Test
-    fun plannerEditorAndTemplateGenerationUseEnglishResources() {
+    fun plannerEditorUsesEnglishResources() {
         setEnglishContent {
             TraderJournalTheme {
                 PlannerScreen(
@@ -634,15 +632,18 @@ class PlannerScreensTest {
         composeRule.onNodeWithTag("planner_add_task").performScrollTo().performClick()
         composeRule.onNodeWithText("New activity").assertIsDisplayed()
         composeRule.onNodeWithText("Activity title").assertIsDisplayed()
-        composeRule.onNodeWithText("Description (optional)").assertIsDisplayed()
-        composeRule.onNodeWithText("Category").assertIsDisplayed()
-        composeRule.onNodeWithText("Start time (for example, 09:30)").assertIsDisplayed()
-        composeRule.onNodeWithText("Duration in minutes (optional)").assertIsDisplayed()
-        composeRule.onNodeWithText("Repeat weekly (optional)").assertIsDisplayed()
+        composeRule.onNodeWithText("Description (optional)").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Category").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Start time (for example, 09:30)").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Duration in minutes (optional)").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Repeat weekly (optional)").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Start date:", substring = true).performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("planner_save_task").performClick()
+        composeRule.onNodeWithTag("planner_save_task").performScrollTo().performClick()
         composeRule.onNodeWithText("Activity title is required.").performScrollTo().assertIsDisplayed()
+    }
 
+    @Test
+    fun plannerTemplateGenerationUsesEnglishResources() {
         val template = PlannerTemplate(
             id = "builtin:english",
             name = "Weekly",
@@ -681,10 +682,10 @@ class PlannerScreensTest {
         }
 
         composeRule.onNodeWithTag("planner_open_templates").performScrollTo().performClick()
-        composeRule.onNodeWithText("Plan templates and generation").assertIsDisplayed()
+        composeRule.onNodeWithText("Plan templates and generation").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Plan template").assertIsDisplayed()
-        composeRule.onNodeWithText("Generation range").assertIsDisplayed()
-        composeRule.onNodeWithText("7 days").assertIsDisplayed()
+        composeRule.onNodeWithText("Generation range").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("7 days").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("planner_preview_template").performScrollTo().performClick()
         composeRule.onNodeWithText("Preview: Weekly").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Create: 1 • Safe replacements: 0").performScrollTo().assertIsDisplayed()
