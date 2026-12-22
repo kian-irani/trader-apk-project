@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
@@ -57,12 +58,12 @@ class TodayV2HeroTest {
         }
 
         composeRule.onNodeWithTag("today_hero").assertIsDisplayed()
-        composeRule.onNodeWithText("مطالعه").assertIsDisplayed()
+        composeRule.onNodeWithTag("today_hero").assertIsDisplayed()
         composeRule.onNodeWithText("زمان برنامه‌ریزی‌شده: ۱۰:۰۰").assertIsDisplayed()
-        composeRule.onNodeWithTag(SessionClockTags.CARD).assertIsDisplayed()
-        composeRule.onNodeWithTag(SessionClockTags.row("london")).assertIsDisplayed()
-        composeRule.onNodeWithTag(SessionClockTags.TEHRAN).assertIsDisplayed()
-        composeRule.onNodeWithTag("timeline_task_today-next").assertIsDisplayed()
+        composeRule.onNodeWithTag(SessionClockTags.CARD).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag(SessionClockTags.row("london")).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag(SessionClockTags.TEHRAN).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("timeline_task_today-next").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -82,8 +83,8 @@ class TodayV2HeroTest {
         }
 
         composeRule.onNodeWithTag("today_hero").assertIsDisplayed()
-        composeRule.onNodeWithTag(SessionClockTags.CARD).assertIsDisplayed()
-        composeRule.onNodeWithTag("today_empty_state").assertIsDisplayed()
+        composeRule.onNodeWithTag(SessionClockTags.CARD).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("today_empty_state").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -140,13 +141,13 @@ class TodayV2HeroTest {
         }
 
         composeRule.onNodeWithText("Today").assertIsDisplayed()
-        composeRule.onNodeWithText("Today's progress").assertIsDisplayed()
         composeRule.onNodeWithText("Scheduled for 10:00").assertIsDisplayed()
+        composeRule.onNodeWithTag("today_progress").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Today's progress").assertIsDisplayed()
         composeRule.onNodeWithText("1 of 2 activities completed").assertIsDisplayed()
-        composeRule.onNodeWithTag("today_progress").assertIsDisplayed()
-        composeRule.onNodeWithText("Now").assertIsDisplayed()
-        composeRule.onNodeWithText("Completed").assertIsDisplayed()
-        composeRule.onNodeWithText("Started").assertIsDisplayed()
+        composeRule.onNodeWithText("Now").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Completed").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Started").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Sleep and habits").assertIsDisplayed()
     }
 

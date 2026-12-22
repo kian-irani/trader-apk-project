@@ -261,8 +261,8 @@ class PlannerScreensTest {
         }
         composeRule.onNodeWithTag("planner_open_templates").performScrollTo().performClick()
         composeRule.onNodeWithTag("planner_preview_template").performScrollTo().performClick()
-        composeRule.onNodeWithText("بازگشت").performScrollTo().performClick()
-        composeRule.onNodeWithText("انصراف").performScrollTo().performClick()
+        composeRule.onNodeWithText("بازگشت").performClick()
+        composeRule.onNodeWithText("انصراف").performClick()
 
         composeRule.runOnIdle { assertEquals(0, applyCount) }
     }
@@ -435,7 +435,7 @@ class PlannerScreensTest {
             }
         }
 
-        composeRule.onNodeWithTag("today_empty_state").assertIsDisplayed()
+        composeRule.onNodeWithTag("today_empty_state").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("هنوز فعالیتی برای امروز برنامه‌ریزی نشده است.").assertIsDisplayed()
         composeRule.onNodeWithText("برای ساختن برنامه روزانه، یک فعالیت اضافه کنید.").assertIsDisplayed()
         composeRule.onNodeWithTag("today_open_planner").performScrollTo().assertIsDisplayed()
@@ -462,10 +462,11 @@ class PlannerScreensTest {
             }
         }
         composeRule.onNodeWithTag("today_screen_header").assertIsDisplayed()
+        composeRule.onNodeWithTag("today_progress").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("۱ از ۱ فعالیت انجام شده").assertIsDisplayed()
         composeRule.onNodeWithText("۱۰۰%").assertIsDisplayed()
         composeRule.onNodeWithTag("today_progress").fetchSemanticsNode()
-        composeRule.onNodeWithText("مطالعه").fetchSemanticsNode()
+        composeRule.onNodeWithTag("timeline_task_task-1").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -566,7 +567,7 @@ class PlannerScreensTest {
     }
 
     @Test
-    fun plannerAndChecklistUsePersianDigitsForTimesAndProgressCounters() {
+    fun plannerUsesPersianDigitsForTimesAndProgressCounters() {
         setPersianContent {
             TraderJournalTheme {
                 PlannerScreen(
@@ -582,7 +583,10 @@ class PlannerScreensTest {
         }
         composeRule.onNodeWithText("۱۰:۰۰", substring = true).assertIsDisplayed()
         composeRule.onNodeWithText("فعالیت‌ها: ۱ • انجام‌شده: ۰").assertIsDisplayed()
+    }
 
+    @Test
+    fun checklistUsesPersianDigitsForTimesAndProgressCounters() {
         setPersianContent {
             TraderJournalTheme {
                 ChecklistScreen(
