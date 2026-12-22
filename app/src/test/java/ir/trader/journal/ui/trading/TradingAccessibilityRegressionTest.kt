@@ -1,5 +1,7 @@
 package ir.trader.journal.ui.trading
 
+import ir.trader.journal.ui.setContentWithActivityResultRegistryOwner
+
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
@@ -42,7 +44,7 @@ class TradingAccessibilityRegressionTest {
             closedAtEpochMillis = 1_800_000_060_000L,
         )
 
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             val currentDensity = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(currentDensity.density, fontScale = 1.8f),
@@ -86,7 +88,7 @@ class TradingAccessibilityRegressionTest {
             closedAtEpochMillis = 1_800_000_060_000L,
         )
 
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             val currentDensity = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(currentDensity.density, fontScale = 1.3f),

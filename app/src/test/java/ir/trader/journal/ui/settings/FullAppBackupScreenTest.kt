@@ -1,5 +1,7 @@
 package ir.trader.journal.ui.settings
 
+import ir.trader.journal.ui.setContentWithActivityResultRegistryOwner
+
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.runtime.CompositionLocalProvider
@@ -151,7 +153,7 @@ class FullAppBackupScreenTest {
 
     @Test
     fun backupScreenUsesEnglishResourcesForLabelsAndValidation() {
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             val configuration = Configuration(LocalConfiguration.current).apply {
                 setLocale(Locale.forLanguageTag("en-US"))
             }
@@ -202,7 +204,7 @@ class FullAppBackupScreenTest {
             reminderCount = 7,
             reminderLogCount = 3,
         )
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme(localeTag = localeTag) {
                 FullAppBackupPreviewSummary(preview, localeTag, "UTC")
             }
@@ -210,7 +212,7 @@ class FullAppBackupScreenTest {
     }
 
     private fun setPersianContent(content: @Composable () -> Unit) {
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             val configuration = Configuration(LocalConfiguration.current).apply {
                 setLocale(Locale.forLanguageTag("fa-IR"))
             }

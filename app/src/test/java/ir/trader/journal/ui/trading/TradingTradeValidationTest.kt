@@ -1,5 +1,7 @@
 package ir.trader.journal.ui.trading
 
+import ir.trader.journal.ui.setContentWithActivityResultRegistryOwner
+
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -87,7 +89,7 @@ class TradingTradeValidationTest {
     }
 
     private fun render(onSave: (TradeRecord) -> Unit) {
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = emptyList(),

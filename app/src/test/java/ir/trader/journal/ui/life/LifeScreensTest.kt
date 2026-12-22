@@ -1,5 +1,7 @@
 package ir.trader.journal.ui.life
 
+import ir.trader.journal.ui.setContentWithActivityResultRegistryOwner
+
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -41,7 +43,7 @@ class LifeScreensTest {
             createdAtEpochMillis = 1L,
             updatedAtEpochMillis = 1L,
         )
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme(localeTag = localeTag) {
                 ReminderSection(
                     reminders = listOf(reminder),
@@ -57,7 +59,7 @@ class LifeScreensTest {
     private fun renderSleepDateRange(localeTag: String) {
         val bedtime = Instant.parse("2026-12-16T22:00:00Z").toEpochMilli()
         val wakeTime = Instant.parse("2026-12-17T05:30:00Z").toEpochMilli()
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme(localeTag = localeTag) {
                 LifeScreen(
                     sleepRecords = listOf(
@@ -95,7 +97,7 @@ class LifeScreensTest {
 
     @Test
     fun englishLocaleUsesEnglishResourcesAcrossLifeSections() {
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme(localeTag = "en-US") {
                 LifeScreen(
                     sleepRecords = emptyList(),
@@ -128,7 +130,7 @@ class LifeScreensTest {
 
     @Test
     fun localRepositoryLoadingHasAConsistentAccessibleState() {
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 LifeScreen(
                     sleepRecords = emptyList(),
@@ -153,7 +155,7 @@ class LifeScreensTest {
 
     @Test
     fun sleepTrackingUsesHealthConnectInsteadOfManualEntry() {
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 LifeScreen(
                     sleepRecords = emptyList(),
@@ -181,7 +183,7 @@ class LifeScreensTest {
 
     @Test
     fun emptyLifeSectionsExplainWhatCanBeAddedOrConnected() {
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 LifeScreen(
                     sleepRecords = emptyList(),
@@ -212,7 +214,7 @@ class LifeScreensTest {
         var savedLog: HabitLog? = null
         val date = LocalDate.now(ZoneId.of("Asia/Tehran"))
         val habit = Habit(id = "water", title = "آب", unit = "لیوان", targetValue = 8.0, createdAtEpochMillis = 1L)
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme(localeTag = "fa-IR") {
                 LifeScreen(
                     sleepRecords = emptyList(),
@@ -252,7 +254,7 @@ class LifeScreensTest {
     }
     @Test
     fun sleepAndHabitsStayAvailableAndRemindersStayHiddenWithoutPlanner() {
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 LifeScreen(
                     sleepRecords = emptyList(),
@@ -291,7 +293,7 @@ class LifeScreensTest {
     @Test
     fun reminderCanBeCreatedWithWeeklyRecurrence() {
         var saved: Reminder? = null
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 LifeScreen(
                     sleepRecords = emptyList(),

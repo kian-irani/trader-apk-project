@@ -1,5 +1,7 @@
 package ir.trader.journal.ui.trading
 
+import ir.trader.journal.ui.setContentWithActivityResultRegistryOwner
+
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import kotlinx.coroutines.CompletableDeferred
@@ -56,7 +58,7 @@ class TradingScreenTest {
 
     @Test
     fun riskAdvisoryBannerShowsWarningWithoutBlockingJournalContent() {
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradeRiskBanner(
                     listOf(RuleEvaluation(TradeRiskRule.MaxTradesPerDay(2), RuleStatus.WARNING, 2.0, 2.0)),
@@ -70,7 +72,7 @@ class TradingScreenTest {
     @Test
     fun tradingErrorStateOffersRetryAndDoesNotShowAnEmptyHistoryMessage() {
         var retryCount = 0
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = emptyList(),
@@ -92,7 +94,7 @@ class TradingScreenTest {
 
     @Test
     fun tradingLoadingStateDoesNotShowAnEmptyHistoryMessage() {
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme { TradingScreen(emptyList(), "XAUUSD", true, {}, {}) }
         }
         compose.onNodeWithTag("trading_loading").assertIsDisplayed()
@@ -101,7 +103,7 @@ class TradingScreenTest {
     }
 
     @Test fun emptyStateAndAddActionAreVisible() {
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme { TradingScreen(emptyList(), "XAUUSD", false, {}, {}) }
         }
         compose.onNodeWithText("هنوز معامله‌ای ثبت نشده است.").fetchSemanticsNode()
@@ -112,7 +114,7 @@ class TradingScreenTest {
 
     @Test fun mt5QueueWarningIsVisibleAndDismissible() {
         var dismissed = false
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = emptyList(),
@@ -153,7 +155,7 @@ class TradingScreenTest {
             createdAtEpochMillis = 1L,
         )
         var saved: TradeRecord? = null
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = listOf(trade),
@@ -195,7 +197,7 @@ class TradingScreenTest {
         )
         var attempts = 0
         var saved: TradeRecord? = null
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = listOf(trade),
@@ -238,7 +240,7 @@ class TradingScreenTest {
         )
         val saveGate = CompletableDeferred<Unit>()
         var saved: TradeRecord? = null
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = listOf(trade),
@@ -275,7 +277,7 @@ class TradingScreenTest {
             openedAtEpochMillis = 10L,
         )
         var saved: TradeRecord? = null
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 CompositionLocalProvider(
                     LocalDensity provides Density(density = 1f, fontScale = 1.8f),
@@ -309,7 +311,7 @@ class TradingScreenTest {
             openedAtEpochMillis = 10L,
         )
         var saved: TradeRecord? = null
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = listOf(trade),
@@ -335,7 +337,7 @@ class TradingScreenTest {
     @Test fun tradeSummaryShowsCalculatedRiskAndRMultiple() {
         val trade = TradeRecord(symbol="XAUUSD", direction=TradeDirection.BUY, entryPrice=2000.0,
             stopLoss=1990.0, takeProfit=2020.0, exitPrice=2010.0, profitLoss=10.0, openedAtEpochMillis=1)
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme { TradingScreen(listOf(trade), "XAUUSD", false, {}, {}) }
         }
         compose.onNodeWithText("XAUUSD • خرید").fetchSemanticsNode()
@@ -373,7 +375,7 @@ class TradingScreenTest {
             closedAtEpochMillis = 4L,
             profitCurrencyCode = "EUR",
         )
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(listOf(openTrade, winningTrade, losingTrade), "XAUUSD", false, {}, {})
             }
@@ -424,7 +426,7 @@ class TradingScreenTest {
             capturedAtEpochMillis = 5L,
             reviewed = false,
         )
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme(themeMode = "dark", localeTag = "en-US") {
                 TradingScreen(
                     trades = listOf(openTrade, closedTrade),
@@ -459,7 +461,7 @@ class TradingScreenTest {
             symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2650.5,
             stopLoss = 2640.0, takeProfit = 2670.0, openedAtEpochMillis = 1,
         )
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme { TradingScreen(listOf(trade), "XAUUSD", false, {}, {}) }
         }
         compose.onNodeWithText("ورود: 2,650.5  |  حد ضرر: 2,640  |  هدف: 2,670").fetchSemanticsNode()
@@ -478,7 +480,7 @@ class TradingScreenTest {
             openedAtEpochMillis = 3L, closedAtEpochMillis = 4L,
             accountAlias = "Monta Primary", profitCurrencyCode = "EUR",
         )
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme { TradingScreen(listOf(usd, eur), "XAUUSD", false, {}, {}) }
         }
 
@@ -494,7 +496,7 @@ class TradingScreenTest {
 
     @Test fun tradeEditorSavesNormalizedAccountAliasAndIsoCurrency() {
         var saved: TradeRecord? = null
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(emptyList(), "XAUUSD", false, { saved = it }, {})
             }
@@ -514,7 +516,7 @@ class TradingScreenTest {
 
     @Test fun tradeEditorRejectsUnknownCurrencyCode() {
         var saved: TradeRecord? = null
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(emptyList(), "XAUUSD", false, { saved = it }, {})
             }
@@ -547,7 +549,7 @@ class TradingScreenTest {
             capturedAtEpochMillis = 1_800_000_000_010L,
             reviewed = false,
         )
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = emptyList(),
@@ -587,7 +589,7 @@ class TradingScreenTest {
             capturedAtEpochMillis = 1_800_000_000_010L,
             reviewed = false,
         )
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = emptyList(),
@@ -628,7 +630,7 @@ class TradingScreenTest {
             capturedAtEpochMillis = 1_800_000_000_010L,
             reviewed = true,
         )
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = emptyList(),
@@ -682,7 +684,7 @@ class TradingScreenTest {
         )
         val undoRequests = mutableListOf<String>()
 
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = emptyList(),
@@ -724,7 +726,7 @@ class TradingScreenTest {
             ),
             createdAtEpochMillis = 1L,
         )
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = emptyList(),
@@ -768,7 +770,7 @@ class TradingScreenTest {
     @Test
     fun playbookSetupCanBeCreatedWithUserDefinedSoftRules() {
         var saved: TradeSetup? = null
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = emptyList(),
@@ -835,7 +837,7 @@ class TradingScreenTest {
             accountAlias = "Monta Secondary",
         )
 
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = listOf(firstPosition, secondPosition),
@@ -880,7 +882,7 @@ class TradingScreenTest {
             notes = "یادداشت نامرتبط",
         )
 
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(listOf(match, other), "XAUUSD", false, {}, {})
             }
@@ -912,7 +914,7 @@ class TradingScreenTest {
             updatedAtEpochMillis = 10L,
         )
 
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = listOf(matching, other),
@@ -947,7 +949,7 @@ class TradingScreenTest {
             notes = "PRIVATE_NOTE_CONTENT",
         )
 
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(listOf(trade), "XAUUSD", false, {}, {})
             }
@@ -991,7 +993,7 @@ class TradingScreenTest {
             mt5AccountTicket = "123456",
         )
         var approved = false
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             TraderJournalTheme {
                 TradingScreen(
                     trades = listOf(openSell),
@@ -1142,7 +1144,7 @@ class TradingScreenTest {
     )
 
     private fun setEnglishContent(content: @Composable () -> Unit) {
-        compose.setContent {
+        compose.setContentWithActivityResultRegistryOwner {
             val configuration = Configuration(LocalConfiguration.current).apply {
                 setLocale(Locale.forLanguageTag("en-US"))
             }

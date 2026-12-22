@@ -1,5 +1,7 @@
 package ir.trader.journal.ui.onboarding
 
+import ir.trader.journal.ui.setContentWithActivityResultRegistryOwner
+
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -968,7 +970,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun onboardingProgressHeaderUsesEnglishResources() {
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             val configuration = Configuration(LocalConfiguration.current).apply {
                 setLocale(Locale.forLanguageTag("en-US"))
             }
@@ -990,7 +992,7 @@ class OnboardingSettingsScreenTest {
     }
 
     private fun setPersianContent(content: @Composable () -> Unit) {
-        composeRule.setContent {
+        composeRule.setContentWithActivityResultRegistryOwner {
             val configuration = Configuration(LocalConfiguration.current).apply {
                 setLocale(Locale.forLanguageTag("fa-IR"))
             }
