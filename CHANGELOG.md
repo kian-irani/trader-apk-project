@@ -1,4 +1,5 @@
 ## Unreleased
+- Trading now places controls, profiles, summaries, setups, MT5 inbox and filters beside a separately scrollable history pane at 840dp+, while compact/medium retain one column; pane scroll and the history LazyListState are hoisted across width changes.
 - Today Compose regressions now assert Compact (599dp), Medium (839dp) and Expanded (840dp) pane visibility; the existing Fast-Gate JVM boundary assertions remain the executable check until Heavy UI dispatch is available.
 - Today now uses an Expanded (840dp+) two-pane layout for planner/timeline and quick-entry cards, while Medium keeps the existing entry grid and Compact keeps the single-column flow; its page scroll position stays above the responsive branch.
 - Reduced-motion system-setting Compose regression tests now use AtomicBoolean for state exchanged with the UI thread and verify the persisted animator scale before awaiting the observer.

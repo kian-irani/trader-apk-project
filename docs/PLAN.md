@@ -73,15 +73,15 @@ Next action: O4 — implement Expanded two-pane Trading with a stable hoisted La
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
 
 ## 2. O4 — Tablet, Foldable و adaptive navigation
-**وضعیت: Ready — adaptive shell با NavigationBar و NavigationRail موجود در Material3 ساخته شود؛ Navigation Suite 1.3.0 و ارتقای AGP/compileSdk لازم نیست.**
+**وضعیت: In Progress — adaptive shell با APIهای stable و فعلی حفظ شده؛ Today و Trading در >=840dp دوپنلی هستند و compact flow حفظ می‌شود؛ fold/hinge و Heavy/device acceptance هنوز باز است.**
 
 - [x] نسخهٔ alpha و dependency ناسازگار به main وارد نشد؛ compileSdk 36 و AGP 8.13 حفظ می‌شوند.
 - [x] پیاده‌سازی NavigationBar در Compact و NavigationRail در Medium/Expanded با APIهای موجود و سازگار با Material3 BOM فعلی؛ بدون ارتقای toolchain صرفاً برای یک shell.
 - [x] حفظ route selection، module gating، back-stack save/restore و state حین resize در adaptive shell موجود؛ test threshold Compact/Medium/Expanded اضافه و در Fast Gate قرار گرفت.
 - [x] محدودیت عرض محتوای تبلت با حداکثر 1200dp در adaptive shell؛ فاصله‌گذاری و weight موجود حفظ شدند تا کارت‌ها کش‌آمده نشوند.
-- [ ] Today و Trading دوپنلی در فضای Expanded با حفظ state؛ compact همان جریان تک‌ستونه. Today اکنون در >=840dp برنامه/Timeline را در pane اصلی و میانبرهای Life/Wellness/Personal را در pane دوم نشان می‌دهد؛ در 600–839dp grid فعلی و زیر 600dp single-column حفظ شده‌اند؛ scroll state hoisted و boundaryهای JVM 839/840 در Fast Gate سبز است؛ Compose visibility tests برای 599/839/840dp اضافه شده اما Heavy-only و اجرا‌نشده‌اند. Trading هنوز تک‌ستونه است.
-- [ ] fold/unfold، hinge/occlusion، tabletop، multi-window و resize حین اجرا؛ محتوا زیر hinge قرار نگیرد.
-- [ ] Compose tests برای Compact/Medium/Expanded، RTL/LTR و restore state؛ smoke و screenshot روی tablet/foldable. Today screen assertions برای 599/839/840dp نوشته شده‌اند اما Heavy-only و روی exact main اجرا نشده‌اند؛ smoke/screenshot روی tablet/foldable نیازمند device QA است.
+- [x] Today و Trading دوپنلی در فضای Expanded با حفظ state؛ compact همان جریان تک‌ستونه. Today از >=840dp برنامه/Timeline را در pane اصلی و Life/Wellness/Personal را در pane دوم نشان می‌دهد؛ Trading کنترل‌ها/profile/summary/setup/MT5/filter را در pane اصلی و History را در pane دوم نشان می‌دهد؛ هر دو تا 839dp fallback تک‌ستونه دارند، scroll state paneها و `LazyListState` تاریخچه hoisted هستند؛ boundaryهای JVM 839/840 در Fast Gate سبز است.
+- [ ] fold/unfold، hinge/occlusion و tabletop با آگاهی از occlusion؛ تغییر LocalConfiguration عرض برای resize/multi-window دو layout فعلی را recompute می‌کند، اما hinge geometry در dependencies فعلی موجود نیست؛ WindowManager اضافه نشده تا محدودیت dependency نقض نشود.
+- [ ] Compose tests برای Compact/Medium/Expanded، RTL/LTR و restore state؛ screen-level tests برای Today در 599/839/840dp و Trading در 839/840dp نوشته شده‌اند اما Heavy-only و روی exact main اجرا نشده‌اند؛ state persistence در resize و foldable/tablet smoke/screenshot نیازمند Heavy/device QA است.
 - **رفع Blocked:** انتخاب API موجود و stable روی baseline فعلی، سپس اجرای exact-head Android Debug + Room schema قبل از ادغام.
 
 ## 3. UI-MOTION — حرکت هدفمند و reduced-motion کامل

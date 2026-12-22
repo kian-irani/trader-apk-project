@@ -2,7 +2,7 @@
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v15 · full-app backup codec v12.
 Room artifact: generated snapshots 1..15 are committed by KSP autorecord; Room v15 matches the source schema.
-CI: Fast Gate passes on current main: 491 tests / 72 suites, 0 failures/errors/skips; Debug APK and Room snapshots 1..15.
+CI: Fast Gate passes on current main: 493 tests / 72 class reports, 0 failures/errors/ignored; Debug APK and Room snapshots 1..15.
 GitHub Settings: branch-protection and dependency-review access are blocked by HTTP 403; see Needs-User.
 
 ## Milestone states
@@ -13,7 +13,7 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 | M3-M4 | Implemented | تمام معیارهای domain، Room v15، backup v12، repository، profile UI، trade-editor sizing preview و گزارش جداگانهٔ هر profile/currency روی Fast Gate دقیق سبز هستند. |
 | NATIVE-10 / MT5 | Partial | Inbox، exact account+source-ticket matching و auto-apply محدود به DEAL خروج کامل با audit/Undo حاضر؛ device lifecycle QA باز است. |
 | UI-I18N | Partial | اسکن ۸۴ فایل و ۱۱۵۷ کلید جفت سبز؛ Fast Gate روی main با ۴۹۱ تست/۷۲ suite سبز؛ locale/اعداد/زمان‌ها و LTR مالی حاضر؛ Heavy Compose و audit صفحه‌ای باز است. |
-| O4 | Partial | NavigationBar/NavigationRail، route restore/module gating و cap عرض 1200dp موجود؛ Today در >=840dp دوپنلی و boundary JVM سبز است؛ Compose width tests برای 599/839/840 نوشته شده ولی Heavy-only و اجرا‌نشده؛ Trading two-pane و fold/lifecycle باقی است. |
+| O4 | Partial | NavigationBar/NavigationRail و route restore موجود؛ Today و Trading در >=840dp دوپنلی با compact fallback، scroll و History LazyListState hoisted؛ Fast-Gate width rules سبز است؛ Heavy Compose/resize state tests و hinge/occlusion/device QA باقی است. |
 | UI-MOTION / UI-A11Y | Partial | final motion audit سبز؛ shared component semantics و 48dp stepper audit شده‌اند؛ physical TalkBack/font-scale و صفحه‌ای/A11Y/Heavy باز است. |
 | NATIVE-15 / RC | Blocked | Heavy gate، device QA، signing و پذیرش انتشار لازم‌اند. |
 
@@ -36,4 +36,4 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. O4: implement Expanded two-pane Trading with preserved history list/pane scroll state; add Fast-Gate width-boundary tests.
+1. O4: add resize/state-restoration Compose tests for Today and Trading, and verify/document hinge geometry using only supported existing APIs.
