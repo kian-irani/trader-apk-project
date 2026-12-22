@@ -26,7 +26,7 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 
 ## Open work
 - Assumed: C2 branches are re-derived only as PLAN slices on main; no wholesale merge, no handwritten Room snapshot or old migration/version copy. The connector has no workflow_dispatch action; a stale Heavy SHA will not be rerun.
-- Previous Heavy validation failed 140/757 UI tests, including 70 missing ActivityResultRegistryOwner failures and independent page assertions. Seven Compose test classes now provide the real Activity owner; TradingReports assertions were reconciled with signed two-decimal P/L, Persian digits, explicit date locale and list scrolling; Planner/Today viewport and repeated setContent regressions were corrected. Fast Gate is green but excludes these Heavy-only UI classes, so runtime remains unverified because workflow dispatch is unavailable through this connector. Dependency Review returned HTTP 403; docs, workflow, legacy, links, artwork and both CodeQL jobs passed.
+- Previous Heavy validation failed 140/757 UI tests, including 70 missing ActivityResultRegistryOwner failures and independent page assertions. Seven Compose test classes now provide the real Activity owner; TradingReports and Planner/Today assertions were reconciled with real output/viewport behavior, repeated setContent was split, and Planner preview fixtures now satisfy generated metadata/fingerprint invariants. Fast Gate is green but excludes these Heavy-only UI classes, so runtime remains unverified because workflow dispatch is unavailable through this connector. Dependency Review returned HTTP 403; docs, workflow, legacy, links, artwork and both CodeQL jobs passed.
 - Branch review: 66/66 کامل؛ C1=32، C2=6، C4=28، C0/C3=0. هر شش C2 tip با SHA قابل‌بازیابی‌اند؛ D14/D15 در DECISIONS و D15 handoff در REPO-SETTINGS ثبت‌اند؛ فقط main فعال است.
 - M3–M4 تکمیل شد: گزارش profile-linked accountها با شناسهٔ پایدار، fallback برای legacy alias، تفکیک جداگانهٔ هر P/L currency و عدم cross-currency aggregation تست و تأیید شده است.
 - REPOSITORY-RESCUE تا 5.4 و Trade Edit Slice C بسته‌اند؛ host-state/callback tests در Fast Gate و host wiring در TradingScreen تأیید شده‌اند. Dialog-window assertions در Fast Gate وجود ندارند و هر بررسی window فقط Heavy است.
@@ -36,4 +36,4 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. UI-I18N: repair Planner template preview fixture and remaining English UI test composition/viewport assumptions; Heavy-only runtime remains unverified on current main.
+1. UI-I18N: reconcile Backup and Life/Finance Reports Compose regressions (state visibility, resource labels and viewport); Heavy-only runtime remains unverified on current main.
