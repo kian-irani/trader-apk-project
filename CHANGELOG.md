@@ -1,4 +1,5 @@
 ## Unreleased
+- Trade Review choice assertions now tap the existing stable choice tags, verify both selections, and invoke Save through a stable test tag before checking the callback payload.
 - Design-system gallery and V2 StatTile accessibility tests now assert the actual Persian gallery resource and locale-specific English/Persian TalkBack separators.
 - Wellness Compose regressions now select localized tabs by stable test tags, use current-day hydration fixtures for daily totals, scroll off-screen dates/counters into view and verify dialogs through stable action tags; Heavy execution remains open.
 - Trading Profile dialog tests now scroll to validation errors in the bounded form, while MT5 preview locale tests configure the matching Theme and inspect history-only child tags in the unmerged semantics tree.
