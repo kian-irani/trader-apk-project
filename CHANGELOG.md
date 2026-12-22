@@ -1,4 +1,5 @@
 ## Unreleased
+- Backup and Life/Finance Reports Compose regressions now provide explicit fa/en Theme locales, scroll to off-screen status/section nodes, and supply recorded Habit/Study data when asserting those metrics; Heavy runtime verification remains open.
 - Planner preview test fixtures now construct generated metadata and fingerprints atomically, assert untouched fingerprints, and separate English Planner/Checklist/editor/template scenarios into independent Compose activities; Heavy execution remains pending.
 - Planner/Today Compose regressions now scroll off-screen targets before assertions, use stable timeline tags, keep Dialog buttons out of nested scroll actions, and isolate Planner/Checklist locale tests per Activity.
 - Trading Reports Compose regressions now assert signed two-decimal P/L, Persian accessibility counts and explicit date locale; lazy-list targets are scrolled into view and loading/empty states use separate test activities. Heavy runtime verification remains open.
