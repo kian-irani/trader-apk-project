@@ -55,6 +55,8 @@ import java.time.LocalDate
 
 internal fun useTodayExpandedEntryGrid(screenWidthDp: Int): Boolean = screenWidthDp >= 600
 
+internal fun useTodayExpandedTwoPane(screenWidthDp: Int): Boolean = screenWidthDp >= 840
+
 @Composable
 fun TodayScreen(
     tasks: List<PlannerTask>,
@@ -94,7 +96,12 @@ fun TodayScreen(
         "tokyo" -> stringResource(R.string.session_tokyo)
         else -> null
     }
-    val useExpandedEntryGrid = useTodayExpandedEntryGrid(LocalConfiguration.current.screenWidthDp)
+    val screenWidthDp = LocalConfiguration.current.screenWidthDp
+    val useExpandedEntryGrid = useTodayExpandedEntryGrid(screenWidthDp)
+    val useExpandedTwoPane = useTodayExpandedTwoPane(screenWidthDp)
+    val hasQuickEntries = showLifeEntry || showWellnessEntry || showPersonalEntry
+    // Keep the single scroll position above the responsive branch so resizing does not reset Today.
+    val screenScrollState = rememberScrollState()
     val heroTitle = if (activeSessionName != null) {
         stringResource(R.string.v2_today_active_session, activeSessionName)
     } else {
@@ -106,7 +113,7 @@ fun TodayScreen(
     }
 
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
+        modifier = Modifier.fillMaxWidth().verticalScroll(screenScrollState).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
         TraderSectionHeader(
@@ -116,6 +123,114 @@ fun TodayScreen(
         )
         Text(dateLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         ir.trader.journal.ui.trading.TradeRiskBanner(riskEvaluations)
+        if (useExpandedTwoPane && hasQuickEntries) {
+            Row(
+                modifier = Modifier.fillMaxWidth().testTag("today_expanded_two_pane"),
+                horizontalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
+                verticalAlignment = Alignment.Top,
+            ) {
+                Column(
+                    modifier = Modifier.weight(1f).fillMaxWidth().testTag("today_expanded_primary_pane"),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
+                ) {
+                    TodayPlannerContent(
+                        dayTasks = dayTasks,
+                        statuses = statuses,
+                        date = date,
+                        currentMinuteOfDay = currentMinuteOfDay,
+                        localeTag = localeTag,
+                        sessionNow = sessionNow,
+                        isLoading = isLoading,
+                        loadError = loadError,
+                        onRetry = onRetry,
+                        onOpenPlanner = onOpenPlanner,
+                        plannerEnabled = plannerEnabled,
+                        progressCompleted = summary.completed,
+                        progressTotal = summary.total,
+                        progressPercent = summary.progressPercent,
+                        heroTitle = heroTitle,
+                        heroHeadline = heroHeadline,
+                        heroSupporting = heroSupporting,
+                    )
+                }
+                Column(
+                    modifier = Modifier.weight(1f).fillMaxWidth().testTag("today_expanded_entries_pane"),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
+                ) {
+                    TodayQuickEntries(
+                        lifeEntryLabel = resolvedLifeEntryLabel,
+                        wellnessEntryLabel = resolvedWellnessEntryLabel,
+                        showLifeEntry = showLifeEntry,
+                        showWellnessEntry = showWellnessEntry,
+                        showPersonalEntry = showPersonalEntry,
+                        onOpenLife = onOpenLife,
+                        onOpenWellness = onOpenWellness,
+                        onOpenPersonal = onOpenPersonal,
+                        useExpandedGrid = false,
+                    )
+                }
+            }
+        } else {
+            TodayPlannerContent(
+                dayTasks = dayTasks,
+                statuses = statuses,
+                date = date,
+                currentMinuteOfDay = currentMinuteOfDay,
+                localeTag = localeTag,
+                sessionNow = sessionNow,
+                isLoading = isLoading,
+                loadError = loadError,
+                onRetry = onRetry,
+                onOpenPlanner = onOpenPlanner,
+                plannerEnabled = plannerEnabled,
+                progressCompleted = summary.completed,
+                progressTotal = summary.total,
+                progressPercent = summary.progressPercent,
+                heroTitle = heroTitle,
+                heroHeadline = heroHeadline,
+                heroSupporting = heroSupporting,
+            )
+            TodayQuickEntries(
+                lifeEntryLabel = resolvedLifeEntryLabel,
+                wellnessEntryLabel = resolvedWellnessEntryLabel,
+                showLifeEntry = showLifeEntry,
+                showWellnessEntry = showWellnessEntry,
+                showPersonalEntry = showPersonalEntry,
+                onOpenLife = onOpenLife,
+                onOpenWellness = onOpenWellness,
+                onOpenPersonal = onOpenPersonal,
+                useExpandedGrid = useExpandedEntryGrid,
+            )
+        }
+    }
+}
+
+
+@Composable
+private fun TodayPlannerContent(
+    dayTasks: List<PlannerTask>,
+    statuses: List<DailyTaskStatus>,
+    date: LocalDate,
+    currentMinuteOfDay: Int,
+    localeTag: String,
+    sessionNow: Instant,
+    isLoading: Boolean,
+    loadError: String?,
+    onRetry: (() -> Unit)?,
+    onOpenPlanner: () -> Unit,
+    plannerEnabled: Boolean,
+    progressCompleted: Int,
+    progressTotal: Int,
+    progressPercent: Int,
+    heroTitle: String,
+    heroHeadline: String,
+    heroSupporting: String?,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
+    ) {
         if (plannerEnabled) {
             if (isLoading) {
                 Column(
@@ -149,7 +264,7 @@ fun TodayScreen(
                 TraderHeroCard(
                     title = heroTitle,
                     headline = heroHeadline,
-                    progressPercent = summary.progressPercent,
+                    progressPercent = progressPercent,
                     modifier = Modifier.testTag("today_hero"),
                     supporting = heroSupporting,
                 ) {
@@ -158,11 +273,11 @@ fun TodayScreen(
                         modifier = Modifier.testTag("today_session_hours"),
                     )
                 }
-                if (summary.total > 0) {
+                if (progressTotal > 0) {
                     TodayProgressSummary(
-                        completed = summary.completed,
-                        total = summary.total,
-                        progressPercent = summary.progressPercent,
+                        completed = progressCompleted,
+                        total = progressTotal,
+                        progressPercent = progressPercent,
                         localeTag = localeTag,
                         modifier = Modifier.testTag("today_progress"),
                     )
@@ -200,77 +315,89 @@ fun TodayScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (showLifeEntry || showWellnessEntry || showPersonalEntry) {
-            Text(stringResource(R.string.today_life_section_title), style = MaterialTheme.typography.titleMedium)
-            if (useExpandedEntryGrid) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(TraderSpacing.md),
-                ) {
-                    if (showLifeEntry) {
-                        TodayEntryCard(
-                            title = resolvedLifeEntryLabel,
-                            description = stringResource(R.string.today_life_entry_description),
-                            icon = Icons.Rounded.Favorite,
-                            testTag = "today_open_life",
-                            onClick = onOpenLife,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                    if (showWellnessEntry) {
-                        TodayEntryCard(
-                            title = resolvedWellnessEntryLabel,
-                            description = stringResource(R.string.today_wellness_entry_description),
-                            icon = Icons.Rounded.FitnessCenter,
-                            testTag = "today_open_wellness",
-                            onClick = onOpenWellness,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                    if (showPersonalEntry) {
-                        TodayEntryCard(
-                            title = stringResource(R.string.today_personal_entry_title),
-                            description = stringResource(R.string.today_personal_entry_description),
-                            icon = Icons.Rounded.Person,
-                            testTag = "today_open_personal",
-                            onClick = onOpenPersonal,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-            } else {
-                if (showLifeEntry) {
-                    TodayEntryCard(
-                        title = resolvedLifeEntryLabel,
-                        description = stringResource(R.string.today_life_entry_description),
-                        icon = Icons.Rounded.Favorite,
-                        testTag = "today_open_life",
-                        onClick = onOpenLife,
-                    )
-                }
-                if (showWellnessEntry) {
-                    TodayEntryCard(
-                        title = resolvedWellnessEntryLabel,
-                        description = stringResource(R.string.today_wellness_entry_description),
-                        icon = Icons.Rounded.FitnessCenter,
-                        testTag = "today_open_wellness",
-                        onClick = onOpenWellness,
-                    )
-                }
-                if (showPersonalEntry) {
-                    TodayEntryCard(
-                        title = stringResource(R.string.today_personal_entry_title),
-                        description = stringResource(R.string.today_personal_entry_description),
-                        icon = Icons.Rounded.Person,
-                        testTag = "today_open_personal",
-                        onClick = onOpenPersonal,
-                    )
-                }
-            }
-        }
     }
 }
 
+@Composable
+private fun TodayQuickEntries(
+    lifeEntryLabel: String,
+    wellnessEntryLabel: String,
+    showLifeEntry: Boolean,
+    showWellnessEntry: Boolean,
+    showPersonalEntry: Boolean,
+    onOpenLife: () -> Unit,
+    onOpenWellness: () -> Unit,
+    onOpenPersonal: () -> Unit,
+    useExpandedGrid: Boolean,
+) {
+    if (!showLifeEntry && !showWellnessEntry && !showPersonalEntry) return
+    Text(stringResource(R.string.today_life_section_title), style = MaterialTheme.typography.titleMedium)
+    if (useExpandedGrid) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(TraderSpacing.md),
+        ) {
+            if (showLifeEntry) {
+                TodayEntryCard(
+                    title = lifeEntryLabel,
+                    description = stringResource(R.string.today_life_entry_description),
+                    icon = Icons.Rounded.Favorite,
+                    testTag = "today_open_life",
+                    onClick = onOpenLife,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            if (showWellnessEntry) {
+                TodayEntryCard(
+                    title = wellnessEntryLabel,
+                    description = stringResource(R.string.today_wellness_entry_description),
+                    icon = Icons.Rounded.FitnessCenter,
+                    testTag = "today_open_wellness",
+                    onClick = onOpenWellness,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            if (showPersonalEntry) {
+                TodayEntryCard(
+                    title = stringResource(R.string.today_personal_entry_title),
+                    description = stringResource(R.string.today_personal_entry_description),
+                    icon = Icons.Rounded.Person,
+                    testTag = "today_open_personal",
+                    onClick = onOpenPersonal,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    } else {
+        if (showLifeEntry) {
+            TodayEntryCard(
+                title = lifeEntryLabel,
+                description = stringResource(R.string.today_life_entry_description),
+                icon = Icons.Rounded.Favorite,
+                testTag = "today_open_life",
+                onClick = onOpenLife,
+            )
+        }
+        if (showWellnessEntry) {
+            TodayEntryCard(
+                title = wellnessEntryLabel,
+                description = stringResource(R.string.today_wellness_entry_description),
+                icon = Icons.Rounded.FitnessCenter,
+                testTag = "today_open_wellness",
+                onClick = onOpenWellness,
+            )
+        }
+        if (showPersonalEntry) {
+            TodayEntryCard(
+                title = stringResource(R.string.today_personal_entry_title),
+                description = stringResource(R.string.today_personal_entry_description),
+                icon = Icons.Rounded.Person,
+                testTag = "today_open_personal",
+                onClick = onOpenPersonal,
+            )
+        }
+    }
+}
 
 @Composable
 private fun TodayProgressSummary(
