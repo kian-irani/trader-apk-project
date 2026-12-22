@@ -22,6 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** Heavy-suite only (ui package): renders the v2 kit and checks the TalkBack announcements. */
 @RunWith(RobolectricTestRunner::class)
@@ -97,20 +98,21 @@ class TraderV2ComponentsTest {
         val resolver = context.contentResolver
         val settingUri = Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE)
         val original = Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        val reducedMotion = AtomicBoolean(true)
         try {
             Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
             resolver.notifyChange(settingUri, null)
-            var reducedMotion = true
             composeRule.setContent {
                 TraderJournalTheme(reduceMotionEnabled = false) {
-                    reducedMotion = rememberReducedMotion()
+                    reducedMotion.set(rememberReducedMotion())
                 }
             }
-            composeRule.waitUntil(timeoutMillis = 2_000) { !reducedMotion }
+            composeRule.waitUntil(timeoutMillis = 2_000) { !reducedMotion.get() }
 
             Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+            assertEquals(0f, Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f), 0f)
             resolver.notifyChange(settingUri, null)
-            composeRule.waitUntil(timeoutMillis = 2_000) { reducedMotion }
+            composeRule.waitUntil(timeoutMillis = 2_000) { reducedMotion.get() }
         } finally {
             Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, original)
             resolver.notifyChange(settingUri, null)
@@ -125,13 +127,13 @@ class TraderV2ComponentsTest {
         try {
             Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
             resolver.notifyChange(Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE), null)
-            var reducedMotion = false
+            val reducedMotion = AtomicBoolean(false)
             composeRule.setContent {
                 TraderJournalTheme(reduceMotionEnabled = true) {
-                    reducedMotion = rememberReducedMotion()
+                    reducedMotion.set(rememberReducedMotion())
                 }
             }
-            composeRule.waitUntil(timeoutMillis = 2_000) { reducedMotion }
+            composeRule.waitUntil(timeoutMillis = 2_000) { reducedMotion.get() }
         } finally {
             Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, original)
             resolver.notifyChange(Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE), null)
