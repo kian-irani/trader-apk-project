@@ -1,4 +1,5 @@
 ## Unreleased
+- Reduced-motion system-setting Compose regression tests now use AtomicBoolean for state exchanged with the UI thread and verify the persisted animator scale before awaiting the observer.
 - Trade Review choice assertions now tap the existing stable choice tags, verify both selections, and invoke Save through a stable test tag before checking the callback payload.
 - Design-system gallery and V2 StatTile accessibility tests now assert the actual Persian gallery resource and locale-specific English/Persian TalkBack separators.
 - Wellness Compose regressions now select localized tabs by stable test tags, use current-day hydration fixtures for daily totals, scroll off-screen dates/counters into view and verify dialogs through stable action tags; Heavy execution remains open.
