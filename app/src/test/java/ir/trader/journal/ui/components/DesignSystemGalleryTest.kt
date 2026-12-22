@@ -28,7 +28,7 @@ class DesignSystemGalleryTest {
             }
         }
 
-        composeRule.onNodeWithText("کتابخانه طراحی").assertIsDisplayed()
+        composeRule.onNodeWithText("گالری سیستم طراحی").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("نمونه مانده حساب، — USD").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("در حال بررسی").assertIsDisplayed()
         composeRule.onNodeWithText("معامله‌ای ثبت نشده است").performScrollTo().assertIsDisplayed()

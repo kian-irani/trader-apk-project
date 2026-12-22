@@ -33,7 +33,17 @@ class TraderV2ComponentsTest {
                 TraderStatTile(label = "Win rate", value = "+1.50R", tone = PnlTone.PROFIT)
             }
         }
-        composeRule.onNodeWithContentDescription("Win rate، +1.50R").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Win rate, +1.50R").assertIsDisplayed()
+    }
+
+    @Test
+    fun statTileUsesPersianAccessibilitySeparatorForPersianLocale() {
+        composeRule.setContent {
+            TraderJournalTheme(localeTag = "fa-IR") {
+                TraderStatTile(label = "درصد برد", value = "+1.50R", tone = PnlTone.PROFIT)
+            }
+        }
+        composeRule.onNodeWithContentDescription("درصد برد، +1.50R").assertIsDisplayed()
     }
 
     @Test
