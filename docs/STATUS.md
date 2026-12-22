@@ -2,7 +2,7 @@
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v15 · full-app backup codec v12.
 Room artifact: generated snapshots 1..15 are committed by KSP autorecord; Room v15 matches the source schema.
-CI: exact main ef92d59 passed run 51050271610: 489 tests / 71 suites, 0 failures/errors/skips, Debug APK and Room snapshots 1..15. Heavy rerun on this SHA is pending.
+CI: Fast Gate passes on current main: 491 tests / 72 suites, 0 failures/errors/skips; Debug APK and Room snapshots 1..15.
 GitHub Settings: branch-protection and dependency-review access are blocked by HTTP 403; see Needs-User.
 
 ## Milestone states
@@ -25,8 +25,8 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 - CI روی SHA دقیق؛ CI جایگزین تست فیزیکی یا release نیست.
 
 ## Open work
-- Assumed: C2 branches are re-derived only as PLAN slices on main; no wholesale merge, no handwritten Room snapshot, and no old migration/version copy.
-- Heavy on the preceding SHA f6364b3 failed in Compose UI tests (run 50787242127); seven Robolectric Compose classes now explicitly provide the real Activity Result registry owner. The current exact-main Fast Gate is green; Heavy on ef92d59 still needs a fresh run. Dependency Review returned HTTP 403; docs, workflow, legacy, links, artwork and both CodeQL jobs passed.
+- Assumed: C2 branches are re-derived only as PLAN slices on main; no wholesale merge, no handwritten Room snapshot or old migration/version copy. The connector has no workflow_dispatch action; a stale Heavy SHA will not be rerun.
+- Previous Heavy validation failed 140/757 UI tests, including 70 missing ActivityResultRegistryOwner failures and independent page assertions. Seven Compose test classes now provide the real Activity owner, and the current Fast Gate is green; current-main Heavy remains unverified because workflow dispatch is unavailable through this connector. Dependency Review returned HTTP 403; docs, workflow, legacy, links, artwork and both CodeQL jobs passed.
 - Branch review: 66/66 کامل؛ C1=32، C2=6، C4=28، C0/C3=0. هر شش C2 tip با SHA قابل‌بازیابی‌اند؛ D14/D15 در DECISIONS و D15 handoff در REPO-SETTINGS ثبت‌اند؛ فقط main فعال است.
 - M3–M4 تکمیل شد: گزارش profile-linked accountها با شناسهٔ پایدار، fallback برای legacy alias، تفکیک جداگانهٔ هر P/L currency و عدم cross-currency aggregation تست و تأیید شده است.
 - REPOSITORY-RESCUE تا 5.4 و Trade Edit Slice C بسته‌اند؛ host-state/callback tests در Fast Gate و host wiring در TradingScreen تأیید شده‌اند. Dialog-window assertions در Fast Gate وجود ندارند و هر بررسی window فقط Heavy است.
@@ -36,4 +36,4 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. UI-I18N: run Heavy on exact main and repair remaining Compose failures; Dependency Review access, page-level audit and physical QA remain open.
+1. UI-I18N: continue page-level locale/number/currency/direction audit, starting with Trading Reports; Heavy exact-main validation remains open.

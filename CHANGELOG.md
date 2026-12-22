@@ -1,4 +1,5 @@
 ## Unreleased
+- DateFormatter's pure JVM regressions now specify fa-IR/en-US explicitly and run in Fast Gate; both timezone/date tests pass.
 - Seven Robolectric Compose test classes now explicitly use the real Activity Result registry owner; exact-main Fast Gate passes 489 tests across 71 suites with no failures, errors or skips, while Heavy acceptance remains open.
 - Wellness counters and durations now use active-locale digits for hydration totals, workout sets and focus interruptions; numeric inputs normalize Persian/Arabic digits before parsing.
 - Health Connect rationale and native reminder channel/actions now use paired English/Persian resources; complete UI localization guard and resource-key parity pass.
