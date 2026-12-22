@@ -1,6 +1,8 @@
-package ir.trader.journal.ui.util
+package ir.trader.journal.domain.presentation
 
 import ir.trader.journal.domain.calendar.JalaliDate
+import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.util.DateFormatterResources
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -23,21 +25,23 @@ class DateFormatterTest {
     )
 
     @Test
-    fun formatsJalaliDatesAndParsesPersianDigitsInBothCalendarForms() {
+    fun formatsJalaliAndGregorianDatesAndParsesPersianDigits() {
         val gregorian = java.time.LocalDate.of(2026, 12, 12)
-        assertEquals("۱۴۰۵/۰۹/۲۱", DateFormatter.formatDate(gregorian))
-        assertEquals("2026/12/12", DateFormatter.formatDate(gregorian))
+        assertEquals("۱۴۰۵/۰۹/۲۱", DateFormatter.formatDate(gregorian, "fa-IR"))
+        assertEquals("2026/12/12", DateFormatter.formatDate(gregorian, "en-US"))
         assertEquals(gregorian, DateFormatter.parseDate("۱۴۰۵/۰۹/۲۱"))
         assertEquals(gregorian, DateFormatter.parseDate("2026-12-12"))
         assertEquals("شنبه، ۲۱ آذر ۱۴۰۵", DateFormatter.longDate(gregorian, "fa-IR", persianResources))
         assertEquals("Saturday, 12 December 2026", DateFormatter.longDate(gregorian, "en-US", englishResources))
         assertEquals("آذر ۱۴۰۵", DateFormatter.formatMonthYear(JalaliDate.fromGregorian(gregorian), persianResources))
-        assertEquals("۱۲:۰۵", DateFormatter.formatTime(java.time.LocalTime.of(12, 5)))
+        assertEquals("۱۲:۰۵", DateFormatter.formatTime(java.time.LocalTime.of(12, 5), "fa-IR"))
+        assertEquals("12:05", DateFormatter.formatTime(java.time.LocalTime.of(12, 5), "en-US"))
     }
 
     @Test
     fun formatsEpochInConfiguredTimezoneAndHandlesLongDurations() {
-        assertEquals("1970/01/01 03:30", DateFormatter.dateTime(0L, "Asia/Tehran"))
+        assertEquals("1970/01/01 03:30", DateFormatter.dateTime(0L, "Asia/Tehran", "en-US"))
+        assertEquals("۱۳۴۸/۱۰/۱۱ ۰۳:۳۰", DateFormatter.dateTime(0L, "Asia/Tehran", "fa-IR"))
         assertEquals("2 ساعت و 5 دقیقه", DateFormatter.durationMinutes(125L, persianResources))
         assertEquals("45 دقیقه", DateFormatter.durationMinutes(45L, persianResources))
         assertEquals("2 hours and 5 minutes", DateFormatter.durationMinutes(125L, englishResources))
