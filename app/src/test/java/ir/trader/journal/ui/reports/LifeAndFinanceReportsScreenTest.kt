@@ -75,17 +75,18 @@ class LifeAndFinanceReportsScreenTest {
         val enabledModules = AppModuleRegistry.resolveEnabled(
             setOf("planner", "trading", "reports", "habits", "study"),
         )
+        val now = System.currentTimeMillis()
         setPersianContent {
             TraderJournalTheme {
                 LifeAndFinanceReportsScreen(
                     trades = emptyList(),
                     sleepRecords = emptyList(),
-                    habits = emptyList(),
+                    habits = listOf(Habit(id = "active-habit", title = "مطالعه")),
                     habitLogs = emptyList(),
                     workoutSessions = emptyList(),
                     hydrationEntries = emptyList(),
                     nutritionEntries = emptyList(),
-                    focusSessions = emptyList(),
+                    focusSessions = listOf(FocusSession(subject = "مطالعه", startedAtEpochMillis = now)),
                     financeTransactions = emptyList(),
                     timezoneId = "Asia/Tehran",
                     isLoading = false,
@@ -95,12 +96,12 @@ class LifeAndFinanceReportsScreenTest {
         }
 
         compose.onNodeWithTag("reports_section_life").performClick()
-        compose.onNodeWithText("عادت‌های فعال").fetchSemanticsNode()
+        compose.onNodeWithText("عادت‌های فعال").performScrollTo().assertIsDisplayed()
         assertEquals(0, compose.onAllNodesWithText("میانگین خواب").fetchSemanticsNodes().size)
         assertEquals(0, compose.onAllNodesWithTag("reports_section_finance").fetchSemanticsNodes().size)
 
         compose.onNodeWithTag("reports_section_wellness").performClick()
-        compose.onNodeWithText("جلسه‌های تمرکز").fetchSemanticsNode()
+        compose.onNodeWithText("جلسه‌های تمرکز").performScrollTo().assertIsDisplayed()
         assertEquals(0, compose.onAllNodesWithText("جلسه‌های تمرین تکمیل‌شده").fetchSemanticsNodes().size)
     }
 
@@ -177,17 +178,17 @@ class LifeAndFinanceReportsScreenTest {
         }
 
         compose.onNodeWithTag("reports_section_life").performClick()
-        compose.onNodeWithText("ثبت‌های مثبت عادت در ۳۰ روز").assertIsDisplayed()
+        compose.onNodeWithText("ثبت‌های مثبت عادت در ۳۰ روز").performScrollTo().assertIsDisplayed()
         assertEquals(0, compose.onAllNodesWithTag("life_report_empty").fetchSemanticsNodes().size)
 
         compose.onNodeWithTag("reports_section_wellness").performClick()
-        compose.onNodeWithText("جلسه‌های تمرین تکمیل‌شده").assertIsDisplayed()
+        compose.onNodeWithText("جلسه‌های تمرین تکمیل‌شده").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("۱ از ۱").fetchSemanticsNode()
         compose.onNodeWithText("۲۵۰ میلی‌لیتر").fetchSemanticsNode()
-        compose.onNodeWithText("وعده‌های ثبت‌شده").assertIsDisplayed()
+        compose.onNodeWithText("وعده‌های ثبت‌شده").performScrollTo().assertIsDisplayed()
         assertEquals(2, compose.onAllNodesWithText("۱").fetchSemanticsNodes().size)
         compose.onNodeWithText("۱۸۰.۵ کیلوکالری").fetchSemanticsNode()
-        compose.onNodeWithText("جلسه‌های تمرکز").assertIsDisplayed()
+        compose.onNodeWithText("جلسه‌های تمرکز").performScrollTo().assertIsDisplayed()
         assertEquals(0, compose.onAllNodesWithTag("wellness_report_empty").fetchSemanticsNodes().size)
     }
 
@@ -323,7 +324,7 @@ class LifeAndFinanceReportsScreenTest {
                 setLocale(Locale.forLanguageTag("en-US"))
             }
             CompositionLocalProvider(LocalConfiguration provides configuration) {
-                TraderJournalTheme {
+                TraderJournalTheme(localeTag = "en-US") {
                     LifeAndFinanceReportsScreen(
                         trades = emptyList(),
                         sleepRecords = emptyList(),

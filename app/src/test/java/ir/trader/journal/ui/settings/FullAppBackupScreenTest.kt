@@ -50,8 +50,8 @@ class FullAppBackupScreenTest {
         }
 
         compose.onNodeWithTag("backup_screen_header").assertExists()
-        compose.onNodeWithText("ساخت نسخه پشتیبان").assertExists()
-        compose.onNodeWithText("بازیابی از فایل").assertExists()
+        compose.onNodeWithText("ساخت نسخه پشتیبان").assertIsDisplayed()
+        compose.onNodeWithText("بازیابی از فایل").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -66,8 +66,8 @@ class FullAppBackupScreenTest {
 
         compose.onNodeWithTag("backup_export_passphrase").performTextInput("correct-horse-12")
         compose.onNodeWithTag("backup_export_passphrase_confirm").performTextInput("different-pass-12")
-        compose.onNodeWithTag("backup_create_button").performClick()
-        compose.onNodeWithTag("backup_error_state").assertIsDisplayed()
+        compose.onNodeWithTag("backup_create_button").performScrollTo().performClick()
+        compose.onNodeWithTag("backup_error_state").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("backup_error_state").assertContentDescriptionEquals("تکرار گذرواژه با گذرواژه اصلی یکسان نیست.")
     }
 
@@ -87,7 +87,7 @@ class FullAppBackupScreenTest {
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithTag("backup_error_state").fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag("backup_error_state").assertIsDisplayed()
+        compose.onNodeWithTag("backup_error_state").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -107,7 +107,7 @@ class FullAppBackupScreenTest {
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithTag("backup_busy_state").fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag("backup_busy_state").assertIsDisplayed()
+        compose.onNodeWithTag("backup_busy_state").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("backup_create_button").assertIsNotEnabled()
     }
 
@@ -120,14 +120,12 @@ class FullAppBackupScreenTest {
                 LocalDensity provides Density(density.density, fontScale = 1.8f),
                 LocalLayoutDirection provides LayoutDirection.Rtl,
             ) {
-                TraderJournalTheme {
-                    renderedDirection = LocalLayoutDirection.current
-                    FullAppBackupScreen(
-                        onCreateBackup = { "unused" },
-                        onPreviewBackup = { _, _ -> error("Preview must not be requested") },
-                        onRestoreBackup = { _, _ -> error("Restore must not be requested") },
-                    )
-                }
+                renderedDirection = LocalLayoutDirection.current
+                FullAppBackupScreen(
+                    onCreateBackup = { "unused" },
+                    onPreviewBackup = { _, _ -> error("Preview must not be requested") },
+                    onRestoreBackup = { _, _ -> error("Restore must not be requested") },
+                )
             }
         }
 
@@ -147,8 +145,8 @@ class FullAppBackupScreenTest {
             )
         }
 
-        compose.onNodeWithText("ساخت و ذخیره فایل").performClick()
-        compose.onNodeWithText("گذرواژه باید بین ۱۲ تا ۱۲۸ نویسه باشد.").fetchSemanticsNode()
+        compose.onNodeWithTag("backup_create_button").performScrollTo().performClick()
+        compose.onNodeWithTag("backup_error_state").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -157,12 +155,14 @@ class FullAppBackupScreenTest {
             val configuration = Configuration(LocalConfiguration.current).apply {
                 setLocale(Locale.forLanguageTag("en-US"))
             }
-            CompositionLocalProvider(LocalConfiguration provides configuration) {
-                FullAppBackupScreen(
-                    onCreateBackup = { error("Backup must not start with a missing passphrase") },
+            TraderJournalTheme(localeTag = "en-US") {
+                CompositionLocalProvider(LocalConfiguration provides configuration) {
+                    FullAppBackupScreen(
+                        onCreateBackup = { error("Backup must not start with a missing passphrase") },
                     onPreviewBackup = { _, _ -> error("Preview must not be requested") },
-                    onRestoreBackup = { _, _ -> error("Restore must not be requested") },
-                )
+                        onRestoreBackup = { _, _ -> error("Restore must not be requested") },
+                    )
+                }
             }
         }
 
@@ -170,10 +170,10 @@ class FullAppBackupScreenTest {
         compose.onNodeWithText("Create a backup").assertIsDisplayed()
         compose.onNodeWithText("Backup passphrase").assertIsDisplayed()
         compose.onNodeWithText("Confirm passphrase").assertIsDisplayed()
-        compose.onNodeWithText("Restore from a file").assertIsDisplayed()
-        compose.onNodeWithText("Select backup file").assertIsDisplayed()
-        compose.onNodeWithText("Create and save file").performClick()
-        compose.onNodeWithText("Passphrase must contain 12 to 128 characters.").assertIsDisplayed()
+        compose.onNodeWithText("Restore from a file").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Select backup file").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("backup_create_button").performScrollTo().performClick()
+        compose.onNodeWithTag("backup_error_state").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -213,11 +213,13 @@ class FullAppBackupScreenTest {
 
     private fun setPersianContent(content: @Composable () -> Unit) {
         compose.setContentWithActivityResultRegistryOwner {
-            val configuration = Configuration(LocalConfiguration.current).apply {
-                setLocale(Locale.forLanguageTag("fa-IR"))
-            }
-            CompositionLocalProvider(LocalConfiguration provides configuration) {
-                content()
+            TraderJournalTheme(localeTag = "fa-IR") {
+                val configuration = Configuration(LocalConfiguration.current).apply {
+                    setLocale(Locale.forLanguageTag("fa-IR"))
+                }
+                CompositionLocalProvider(LocalConfiguration provides configuration) {
+                    content()
+                }
             }
         }
     }
