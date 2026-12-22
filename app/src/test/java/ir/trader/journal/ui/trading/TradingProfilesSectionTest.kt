@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.junit4.createComposeRule
 import ir.trader.journal.domain.model.AccountRiskBasis
@@ -71,7 +72,7 @@ class TradingProfilesSectionTest {
         compose.onNodeWithTag("trading_profile_account_name").performTextInput("Demo")
         compose.onNodeWithTag("trading_profile_account_currency").performTextInput("USD")
         compose.onNodeWithTag("trading_profile_confirm").performClick()
-        compose.onNodeWithTag("trading_profile_validation_error").assertIsDisplayed()
+        compose.onNodeWithTag("trading_profile_validation_error").performScrollTo().assertIsDisplayed()
         compose.runOnIdle { assertNull(saved) }
     }
 
@@ -114,7 +115,7 @@ class TradingProfilesSectionTest {
         compose.onNodeWithTag("trading_profiles_add_instrument").performClick()
         compose.onNodeWithTag("trading_profile_instrument_symbol").performTextInput("XAUUSD")
         compose.onNodeWithTag("trading_profile_confirm").performClick()
-        compose.onNodeWithTag("trading_profile_validation_error").assertIsDisplayed()
+        compose.onNodeWithTag("trading_profile_validation_error").performScrollTo().assertIsDisplayed()
         compose.runOnIdle { assertNull(saved) }
         compose.onNodeWithTag("trading_profile_save_draft").performClick()
         compose.waitForIdle()

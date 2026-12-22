@@ -38,7 +38,7 @@ class Mt5ChangePreviewCardTest {
                 setLocale(Locale.forLanguageTag(localeTag))
             }
             CompositionLocalProvider(LocalConfiguration provides configuration) {
-                TraderJournalTheme { Mt5ChangePreviewCard(preview) }
+                TraderJournalTheme(localeTag = localeTag) { Mt5ChangePreviewCard(preview) }
             }
         }
     }
@@ -78,7 +78,7 @@ class Mt5ChangePreviewCardTest {
         composeRule.setContent {
             TraderJournalTheme { Mt5ChangePreviewCard(preview, onApprove = {}, onReject = {}) }
         }
-        composeRule.onNodeWithTag(Mt5PreviewTags.HISTORY_ONLY + "_stop_loss").assertIsDisplayed()
+        composeRule.onNodeWithTag(Mt5PreviewTags.HISTORY_ONLY + "_stop_loss", useUnmergedTree = true).assertIsDisplayed()
         composeRule.onNodeWithTag(Mt5PreviewTags.APPROVE).assertIsNotEnabled()
     }
 
