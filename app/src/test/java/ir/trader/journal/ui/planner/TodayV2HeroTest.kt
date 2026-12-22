@@ -1,5 +1,8 @@
 package ir.trader.journal.ui.planner
 
+import android.content.res.Configuration
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -30,6 +33,51 @@ class TodayV2HeroTest {
 
     private val date = LocalDate.of(2026, 12, 8)
     private val now = Instant.parse("2026-12-08T10:00:00Z")
+
+    private fun renderAtWidth(widthDp: Int) {
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                screenWidthDp = widthDp
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme {
+                    TodayScreen(
+                        tasks = listOf(nextTask()),
+                        statuses = emptyList(),
+                        date = date,
+                        localeTag = "fa-IR",
+                        currentMinuteOfDay = 540,
+                        sessionNow = now,
+                        onOpenPlanner = {},
+                    )
+                }
+            }
+        }
+    }
+
+    @Test
+    fun expandedWidthRendersSeparatePlannerAndQuickEntryPanes() {
+        renderAtWidth(840)
+
+        composeRule.onNodeWithTag("today_expanded_two_pane").assertIsDisplayed()
+        composeRule.onNodeWithTag("today_expanded_primary_pane").assertIsDisplayed()
+        composeRule.onNodeWithTag("today_expanded_entries_pane").assertIsDisplayed()
+        assertEquals(1, composeRule.onAllNodesWithTag("today_open_life").fetchSemanticsNodes().size)
+        assertEquals(1, composeRule.onAllNodesWithTag("today_open_wellness").fetchSemanticsNodes().size)
+        assertEquals(1, composeRule.onAllNodesWithTag("today_open_personal").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun mediumWidthKeepsTodayInTheSingleColumnFlow() {
+        renderAtWidth(839)
+
+        assertEquals(0, composeRule.onAllNodesWithTag("today_expanded_two_pane").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("today_expanded_primary_pane").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("today_expanded_entries_pane").fetchSemanticsNodes().size)
+        assertEquals(1, composeRule.onAllNodesWithTag("today_open_life").fetchSemanticsNodes().size)
+        assertEquals(1, composeRule.onAllNodesWithTag("today_open_wellness").fetchSemanticsNodes().size)
+        assertEquals(1, composeRule.onAllNodesWithTag("today_open_personal").fetchSemanticsNodes().size)
+    }
 
     private fun nextTask() = PlannerTask(
         id = "today-next",
