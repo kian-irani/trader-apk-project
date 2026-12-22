@@ -1,4 +1,5 @@
 ## Unreleased
+- Wellness Compose regressions now select localized tabs by stable test tags, use current-day hydration fixtures for daily totals, scroll off-screen dates/counters into view and verify dialogs through stable action tags; Heavy execution remains open.
 - Trading Profile dialog tests now scroll to validation errors in the bounded form, while MT5 preview locale tests configure the matching Theme and inspect history-only child tags in the unmerged semantics tree.
 - Personal finance Compose regressions now assert duplicate currency values through their tagged semantic cards and use an explicit en-US Theme, avoiding ambiguous matches between summary and transaction text.
 - Backup and Life/Finance Reports Compose regressions now provide explicit fa/en Theme locales, scroll to off-screen status/section nodes, and supply recorded Habit/Study data when asserting those metrics; Heavy runtime verification remains open.
