@@ -121,7 +121,12 @@ fun TodayScreen(
             subtitle = stringResource(R.string.today_subtitle),
             modifier = Modifier.testTag("today_screen_header"),
         )
-        Text(dateLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            dateLabel,
+            modifier = Modifier.testTag("today_selected_date"),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         ir.trader.journal.ui.trading.TradeRiskBanner(riskEvaluations)
         if (useExpandedTwoPane && hasQuickEntries) {
             Row(

@@ -2,7 +2,11 @@ package ir.trader.journal.ui.planner
 
 import android.content.res.Configuration
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -18,6 +22,7 @@ import ir.trader.journal.ui.theme.TraderJournalTheme
 import ir.trader.journal.ui.trading.SessionClockTags
 import java.time.Instant
 import java.time.LocalDate
+import java.util.concurrent.atomic.AtomicReference
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -88,6 +93,49 @@ class TodayV2HeroTest {
         createdAtEpochMillis = 1L,
         updatedAtEpochMillis = 1L,
     )
+
+    @Test
+    fun sameCompositionResizePreservesTodaySelectedDate() {
+        val widthState = AtomicReference<MutableState<Int>?>(null)
+        composeRule.setContent {
+            val width = remember { mutableStateOf(839) }
+            widthState.set(width)
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                screenWidthDp = width.value
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme {
+                    TodayScreen(
+                        tasks = listOf(nextTask()),
+                        statuses = emptyList(),
+                        date = date,
+                        localeTag = "fa-IR",
+                        currentMinuteOfDay = 540,
+                        sessionNow = now,
+                        onOpenPlanner = {},
+                    )
+                }
+            }
+        }
+
+        val initialDate = composeRule.onNodeWithTag("today_selected_date")
+            .fetchSemanticsNode().config[SemanticsProperties.Text].first().text
+        assertEquals(0, composeRule.onAllNodesWithTag("today_expanded_two_pane").fetchSemanticsNodes().size)
+
+        composeRule.runOnIdle { widthState.get()!!.value = 840 }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("today_expanded_two_pane").assertIsDisplayed()
+        val expandedDate = composeRule.onNodeWithTag("today_selected_date")
+            .fetchSemanticsNode().config[SemanticsProperties.Text].first().text
+        assertEquals(initialDate, expandedDate)
+
+        composeRule.runOnIdle { widthState.get()!!.value = 839 }
+        composeRule.waitForIdle()
+        assertEquals(0, composeRule.onAllNodesWithTag("today_expanded_two_pane").fetchSemanticsNodes().size)
+        val mediumDate = composeRule.onNodeWithTag("today_selected_date")
+            .fetchSemanticsNode().config[SemanticsProperties.Text].first().text
+        assertEquals(initialDate, mediumDate)
+    }
 
     @Test
     fun heroShowsNextTaskApproximateSessionHoursAndAnimatedTimelineRows() {

@@ -11,10 +11,14 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import android.content.res.Configuration
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicReference
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
@@ -67,6 +71,51 @@ class TradingScreenTest {
         }
         compose.onNodeWithTag("trade_risk_banner").assertIsDisplayed()
         compose.onNodeWithTag("risk_advisory_0").assertIsDisplayed()
+    }
+
+    @Test
+    fun sameCompositionResizePreservesOpenTradeReviewSheet() {
+        val widthState = AtomicReference<MutableState<Int>?>(null)
+        val trade = TradeRecord(
+            id = "resize-review",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = 10L,
+        )
+        compose.setContentWithActivityResultRegistryOwner {
+            val width = remember { mutableStateOf(839) }
+            widthState.set(width)
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                screenWidthDp = width.value
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme {
+                    TradingScreen(
+                        trades = listOf(trade),
+                        primarySymbol = "XAUUSD",
+                        isLoading = false,
+                        onSaveTrade = {},
+                        onDeleteTrade = {},
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithTag("trade_review_resize-review").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("trade_review_sheet").assertIsDisplayed()
+        assertEquals(0, compose.onAllNodesWithTag("trading_expanded_two_pane").fetchSemanticsNodes().size)
+
+        compose.runOnIdle { widthState.get()!!.value = 840 }
+        compose.waitForIdle()
+        compose.onNodeWithTag("trading_expanded_two_pane").assertIsDisplayed()
+        compose.onNodeWithTag("trade_review_sheet").assertIsDisplayed()
+
+        compose.runOnIdle { widthState.get()!!.value = 839 }
+        compose.waitForIdle()
+        assertEquals(0, compose.onAllNodesWithTag("trading_expanded_two_pane").fetchSemanticsNodes().size)
+        compose.onNodeWithTag("trade_review_sheet").assertIsDisplayed()
     }
 
     @Test
