@@ -112,6 +112,7 @@ Next action: address the remaining Heavy-only regressions using the exact curren
 - [ ] هدف لمس حداقل 48dp، کنتراست معنایی AA، font scale از 1.0 تا 1.8، بدون clipping متن فارسی/انگلیسی.
 - [ ] Compose semantics regression برای هر صفحه و control مهم؛ RTL/LTR، keyboard/switch access و حالت‌های loading/error/permission.
 - **پذیرش CI:** semantics tests سبز. **پذیرش فیزیکی:** TalkBack، font scale و دسترسی‌پذیری در Galaxy A53 باید توسط مالک تست شود.
+- یادداشت regression: `TraderV2ComponentsTest.reviewContentReturnsTheTappedSelectionsOnSave` اکنون `TradeReviewContent` را داخل والد scrollable مطابق قرارداد KDoc قرار می‌دهد و قبل از Save آن را به viewport می‌آورد؛ Fast Gate روی `d30d00b7` سبز است، اما این تست Heavy-only است و اجرای runtime آن هنوز تأیید نشده است.
 
 
 ## 5. UI-TODAY-TRADING — بازطراحی داشبورد و تجربه ژورنال
