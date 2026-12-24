@@ -28,6 +28,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -190,6 +192,12 @@ fun TradingScreen(
 
     val primaryPaneContent: @Composable () -> Unit = {
         TradingScreenHeader(riskEvaluations = riskEvaluations, showSessionClock = showSessionClock, brokerUtcOffsetHours = brokerUtcOffsetHours)
+        Button(
+            onClick = { editing = null; showEditor = true },
+            modifier = Modifier.fillMaxWidth().testTag("trade_add"),
+        ) {
+            Text(stringResource(R.string.trade_editor_new_title))
+        }
         TradingProfilesSection(
             accounts = accountProfiles,
             instruments = instrumentProfiles,
