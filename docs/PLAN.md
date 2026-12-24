@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: O4 — inspect fold/hinge geometry using only stable APIs already available in the project; do not add WindowManager or other dependencies. Today/Trading resize-state Compose regressions are authored and compile in Fast Gate, but Heavy runtime remains unverified because workflow_dispatch is unavailable through this connector.
+Next action: request current-main Heavy validation through the `.github/heavy-request.txt` path trigger and inspect the first causal JUnit failures before further UI edits. O4 hinge/occlusion remains separate and must use only stable APIs already available; do not add dependencies.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -82,7 +82,7 @@ Next action: O4 — inspect fold/hinge geometry using only stable APIs already a
 - [x] محدودیت عرض محتوای تبلت با حداکثر 1200dp در adaptive shell؛ فاصله‌گذاری و weight موجود حفظ شدند تا کارت‌ها کش‌آمده نشوند.
 - [x] Today و Trading دوپنلی در فضای Expanded با حفظ state؛ compact همان جریان تک‌ستونه. Today از >=840dp برنامه/Timeline را در pane اصلی و Life/Wellness/Personal را در pane دوم نشان می‌دهد؛ Trading کنترل‌ها/profile/summary/setup/MT5/filter را در pane اصلی و History را در pane دوم نشان می‌دهد؛ هر دو تا 839dp fallback تک‌ستونه دارند، scroll state paneها و `LazyListState` تاریخچه hoisted هستند؛ boundaryهای JVM 839/840 در Fast Gate سبز است.
 - [ ] fold/unfold، hinge/occlusion و tabletop با آگاهی از occlusion؛ تغییر LocalConfiguration عرض برای resize/multi-window دو layout فعلی را recompute می‌کند، اما hinge geometry در dependencies فعلی موجود نیست؛ WindowManager اضافه نشده تا محدودیت dependency نقض نشود.
-- [ ] Compose tests برای Compact/Medium/Expanded، RTL/LTR و restore state؛ screen-level tests برای Today در 599/839/840dp، Trading در 839/840dp و حفظ selected date/open review sheet طی resize در همان composition نوشته شده‌اند؛ Fast Gate آن‌ها را compile می‌کند اما runtime آن‌ها Heavy-only و روی exact main اجرا نشده؛ state persistence در resize و foldable/tablet smoke/screenshot نیازمند Heavy/device QA است.
+- [ ] Compose tests برای Compact/Medium/Expanded، RTL/LTR و restore state؛ screen-level tests برای Today در 599/839/840dp، Trading در 839/840dp و حفظ selected date/open review sheet طی resize در همان composition نوشته شده‌اند؛ fixture جهت Trading اکنون LocalLayoutDirection را پس از Theme اعمال می‌کند تا RTL/LTR واقعاً اعمال شود؛ Fast Gate روی exact main سبز است اما runtime این کلاس‌ها Heavy-only و هنوز اجرا نشده؛ foldable/tablet smoke/screenshot نیازمند Heavy/device QA است.
 - **رفع Blocked:** انتخاب API موجود و stable روی baseline فعلی، سپس اجرای exact-head Android Debug + Room schema قبل از ادغام.
 
 ## 3. UI-MOTION — حرکت هدفمند و reduced-motion کامل
