@@ -1,6 +1,10 @@
 name: Heavy validation
 on:
   push:
+    branches:
+      - main
+    paths:
+      - '.github/heavy-request.txt'
     tags:
       - 'v*-preview.*'
   schedule:
