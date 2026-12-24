@@ -10,6 +10,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
 import ir.trader.journal.domain.presentation.PnlTone
 import ir.trader.journal.domain.presentation.TradeReviewDraft
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -65,19 +70,21 @@ class TraderV2ComponentsTest {
         var saved: TradeReviewDraft? = null
         composeRule.setContent {
             TraderJournalTheme(localeTag = "en-US") {
-                TradeReviewContent(
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    TradeReviewContent(
                     initial = TradeReviewDraft(),
                     setups = listOf(TraderChoice("s1", "Breakout")),
                     mistakeOptions = listOf(TraderChoice("FOMO", "FOMO")),
-                    onSave = { saved = it },
-                )
+                        onSave = { saved = it },
+                    )
+                }
             }
         }
         composeRule.onNodeWithTag("trader_choice_s1").performClick()
         composeRule.onNodeWithTag("trader_choice_FOMO").performClick()
         composeRule.onNodeWithTag("trader_choice_s1").assertIsSelected()
         composeRule.onNodeWithTag("trader_choice_FOMO").assertIsSelected()
-        composeRule.onNodeWithTag("trade_review_save").performClick()
+        composeRule.onNodeWithTag("trade_review_save").performScrollTo().performClick()
         assertNotNull(saved)
         assertEquals("s1", saved?.setupId)
         assertEquals(setOf("FOMO"), saved?.mistakeTags)
