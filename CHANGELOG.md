@@ -1,4 +1,5 @@
 ## Unreleased
+- Settings group chips now expose ID-specific test tags; Fast Gate passed 493 tests and Room snapshot validation on the exact fix SHA. Settings Compose runtime assertions remain Heavy-only.
 - Today selected-date state and the Trading open-review sheet now have same-composition resize regressions across the 839/840dp layout boundary; Fast Gate compiles the Heavy-only tests, but runtime remains unverified.
 - Trading now places controls, profiles, summaries, setups, MT5 inbox and filters beside a separately scrollable history pane at 840dp+, while compact/medium retain one column; pane scroll and the history LazyListState are hoisted across width changes.
 - Today Compose regressions now assert Compact (599dp), Medium (839dp) and Expanded (840dp) pane visibility; the existing Fast-Gate JVM boundary assertions remain the executable check until Heavy UI dispatch is available.

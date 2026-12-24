@@ -42,6 +42,7 @@ Next action: O4 — inspect fold/hinge geometry using only stable APIs already a
 - [x] مهاجرت Reports (Life/Wellness/Finance) به منابع جفت‌شده و تست locale انگلیسی/فارسی، توضیح تفکیک ارز و حالت‌های خالی.
 - [x] مهاجرت Backup/Restore: عنوان‌ها، گذرواژه، validation، وضعیت/خطا، preview، warning و تأیید restore به منابع جفت‌شده منتقل شدند؛ English-locale Compose regression و Fast Gate دقیق موفق‌اند.
 - [x] مهاجرت Onboarding/Settings: header راه‌اندازی، برچسب‌ها و تنظیمات، جست‌وجوی دوزبانهٔ بخش‌ها/ماژول‌ها، MT5 consent و Permission Center به منابع جفت‌شده منتقل شدند؛ English-locale regression و اسکن تمام فایل‌های onboarding موفق‌اند.
+- یادداشت آزمون: شناسه‌های تست چیپ‌های گروه تنظیمات اکنون با شناسهٔ واقعی گروه ساخته می‌شوند؛ Fast Gate روی commit اصلاح، ۴۹۳ تست/۷۲ گزارش را بدون شکست اجرا کرد و APK و snapshotهای Room را ساخت؛ اجرای Compose assertions این صفحه همچنان Heavy-only و runtime-تأییدنشده است.
 - [x] مهاجرت صفحه‌های Planner و Daily Checklist: برچسب‌ها، خلاصه‌ها، empty/loading، stateهای فعالیت و فرمت تاریخ با منابع دوزبانه؛ English-locale regression و اسکن سورس موفق‌اند.
 - [x] مهاجرت TaskEditorDialog و PlannerTemplateGenerationDialog: فرم، validation، خطاهای ذخیره/حذف، preview، conflict، template edit/delete و confirmation به منابع جفت‌شده منتقل شدند؛ English-locale regression اضافه و Fast Gate دقیق سبز شد.
 - [x] مهاجرت دیالوگ‌های MT5 inbox edit، clear-history، import-open و import-close به منابع جفت‌شده؛ validation و توضیحات exact-account/explicit-confirmation حفظ شدند؛ چهار English-locale regression اضافه و Fast Gate دقیق سبز شد.
