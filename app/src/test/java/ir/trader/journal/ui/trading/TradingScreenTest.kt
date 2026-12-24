@@ -127,12 +127,11 @@ class TradingScreenTest {
             val configuration = Configuration(LocalConfiguration.current).apply {
                 screenWidthDp = 840
             }
-            CompositionLocalProvider(
-                LocalConfiguration provides configuration,
-                LocalLayoutDirection provides direction.value,
-            ) {
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
                 TraderJournalTheme {
-                    TradingScreen(emptyList(), "XAUUSD", false, {}, {})
+                    CompositionLocalProvider(LocalLayoutDirection provides direction.value) {
+                        TradingScreen(emptyList(), "XAUUSD", false, {}, {})
+                    }
                 }
             }
         }
