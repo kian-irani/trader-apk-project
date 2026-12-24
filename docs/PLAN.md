@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: request current-main Heavy validation through the `.github/heavy-request.txt` path trigger and inspect the first causal JUnit failures before further UI edits. O4 hinge/occlusion remains separate and must use only stable APIs already available; do not add dependencies.
+Next action: address the remaining Heavy-only regressions using the exact current-main JUnit artifact; the latest Heavy run reported 75/772 UI failures across 17 classes, including missing Trading manual-entry UI. The local `trade_add` action is now restored and Fast Gate passes on its corrective SHA; request a fresh Heavy run after the next verified test-fix slice. Keep Dependency Review 403 owner-only. O4 hinge/occlusion remains separate and must use only stable APIs already available; do not add dependencies.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -83,6 +83,7 @@ Next action: request current-main Heavy validation through the `.github/heavy-re
 - [x] Today و Trading دوپنلی در فضای Expanded با حفظ state؛ compact همان جریان تک‌ستونه. Today از >=840dp برنامه/Timeline را در pane اصلی و Life/Wellness/Personal را در pane دوم نشان می‌دهد؛ Trading کنترل‌ها/profile/summary/setup/MT5/filter را در pane اصلی و History را در pane دوم نشان می‌دهد؛ هر دو تا 839dp fallback تک‌ستونه دارند، scroll state paneها و `LazyListState` تاریخچه hoisted هستند؛ boundaryهای JVM 839/840 در Fast Gate سبز است.
 - [ ] fold/unfold، hinge/occlusion و tabletop با آگاهی از occlusion؛ تغییر LocalConfiguration عرض برای resize/multi-window دو layout فعلی را recompute می‌کند، اما hinge geometry در dependencies فعلی موجود نیست؛ WindowManager اضافه نشده تا محدودیت dependency نقض نشود.
 - [ ] Compose tests برای Compact/Medium/Expanded، RTL/LTR و restore state؛ screen-level tests برای Today در 599/839/840dp، Trading در 839/840dp و حفظ selected date/open review sheet طی resize در همان composition نوشته شده‌اند؛ fixture جهت Trading اکنون LocalLayoutDirection را پس از Theme اعمال می‌کند تا RTL/LTR واقعاً اعمال شود؛ Fast Gate روی exact main سبز است اما runtime این کلاس‌ها Heavy-only و هنوز اجرا نشده؛ foldable/tablet smoke/screenshot نیازمند Heavy/device QA است.
+- یادداشت اجرایی: اقدام ثبت دستی معامله با tag پایدار `trade_add` در پنل اصلی بازگردانده شد و از ویرایشگر محلی موجود و resource جفت‌شدهٔ `trade_editor_new_title` استفاده می‌کند؛ Fast Gate روی SHA اصلاحی سبز است. چون Heavy run `7c09ffc` پیش از این commit اجرا شد، runtime این مسیر جدید هنوز تأیید نشده است.
 - **رفع Blocked:** انتخاب API موجود و stable روی baseline فعلی، سپس اجرای exact-head Android Debug + Room schema قبل از ادغام.
 
 ## 3. UI-MOTION — حرکت هدفمند و reduced-motion کامل

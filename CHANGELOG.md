@@ -1,4 +1,5 @@
 ## Unreleased
+- Trading now exposes a local manual “New trade” action in its primary pane, reusing the existing bilingual editor title and local TradeEditorDialog. No broker action or credential flow was added. Exact-main Fast Gate passed 493 tests across 72 reports and Room snapshots 1..15; runtime for the new CTA remains Heavy-only and unverified.
 - Trading's expanded-layout RTL/LTR regression now provides the selected layout direction after `TraderJournalTheme`, which otherwise applies its default locale direction; exact-main Fast Gate passed, while Compose runtime remains Heavy-only.
 - Settings group chips now expose ID-specific test tags; Fast Gate passed 493 tests and Room snapshot validation on the exact fix SHA. Settings Compose runtime assertions remain Heavy-only.
 - Today selected-date state and the Trading open-review sheet now have same-composition resize regressions across the 839/840dp layout boundary; Fast Gate compiles the Heavy-only tests, but runtime remains unverified.
