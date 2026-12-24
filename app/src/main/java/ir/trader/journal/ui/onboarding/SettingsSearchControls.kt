@@ -32,7 +32,7 @@ internal fun SettingsSearchControls(selectedGroup: String,onGroupSelected:(Strin
     )
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(TraderSpacing.xs)) {
         groups.forEach { (id,label) ->
-            androidx.compose.material3.FilterChip(selected=selectedGroup==id,onClick={onGroupSelected(id)},label={Text(label)},modifier=Modifier.testTag("settings_group_${'$'}id"))
+            androidx.compose.material3.FilterChip(selected=selectedGroup==id,onClick={onGroupSelected(id)},label={Text(label)},modifier=Modifier.testTag("settings_group_$id"))
         }
     }
     OutlinedTextField(value=searchQuery,onValueChange=onSearchQueryChanged,modifier=Modifier.fillMaxWidth().testTag("settings_search"),label={Text(stringResource(R.string.settings_search_label))},supportingText={Text(stringResource(R.string.settings_search_support))},singleLine=true)
