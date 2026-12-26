@@ -26,7 +26,7 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 
 ## Open work
 - Assumed: C2 branches are re-derived only as PLAN slices on main; no wholesale merge, no handwritten Room snapshot or old migration/version copy. The connector has no workflow_dispatch action; a stale Heavy SHA will not be rerun.
-- Latest completed Heavy UI report on code SHA 273f563 reported 772 tests, 56 failures and 1 skip; Settings MT5 consent assertion no longer appears in the failing set. Heavy validation on code SHA d971aed is in progress; JS/TS CodeQL succeeded and Java/Kotlin build succeeded. Repository/legacy/dependency job failed at Dependency Review HTTP 403 Forbidden (owner-only).
+- Latest completed Heavy UI report on code SHA 273f563 reported 772 tests, 56 failures and 1 skip; Settings MT5 consent assertion no longer appears in the failing set. Heavy validation on code SHA f4a659d is still running; both CodeQL jobs succeeded. Repository/legacy/dependency job failed at Dependency Review HTTP 403 Forbidden (owner-only).
 - Branch review: 66/66 کامل؛ C1=32، C2=6، C4=28، C0/C3=0. هر شش C2 tip با SHA قابل‌بازیابی‌اند؛ D14/D15 در DECISIONS و D15 handoff در REPO-SETTINGS ثبت‌اند؛ فقط main فعال است.
 - M3–M4 تکمیل شد: گزارش profile-linked accountها با شناسهٔ پایدار، fallback برای legacy alias، تفکیک جداگانهٔ هر P/L currency و عدم cross-currency aggregation تست و تأیید شده است.
 - REPOSITORY-RESCUE تا 5.4 و Trade Edit Slice C بسته‌اند؛ host-state/callback tests در Fast Gate و host wiring در TradingScreen تأیید شده‌اند. Dialog-window assertions در Fast Gate وجود ندارند و هر بررسی window فقط Heavy است.
@@ -36,4 +36,4 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. Inspect exact-SHA Heavy JUnit for d971aed; confirm the Persian AMOLED label fix and pick the next independent UI root cause. Continue one independent UI root cause per main-only commit; keep Dependency Review HTTP 403 owner-only, then review O4 fold/hinge using existing stable APIs.
+1. Inspect exact-SHA Heavy JUnit for f4a659d; confirm Welcome Tour start/skip viewport assertions and select the next independent UI root cause. Continue one main-only commit per verified slice; keep Dependency Review HTTP 403 owner-only, then review O4 fold/hinge using existing stable APIs.
