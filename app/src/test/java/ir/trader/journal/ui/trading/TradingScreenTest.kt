@@ -1144,7 +1144,7 @@ class TradingScreenTest {
     fun mt5EditDialogUsesEnglishResources() {
         val notification = sampleMt5PendingNotification()
         setEnglishContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 Mt5InboxEditDialog(initial = notification, onDismiss = {}, onSave = {})
             }
         }
@@ -1165,7 +1165,7 @@ class TradingScreenTest {
     @Test
     fun mt5ClearHistoryConfirmationUsesEnglishResources() {
         setEnglishContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 Mt5NotificationDialogHost(
                     showClearHistoryConfirmation = true,
                     importOpenTarget = null,
@@ -1191,7 +1191,7 @@ class TradingScreenTest {
     fun mt5OpenImportConfirmationUsesEnglishResources() {
         val notification = sampleMt5PendingNotification()
         setEnglishContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 Mt5NotificationDialogHost(
                     showClearHistoryConfirmation = false,
                     importOpenTarget = notification,
@@ -1218,7 +1218,7 @@ class TradingScreenTest {
     fun mt5CloseImportWithoutCandidatesUsesEnglishResourcesAndStaysDisabled() {
         val notification = sampleMt5PendingNotification()
         setEnglishContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 Mt5NotificationDialogHost(
                     showClearHistoryConfirmation = false,
                     importOpenTarget = null,

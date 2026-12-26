@@ -100,7 +100,7 @@ class SettingsSearchTest {
                 setLocale(Locale.forLanguageTag("en-US"))
             }
             CompositionLocalProvider(LocalConfiguration provides configuration) {
-                TraderJournalTheme {
+                TraderJournalTheme(localeTag = "en-US") {
                     SettingsScreen(
                         settings = AppSettings(hasCompletedOnboarding = true),
                         onSave = {},

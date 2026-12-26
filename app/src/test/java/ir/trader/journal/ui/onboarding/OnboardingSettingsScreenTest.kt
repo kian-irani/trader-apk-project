@@ -975,7 +975,7 @@ class OnboardingSettingsScreenTest {
                 setLocale(Locale.forLanguageTag("en-US"))
             }
             CompositionLocalProvider(LocalConfiguration provides configuration) {
-                TraderJournalTheme {
+                TraderJournalTheme(localeTag = "en-US") {
                     OnboardingScreen(
                         initial = AppSettings(),
                         onComplete = {},

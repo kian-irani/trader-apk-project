@@ -1,2 +1,2 @@
-request=2026-12-26T15:50:00Z
-reason=english dialog fixtures were reset by default Persian theme
+request=2026-12-26T15:55:00Z
+reason=more English test hosts allowed default Persian theme to override requested locale
