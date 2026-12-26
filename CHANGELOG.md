@@ -1,4 +1,5 @@
 ## Unreleased
+- English Planner and Trade Editor Compose fixtures now pass `en-US` explicitly into `TraderJournalTheme`; the theme's Persian default no longer overwrites the test's requested locale. Exact-main Fast Gate passed 493 tests, with Heavy runtime verification still pending.
 - Trade and Planner dialog validation/save errors now resolve through Compose `stringResource`, so action-time messages follow the active app locale instead of the host Context. Fast Gate passed on the exact main commit; Heavy Compose runtime verification remains pending.
 - `TradeReviewContent`'s Heavy Compose regression now supplies the scrollable parent required by the component contract and scrolls the Save action into view; Fast Gate passes, while the assertion itself remains Heavy-only.
 - Trading now exposes a local manual “New trade” action in its primary pane, reusing the existing bilingual editor title and local TradeEditorDialog. No broker action or credential flow was added. Exact-main Fast Gate passed 493 tests across 72 reports and Room snapshots 1..15; runtime for the new CTA remains Heavy-only and unverified.

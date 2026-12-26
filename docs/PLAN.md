@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: inspect the exact-main Heavy JUnit artifact for remaining UI-I18N failures and fix one independent root cause per commit. Dependency Review HTTP 403 remains owner-only. O4 hinge/occlusion stays separate and must use only stable APIs; add no dependencies.
+Next action: inspect the Heavy JUnit artifact for current-main UI-I18N failures. English Planner and Trade Editor fixtures now pass Fast Gate with explicit Theme locale; keep Compose runtime and all remaining page regressions open until the exact-SHA Heavy report confirms them. Dependency Review HTTP 403 remains owner-only; O4 hinge/occlusion stays separate and uses stable APIs only.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -44,10 +44,10 @@ Next action: inspect the exact-main Heavy JUnit artifact for remaining UI-I18N f
 - [x] مهاجرت Onboarding/Settings: header راه‌اندازی، برچسب‌ها و تنظیمات، جست‌وجوی دوزبانهٔ بخش‌ها/ماژول‌ها، MT5 consent و Permission Center به منابع جفت‌شده منتقل شدند؛ English-locale regression و اسکن تمام فایل‌های onboarding موفق‌اند.
 - یادداشت آزمون: شناسه‌های تست چیپ‌های گروه تنظیمات اکنون با شناسهٔ واقعی گروه ساخته می‌شوند؛ Fast Gate روی commit اصلاح، ۴۹۳ تست/۷۲ گزارش را بدون شکست اجرا کرد و APK و snapshotهای Room را ساخت؛ اجرای Compose assertions این صفحه همچنان Heavy-only و runtime-تأییدنشده است.
 - [x] مهاجرت صفحه‌های Planner و Daily Checklist: برچسب‌ها، خلاصه‌ها، empty/loading، stateهای فعالیت و فرمت تاریخ با منابع دوزبانه؛ English-locale regression و اسکن سورس موفق‌اند.
-- [x] مهاجرت TaskEditorDialog و PlannerTemplateGenerationDialog: فرم، validation، خطاهای ذخیره/حذف، preview، conflict، template edit/delete و confirmation به منابع جفت‌شده منتقل شدند؛ خطاهای action-time نیز اکنون از `stringResource` و locale فعال Compose resolve می‌شوند؛ Fast Gate دقیق سبز است، اما اجرای Compose runtime در Heavy تأیید نهایی می‌دهد.
+- [x] مهاجرت TaskEditorDialog و PlannerTemplateGenerationDialog: فرم، validation، خطاهای ذخیره/حذف، preview، conflict، template edit/delete و confirmation به منابع جفت‌شده منتقل شدند؛ خطاهای action-time نیز از `stringResource` locale فعال Compose resolve می‌شوند؛ fixtureهای انگلیسی Planner با `TraderJournalTheme(localeTag = "en-US")` صریح اصلاح شدند و Fast Gate دقیق سبز است؛ اجرای Compose runtime در Heavy هنوز تأیید نشده است.
 - [x] مهاجرت دیالوگ‌های MT5 inbox edit، clear-history، import-open و import-close به منابع جفت‌شده؛ validation و توضیحات exact-account/explicit-confirmation حفظ شدند؛ چهار English-locale regression اضافه و Fast Gate دقیق سبز شد.
 - [x] رفع خطای کامپایل Fast Gate در TradeEditorProfileSelectionTest با حذف importهای تکراری Configuration، Locale و Compose؛ همهٔ regression testها حفظ شدند و اجرای exact-head سبز شد.
-- [x] مهاجرت TradeEditorDialogs، TradeManagementDialogHost و trading accessibility strings به منابع جفت‌شده؛ validation هنگام Save نیز از منابع locale فعال Compose resolve می‌شود؛ تست‌های locale انگلیسی برای ویرایش/حذف معامله و SessionClock حاضرند و MT5 ticket با assertion انگلیسی در TradingScreen پوشش داده شد. Fast Gate دقیق سبز؛ اجرای Compose runtime در Heavy باقی است.
+- [x] مهاجرت TradeEditorDialogs، TradeManagementDialogHost و trading accessibility strings به منابع جفت‌شده؛ validation هنگام Save نیز از منابع locale فعال Compose resolve می‌شود؛ fixtureهای انگلیسی حذف و ویرایش معامله locale را صریح به Theme می‌دهند؛ MT5 ticket با assertion انگلیسی در TradingScreen پوشش داده شد. Fast Gate دقیق سبز؛ اجرای Compose runtime در Heavy باقی است.
 - [x] انتقال متن‌های داخلی DesignSystemGallery و اعلان دسترس‌پذیری metric card، stat tile و stepper به منابع جفت‌شده؛ تست‌های locale انگلیسی اضافه شدند و مقادیر ساختگی balance/win-rate به placeholder تبدیل شدند.
 - [x] انتقال DateFormatter به الگوهای جفت‌شدهٔ تاریخ بلند جلالی، ماه/سال و مدت؛ استفادهٔ مجدد از آرایه‌های ماه/روز دوزبانه و پوشش تست JVM برای فرمت فارسی و انگلیسی.
 - [x] توضیح TalkBack پیش‌نمایش تغییرات MT5 به جملهٔ کامل جفت‌شدهٔ en/fa منتقل شد؛ regression جداگانه برای عبارت اتصال هر دو زبان افزوده شد.
