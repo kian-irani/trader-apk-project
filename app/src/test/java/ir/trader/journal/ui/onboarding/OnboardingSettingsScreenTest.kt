@@ -817,8 +817,8 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("welcome_tour_hero").assertIsDisplayed()
         assertTrue(composeRule.onAllNodesWithText("0%").fetchSemanticsNodes().isEmpty())
         composeRule.onNodeWithTag("welcome_tour_feature_0").assertIsDisplayed()
-        composeRule.onNodeWithTag("welcome_tour_start").assertIsDisplayed()
-        composeRule.onNodeWithTag("welcome_tour_skip").assertIsDisplayed()
+        composeRule.onNodeWithTag("welcome_tour_start").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("welcome_tour_skip").performScrollTo().assertIsDisplayed()
     }
 
     @Test

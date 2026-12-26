@@ -1,2 +1,2 @@
-request=2026-12-26T16:35:00Z
-reason=Persian settings fixture asserted the English AMOLED resource label
+request=2026-12-26T16:50:00Z
+reason=scroll the long welcome tour's bottom actions into its vertical viewport before asserting display
