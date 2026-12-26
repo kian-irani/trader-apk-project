@@ -12,7 +12,7 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 | TRADE-EDIT B2/C | Implemented | stateless content، host-state/callbacks و closed-edit/manual-mark wiring در TradingScreen تکمیل؛ Dialog-window checks فقط Heavy. |
 | M3-M4 | Implemented | تمام معیارهای domain، Room v15، backup v12، repository، profile UI، trade-editor sizing preview و گزارش جداگانهٔ هر profile/currency روی Fast Gate دقیق سبز هستند. |
 | NATIVE-10 / MT5 | Partial | Inbox، exact account+source-ticket matching و auto-apply محدود به DEAL خروج کامل با audit/Undo حاضر؛ device lifecycle QA باز است. |
-| UI-I18N | Partial | اسکن ۸۴ فایل و ۱۱۵۷ کلید جفت سبز؛ Fast Gate روی main با ۴۹۳ تست/۷۲ suite سبز؛ fixtureهای English Theme در Planner، Trade Editor، Settings، Onboarding و دیالوگ‌های MT5 صریح شده‌اند؛ separator semantics و assertionهای viewport اصلاح؛ consent MT5 از contentDescription خود Switch سنجیده می‌شود؛ Heavy runtime و audit صفحه‌ای باز است. |
+| UI-I18N | Partial | اسکن ۸۴ فایل و ۱۱۵۷ کلید جفت سبز؛ Fast Gate روی main با ۴۹۳ تست/۷۲ suite سبز؛ fixtureهای English Theme در Planner، Trade Editor، Settings، Onboarding و MT5 صریح‌اند؛ separator semantics، viewport و consent Switch اصلاح؛ تست فارسی AMOLED از منبع fa استفاده می‌کند؛ Heavy runtime و audit صفحه‌ای باز است. |
 | O4 | Partial | NavigationBar/NavigationRail و route restore موجود؛ Today و Trading در >=840dp دوپنلی با compact fallback، scroll و History LazyListState hoisted؛ fixture RTL/LTR اصلاح و اقدام ثبت دستی معامله روی main بازگردانده شد؛ Fast Gate سبز است؛ Heavy runtime، hinge/occlusion و device QA باقی است. |
 | UI-MOTION / UI-A11Y | Partial | final motion audit سبز؛ shared component semantics و 48dp stepper audit شده؛ separator فاصله‌دار fa/en با resource escape اصلاح و Fast Gate سبز است؛ Heavy runtime و physical TalkBack/font-scale باز است. |
 | NATIVE-15 / RC | Blocked | Heavy gate، device QA، signing و پذیرش انتشار لازم‌اند. |
@@ -26,7 +26,7 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 
 ## Open work
 - Assumed: C2 branches are re-derived only as PLAN slices on main; no wholesale merge, no handwritten Room snapshot or old migration/version copy. The connector has no workflow_dispatch action; a stale Heavy SHA will not be rerun.
-- Latest completed Heavy UI report on code SHA dd7f753 reported 772 tests, 57 failures and 1 skip; Settings viewport, Personal transaction visibility and Tehran clock fragment fixes reduced failures by three. Heavy validation on code SHA 273f563 remains in progress; JS/TS CodeQL passed and Java/Kotlin build passed into CodeQL analysis. Repository/legacy/dependency job failed at Dependency Review HTTP 403 Forbidden (owner-only).
+- Latest completed Heavy UI report on code SHA 273f563 reported 772 tests, 56 failures and 1 skip; Settings MT5 consent assertion no longer appears in the failing set. Heavy validation on code SHA d971aed is in progress; JS/TS CodeQL succeeded and Java/Kotlin build succeeded. Repository/legacy/dependency job failed at Dependency Review HTTP 403 Forbidden (owner-only).
 - Branch review: 66/66 کامل؛ C1=32، C2=6، C4=28، C0/C3=0. هر شش C2 tip با SHA قابل‌بازیابی‌اند؛ D14/D15 در DECISIONS و D15 handoff در REPO-SETTINGS ثبت‌اند؛ فقط main فعال است.
 - M3–M4 تکمیل شد: گزارش profile-linked accountها با شناسهٔ پایدار، fallback برای legacy alias، تفکیک جداگانهٔ هر P/L currency و عدم cross-currency aggregation تست و تأیید شده است.
 - REPOSITORY-RESCUE تا 5.4 و Trade Edit Slice C بسته‌اند؛ host-state/callback tests در Fast Gate و host wiring در TradingScreen تأیید شده‌اند. Dialog-window assertions در Fast Gate وجود ندارند و هر بررسی window فقط Heavy است.
@@ -36,4 +36,4 @@ GitHub Settings: branch-protection and dependency-review access are blocked by H
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. Inspect exact-SHA Heavy JUnit for 273f563; confirm Settings MT5 consent switch contentDescription assertion. Continue one independent UI root cause per main-only commit; keep Dependency Review HTTP 403 owner-only, then review O4 fold/hinge using existing stable APIs.
+1. Inspect exact-SHA Heavy JUnit for d971aed; confirm the Persian AMOLED label fix and pick the next independent UI root cause. Continue one independent UI root cause per main-only commit; keep Dependency Review HTTP 403 owner-only, then review O4 fold/hinge using existing stable APIs.
