@@ -5,6 +5,7 @@ import ir.trader.journal.ui.setContentWithActivityResultRegistryOwner
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import android.content.res.Configuration
 import androidx.compose.runtime.Composable
@@ -113,7 +114,7 @@ class SettingsSearchTest {
         composeRule.onNodeWithText("Search settings").assertIsDisplayed()
         composeRule.onNodeWithText("Permission center").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("MT5 notification access").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Consent to use MT5 notifications").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_mt5_consent").performScrollTo().assertContentDescriptionContains("Consent to use MT5 notifications")
         composeRule.onNodeWithTag("settings_search").performTextInput("برنامه")
         composeRule.onNodeWithTag("settings_module_planner").performScrollTo().assertIsDisplayed()
         composeRule.runOnIdle {

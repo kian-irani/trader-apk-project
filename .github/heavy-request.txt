@@ -1,2 +1,2 @@
-request=2026-12-26T16:20:00Z
-reason=scroll offscreen Settings and Personal test nodes; inspect Tehran description fragment
+request=2026-12-26T16:30:00Z
+reason=assert MT5 in-app consent through the actual switch contentDescription semantics
