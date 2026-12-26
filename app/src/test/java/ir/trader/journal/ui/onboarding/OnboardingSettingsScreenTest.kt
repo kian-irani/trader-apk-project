@@ -419,7 +419,7 @@ class OnboardingSettingsScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("AMOLED black").performScrollTo().performClick()
+        composeRule.onNodeWithText("مشکی AMOLED").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
         composeRule.runOnIdle { assertEquals("amoled", saved?.themeMode) }
     }
