@@ -207,7 +207,7 @@ class PlannerScreensTest {
         }
 
         composeRule.onNodeWithTag("planner_open_templates").performScrollTo().performClick()
-        composeRule.onNodeWithTag("planner_preview_template").performScrollTo().performClick()
+        composeRule.onNodeWithTag("planner_preview_template").performClick()
         composeRule.onNodeWithTag("planner_generation_reminder_impact").assertIsDisplayed()
         composeRule.onNodeWithTag("planner_preview_title_generated-task").performTextClearance()
         composeRule.onNodeWithTag("planner_preview_title_generated-task")
@@ -264,7 +264,7 @@ class PlannerScreensTest {
             }
         }
         composeRule.onNodeWithTag("planner_open_templates").performScrollTo().performClick()
-        composeRule.onNodeWithTag("planner_preview_template").performScrollTo().performClick()
+        composeRule.onNodeWithTag("planner_preview_template").performClick()
         composeRule.onNodeWithText("بازگشت").performClick()
         composeRule.onNodeWithText("انصراف").performClick()
 
@@ -638,7 +638,7 @@ class PlannerScreensTest {
         composeRule.onNodeWithText("Duration in minutes (optional)").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Repeat weekly (optional)").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Start date:", substring = true).performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("planner_save_task").performScrollTo().performClick()
+        composeRule.onNodeWithTag("planner_save_task").performClick()
         composeRule.onNodeWithText("Activity title is required.").performScrollTo().assertIsDisplayed()
     }
 
@@ -682,11 +682,11 @@ class PlannerScreensTest {
         }
 
         composeRule.onNodeWithTag("planner_open_templates").performScrollTo().performClick()
-        composeRule.onNodeWithText("Plan templates and generation").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Plan templates and generation").assertIsDisplayed()
         composeRule.onNodeWithText("Plan template").assertIsDisplayed()
         composeRule.onNodeWithText("Generation range").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("7 days").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("planner_preview_template").performScrollTo().performClick()
+        composeRule.onNodeWithTag("planner_preview_template").performClick()
         composeRule.onNodeWithText("Preview: Weekly").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Create: 1 • Safe replacements: 0").performScrollTo().assertIsDisplayed()
     }

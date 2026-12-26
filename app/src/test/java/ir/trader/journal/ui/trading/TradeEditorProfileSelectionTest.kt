@@ -240,7 +240,7 @@ class TradeEditorProfileSelectionTest {
         compose.onNodeWithText("Profit/loss currency (ISO 4217 code)").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Pre-entry checklist").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Trade notes and rationale").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("trade_save").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_save").performClick()
         compose.onNodeWithText("The entry price is not valid.").performScrollTo().assertIsDisplayed()
     }
 

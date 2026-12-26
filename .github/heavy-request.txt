@@ -1,1 +1,2 @@
-request=2026-12-24T13:19:13.642Z
+request=2026-12-26T18:54:00Z
+reason=dialog footer controls have no scroll host

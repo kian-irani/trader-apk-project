@@ -863,7 +863,7 @@ class TradingScreenTest {
         compose.onNodeWithTag("trade_emotion_after_2").performScrollTo().performClick()
         compose.onNodeWithTag("trade_plan_adherence_no").performScrollTo().performClick()
         compose.onNodeWithTag("trade_mistake_FOMO").performScrollTo().performClick()
-        compose.onNodeWithTag("trade_save").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_save").performClick()
 
         compose.runOnIdle {
             assertEquals("setup-breakout", saved?.setupId)
