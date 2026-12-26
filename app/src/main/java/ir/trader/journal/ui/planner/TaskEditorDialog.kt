@@ -22,7 +22,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import ir.trader.journal.ui.util.DateFormatter
@@ -49,7 +48,13 @@ internal fun TaskEditorDialog(
     onDelete: suspend (String) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
+    val invalidTimeError = stringResource(R.string.planner_editor_invalid_time)
+    val titleRequiredError = stringResource(R.string.planner_editor_title_required)
+    val durationRangeError = stringResource(R.string.planner_editor_duration_range, 1, 1440)
+    val categoryRequiredError = stringResource(R.string.planner_editor_category_required)
+    val invalidDataError = stringResource(R.string.planner_editor_invalid_data)
+    val saveFailedError = stringResource(R.string.planner_editor_save_failed)
+    val deleteFailedError = stringResource(R.string.planner_editor_delete_failed)
     var saving by remember(task) { mutableStateOf(false) }
     var confirmDelete by remember(task) { mutableStateOf(false) }
     var operationError by remember(task) { mutableStateOf<String?>(null) }
@@ -143,16 +148,16 @@ internal fun TaskEditorDialog(
                             parsed.hour * 60 + parsed.minute
                         }
                     } catch (_: Exception) {
-                        error = context.getString(R.string.planner_editor_invalid_time)
+                        error = invalidTimeError
                         return@Button
                     }
                     val parsedDuration = duration.toIntOrNull()
                     if (title.isBlank()) {
-                        error = context.getString(R.string.planner_editor_title_required)
+                        error = titleRequiredError
                     } else if (duration.isNotBlank() && (parsedDuration == null || parsedDuration !in 1..1440)) {
-                        error = context.getString(R.string.planner_editor_duration_range, 1, 1440)
+                        error = durationRangeError
                     } else if (category.isBlank()) {
-                        error = context.getString(R.string.planner_editor_category_required)
+                        error = categoryRequiredError
                     } else {
                         val now = System.currentTimeMillis()
                         val created = task?.createdAtEpochMillis ?: now
@@ -172,7 +177,7 @@ internal fun TaskEditorDialog(
                                 updatedAtEpochMillis = maxOf(now, created),
                             )
                         }.getOrElse {
-                            error = context.getString(R.string.planner_editor_invalid_data)
+                            error = invalidDataError
                             return@Button
                         }
                         scope.launch {
@@ -184,7 +189,7 @@ internal fun TaskEditorDialog(
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
                             } catch (_: Exception) {
-                                operationError = context.getString(R.string.planner_editor_save_failed)
+                                operationError = saveFailedError
                                 saving = false
                             }
                         }
@@ -224,7 +229,7 @@ internal fun TaskEditorDialog(
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
                             } catch (_: Exception) {
-                                operationError = context.getString(R.string.planner_editor_delete_failed)
+                                operationError = deleteFailedError
                                 saving = false
                                 confirmDelete = false
                             }

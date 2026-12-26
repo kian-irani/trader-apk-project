@@ -21,7 +21,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
@@ -78,7 +77,15 @@ internal fun TradeEditorDialog(
     val selectedSetup = setups.firstOrNull { it.id == selectedSetupId }
     val selectableSetups = setups.filter { !it.isArchived || it.id == initial?.setupId }
     var error by remember { mutableStateOf<String?>(null) }
-    val context = LocalContext.current
+    val invalidSymbolError = stringResource(R.string.trade_editor_invalid_symbol)
+    val invalidEntryPriceError = stringResource(R.string.trade_editor_invalid_entry_price)
+    val invalidStopLossError = stringResource(R.string.trade_editor_invalid_stop_loss)
+    val invalidTakeProfitError = stringResource(R.string.trade_editor_invalid_take_profit)
+    val invalidExitPriceError = stringResource(R.string.trade_editor_invalid_exit_price)
+    val invalidVolumeError = stringResource(R.string.trade_editor_invalid_volume)
+    val pnlExitRequiredError = stringResource(R.string.trade_editor_exit_required_for_pnl)
+    val accountAliasTooLongError = stringResource(R.string.trade_editor_account_alias_too_long)
+    val invalidCurrencyError = stringResource(R.string.trade_editor_invalid_currency)
     val buyStopLossError = stringResource(R.string.trade_validation_buy_stop_loss)
     val buyTakeProfitError = stringResource(R.string.trade_validation_buy_take_profit)
     val sellStopLossError = stringResource(R.string.trade_validation_sell_stop_loss)
@@ -394,18 +401,18 @@ internal fun TradeEditorDialog(
                 val vol = volume.takeIf { it.isNotBlank() }?.toDoubleOrNull()
                 val result = pnl.takeIf { it.isNotBlank() }?.toDoubleOrNull()
                 try {
-                    require(symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) { context.getString(R.string.trade_editor_invalid_symbol) }
-                    require(e != null && e.isFinite() && e > 0.0) { context.getString(R.string.trade_editor_invalid_entry_price) }
-                    require(stop.isBlank() || (sl != null && sl.isFinite() && sl > 0.0)) { context.getString(R.string.trade_editor_invalid_stop_loss) }
-                    require(target.isBlank() || (tp != null && tp.isFinite() && tp > 0.0)) { context.getString(R.string.trade_editor_invalid_take_profit) }
-                    require(exit.isBlank() || (ex != null && ex.isFinite() && ex > 0.0)) { context.getString(R.string.trade_editor_invalid_exit_price) }
-                    require(volume.isBlank() || (vol != null && vol.isFinite() && vol > 0.0)) { context.getString(R.string.trade_editor_invalid_volume) }
-                    require(pnl.isBlank() || (result != null && result.isFinite() && ex != null)) { context.getString(R.string.trade_editor_exit_required_for_pnl) }
+                    require(symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) { invalidSymbolError }
+                    require(e != null && e.isFinite() && e > 0.0) { invalidEntryPriceError }
+                    require(stop.isBlank() || (sl != null && sl.isFinite() && sl > 0.0)) { invalidStopLossError }
+                    require(target.isBlank() || (tp != null && tp.isFinite() && tp > 0.0)) { invalidTakeProfitError }
+                    require(exit.isBlank() || (ex != null && ex.isFinite() && ex > 0.0)) { invalidExitPriceError }
+                    require(volume.isBlank() || (vol != null && vol.isFinite() && vol > 0.0)) { invalidVolumeError }
+                    require(pnl.isBlank() || (result != null && result.isFinite() && ex != null)) { pnlExitRequiredError }
                     val normalizedAlias = accountAlias.trim().replace(Regex("\\s+"), " ").takeIf(String::isNotBlank)
                     val normalizedCurrency = profitCurrencyCode.trim().uppercase(Locale.ROOT).takeIf(String::isNotBlank)
-                    require(normalizedAlias == null || normalizedAlias.length <= 64) { context.getString(R.string.trade_editor_account_alias_too_long) }
+                    require(normalizedAlias == null || normalizedAlias.length <= 64) { accountAliasTooLongError }
                     require(normalizedCurrency == null || runCatching { Currency.getInstance(normalizedCurrency) }.isSuccess) {
-                        context.getString(R.string.trade_editor_invalid_currency)
+                        invalidCurrencyError
                     }
                     if (selectedAccountProfileId != null && selectedAccountProfileId != initial?.accountProfileId) {
                         require(selectedAccountProfile != null && TradingProfileValidator.account(selectedAccountProfile) == null) {
