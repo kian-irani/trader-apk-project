@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: inspect the current-main Heavy JUnit artifact for code SHA 2d34e3f and confirm Settings, Onboarding and MT5 English fixtures. Keep all Compose runtime and remaining page regressions open until exact-SHA Heavy evidence; Dependency Review HTTP 403 remains owner-only. O4 hinge/occlusion remains separate and uses stable APIs only.
+Next action: inspect exact-SHA Heavy JUnit artifact for code SHA b6dde53 and verify localized semantics separator and substring assertion fixes. Keep Compose runtime and remaining page regressions open until Heavy evidence. Dependency Review HTTP 403 remains owner-only; O4 hinge/occlusion remains separate and uses stable APIs only.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -48,7 +48,7 @@ Next action: inspect the current-main Heavy JUnit artifact for code SHA 2d34e3f 
 - [x] مهاجرت دیالوگ‌های MT5 inbox edit، clear-history، import-open و import-close به منابع جفت‌شده؛ validation و توضیحات exact-account/explicit-confirmation حفظ شدند؛ چهار English-locale regression اضافه و Fast Gate دقیق سبز شد.
 - [x] رفع خطای کامپایل Fast Gate در TradeEditorProfileSelectionTest با حذف importهای تکراری Configuration، Locale و Compose؛ همهٔ regression testها حفظ شدند و اجرای exact-head سبز شد.
 - [x] مهاجرت TradeEditorDialogs، TradeManagementDialogHost و trading accessibility strings به منابع جفت‌شده؛ validation هنگام Save از منابع locale فعال Compose resolve می‌شود؛ fixtureهای انگلیسی Trade Editor و چهار دیالوگ MT5 locale را صریح به Theme می‌دهند؛ MT5 ticket با assertion انگلیسی در TradingScreen پوشش داده شد. Fast Gate دقیق سبز؛ اجرای Compose runtime در Heavy باقی است.
-- [x] انتقال متن‌های داخلی DesignSystemGallery و اعلان دسترس‌پذیری metric card، stat tile و stepper به منابع جفت‌شده؛ تست‌های locale انگلیسی اضافه شدند و مقادیر ساختگی balance/win-rate به placeholder تبدیل شدند.
+- [x] انتقال متن‌های داخلی DesignSystemGallery و اعلان دسترس‌پذیری metric card، stat tile و stepper به منابع جفت‌شده؛ تست‌های locale انگلیسی اضافه شدند و مقادیر ساختگی balance/win-rate به placeholder تبدیل شدند. جداکنندهٔ TalkBack در منابع en/fa با `\u0020` صریح حفظ شده و تست‌های SessionClock/Personal fragmentهای توضیح کامل semantics را بررسی می‌کنند؛ Fast Gate سبز، Heavy هنوز در حال اجراست.
 - [x] انتقال DateFormatter به الگوهای جفت‌شدهٔ تاریخ بلند جلالی، ماه/سال و مدت؛ استفادهٔ مجدد از آرایه‌های ماه/روز دوزبانه و پوشش تست JVM برای فرمت فارسی و انگلیسی.
 - [x] توضیح TalkBack پیش‌نمایش تغییرات MT5 به جملهٔ کامل جفت‌شدهٔ en/fa منتقل شد؛ regression جداگانه برای عبارت اتصال هر دو زبان افزوده شد.
 - [x] تاریخ و ساعت رکورد خواب و زمان شروع تمرین تکمیل‌شده با locale فعال قالب‌بندی می‌شوند؛ چهار regression Compose برای fa/en در Sleep و Workout اضافه شد.
