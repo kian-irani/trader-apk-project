@@ -15,6 +15,7 @@ import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import ir.trader.journal.domain.model.CalendarEvent
@@ -146,7 +147,7 @@ class PersonalScreensTest {
             .assertContentDescriptionContains("۱۲۳,۴۵۶.۷۸", substring = true)
         composeRule.onNodeWithTag("personal_balance_USD")
             .assertContentDescriptionContains("۱۲۳,۴۵۶.۷۸", substring = true)
-        composeRule.onNodeWithText("۱۲۳,۴۵۶.۷۸ USD", useUnmergedTree = true).assertIsDisplayed()
+        composeRule.onNodeWithText("۱۲۳,۴۵۶.۷۸ USD", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test

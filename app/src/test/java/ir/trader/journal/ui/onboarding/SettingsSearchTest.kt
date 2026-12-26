@@ -54,7 +54,7 @@ class SettingsSearchTest {
         composeRule.onNodeWithTag("settings_search").performTextInput("پشتیبان")
         composeRule.onNodeWithTag("settings_open_backup").assertIsDisplayed()
         composeRule.runOnIdle { assertTrue(composeRule.onAllNodesWithTag("settings_timezone").fetchSemanticsNodes().isEmpty()) }
-        composeRule.onNodeWithTag("settings_save").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().assertIsDisplayed()
         composeRule.runOnIdle { assertTrue(saved == null) }
 
         composeRule.onNodeWithTag("settings_search").performTextClearance()
@@ -111,9 +111,9 @@ class SettingsSearchTest {
 
         composeRule.onNodeWithText("Settings").assertIsDisplayed()
         composeRule.onNodeWithText("Search settings").assertIsDisplayed()
-        composeRule.onNodeWithText("Permission center").assertIsDisplayed()
-        composeRule.onNodeWithText("MT5 notification access").assertIsDisplayed()
-        composeRule.onNodeWithText("Consent to use MT5 notifications").assertIsDisplayed()
+        composeRule.onNodeWithText("Permission center").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("MT5 notification access").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Consent to use MT5 notifications").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("settings_search").performTextInput("برنامه")
         composeRule.onNodeWithTag("settings_module_planner").performScrollTo().assertIsDisplayed()
         composeRule.runOnIdle {

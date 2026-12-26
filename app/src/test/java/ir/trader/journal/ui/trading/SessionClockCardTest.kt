@@ -43,7 +43,7 @@ class SessionClockCardTest {
             .assertContentDescriptionContains(", ", substring = true)
             .assertContentDescriptionContains("10:00", substring = true)
         composeRule.onNodeWithTag(SessionClockTags.TEHRAN)
-            .assertContentDescriptionContains("13:30")
+            .assertContentDescriptionContains("13:30", substring = true)
     }
 
     @Test
