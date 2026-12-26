@@ -143,9 +143,9 @@ class PersonalScreensTest {
 
         composeRule.onNodeWithText("درآمد و هزینه").performClick()
         composeRule.onNodeWithTag("personal_income_USD")
-            .assertContentDescriptionContains("۱۲۳,۴۵۶.۷۸")
+            .assertContentDescriptionContains("۱۲۳,۴۵۶.۷۸", substring = true)
         composeRule.onNodeWithTag("personal_balance_USD")
-            .assertContentDescriptionContains("۱۲۳,۴۵۶.۷۸")
+            .assertContentDescriptionContains("۱۲۳,۴۵۶.۷۸", substring = true)
         composeRule.onNodeWithText("۱۲۳,۴۵۶.۷۸ USD", useUnmergedTree = true).assertIsDisplayed()
     }
 

@@ -1,2 +1,2 @@
-request=2026-12-26T15:55:00Z
-reason=more English test hosts allowed default Persian theme to override requested locale
+request=2026-12-26T16:05:00Z
+reason=Android resources trimmed trailing TalkBack separators

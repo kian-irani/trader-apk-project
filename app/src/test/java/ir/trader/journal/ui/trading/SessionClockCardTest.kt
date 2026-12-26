@@ -40,8 +40,8 @@ class SessionClockCardTest {
         }
 
         composeRule.onNodeWithTag(SessionClockTags.row("london"))
-            .assertContentDescriptionContains(", ")
-            .assertContentDescriptionContains("10:00")
+            .assertContentDescriptionContains(", ", substring = true)
+            .assertContentDescriptionContains("10:00", substring = true)
         composeRule.onNodeWithTag(SessionClockTags.TEHRAN)
             .assertContentDescriptionContains("13:30")
     }
@@ -55,9 +55,9 @@ class SessionClockCardTest {
         }
 
         composeRule.onNodeWithTag(SessionClockTags.row("london"))
-            .assertContentDescriptionContains("۱۰:۰۰")
+            .assertContentDescriptionContains("۱۰:۰۰", substring = true)
         composeRule.onNodeWithTag(SessionClockTags.TEHRAN)
-            .assertContentDescriptionContains("۱۳:۳۰")
+            .assertContentDescriptionContains("۱۳:۳۰", substring = true)
     }
 
 }

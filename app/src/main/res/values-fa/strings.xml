@@ -1167,7 +1167,7 @@
     <!-- Trade management and session accessibility -->
     <string name="trade_management_delete_title">حذف معامله؟</string>
     <string name="trade_management_delete_message">این رکورد از ژورنال محلی حذف می‌شود.</string>
-    <string name="trading_accessibility_separator">، </string>
+    <string name="trading_accessibility_separator">،\u0020</string>
 
     <string name="trading_accessibility_label_value">%1$s، %2$s</string>
     <string name="design_gallery_title">گالری سیستم طراحی</string>
