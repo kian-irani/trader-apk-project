@@ -1,4 +1,5 @@
 ## Unreleased
+- Planner template preview regression now scrolls the reminder-impact announcement and generated-title editor into the AlertDialog's own vertical viewport before asserting or editing them. Exact-SHA Fast Gate passed; Heavy Compose runtime verification remains pending.
 - Welcome Tour accessibility UI regression now scrolls its bottom Start and Skip actions into the screen's vertical viewport before asserting display; no production UI behavior changed. Exact-SHA Fast Gate passed; Heavy Compose runtime verification remains pending.
 - The Persian AMOLED settings test now checks the actual `مشکی AMOLED` resource label rather than the English `AMOLED black` text while using a Persian fixture. Exact-SHA Fast Gate passed; Heavy Compose runtime verification remains pending.
 - Settings MT5 consent accessibility test now asserts the label on the tagged Switch `contentDescription`, matching the control's semantics instead of looking for its intentionally cleared Text child. Exact-SHA Fast Gate passed; Heavy Compose runtime verification remains pending.
