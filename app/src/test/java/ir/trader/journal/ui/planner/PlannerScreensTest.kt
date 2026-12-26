@@ -517,7 +517,7 @@ class PlannerScreensTest {
     @Test
     fun plannerUsesEnglishResourcesForScreenStatesAndTaskStatuses() {
         setEnglishContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 PlannerScreen(
                     tasks = listOf(sampleTask()),
                     statuses = emptyList(),
@@ -543,7 +543,7 @@ class PlannerScreensTest {
     @Test
     fun checklistUsesEnglishResourcesForScreenStatesAndTaskStatuses() {
         setEnglishContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 ChecklistScreen(
                     tasks = listOf(sampleTask()),
                     statuses = emptyList(),
@@ -616,7 +616,7 @@ class PlannerScreensTest {
     @Test
     fun plannerEditorUsesEnglishResources() {
         setEnglishContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 PlannerScreen(
                     tasks = emptyList(),
                     statuses = emptyList(),
@@ -665,7 +665,7 @@ class PlannerScreensTest {
             conflicts = emptyList(),
         )
         setEnglishContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 PlannerScreen(
                     tasks = emptyList(),
                     statuses = emptyList(),

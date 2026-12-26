@@ -139,7 +139,7 @@ class TradeEditorProfileSelectionTest {
                 setLocale(Locale.forLanguageTag("en-US"))
             }
             CompositionLocalProvider(LocalConfiguration provides configuration) {
-                TraderJournalTheme {
+                TraderJournalTheme(localeTag = "en-US") {
                     TradeManagementDialogHost(
                         editingNotification = null,
                         tradeEditorVisible = false,
@@ -216,7 +216,7 @@ class TradeEditorProfileSelectionTest {
                 setLocale(Locale.forLanguageTag("en-US"))
             }
             CompositionLocalProvider(LocalConfiguration provides configuration) {
-                TraderJournalTheme {
+                TraderJournalTheme(localeTag = "en-US") {
                     TradeEditorDialog(
                         initial = null,
                         defaultSymbol = "XAUUSD",
