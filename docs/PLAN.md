@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: address the remaining Heavy-only regressions using the exact current-main JUnit artifact; the latest Heavy run reported 75/772 UI failures across 17 classes, including missing Trading manual-entry UI. The local `trade_add` action is now restored and Fast Gate passes on its corrective SHA; request a fresh Heavy run after the next verified test-fix slice. Keep Dependency Review 403 owner-only. O4 hinge/occlusion remains separate and must use only stable APIs already available; do not add dependencies.
+Next action: inspect the exact-main Heavy JUnit artifact for remaining UI-I18N failures and fix one independent root cause per commit. Dependency Review HTTP 403 remains owner-only. O4 hinge/occlusion stays separate and must use only stable APIs; add no dependencies.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -26,7 +26,7 @@ Next action: address the remaining Heavy-only regressions using the exact curren
 - [x] RESCUE-5.4: اتصال host/dialogهای closed-edit و manual-mark به TradingScreen؛ وضعیت و callbackها مستقل از Dialog window تست شدند؛ Android Debug + Room schema روی exact main commit سبز است. بررسی Dialog-window از Fast Gate خارج و فقط در صورت نیاز در Heavy انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
-**وضعیت: In Progress — اسکن کامل Native UI tree و parity منابع سبز؛ Fast Gate روی exact main با ۴۹۱ تست/۷۲ suite، صفر failure/error/skip، build APK و Room snapshots 1..15 سبز است؛ Heavy Compose و audit صفحه‌ای RTL/font-scale/accessibility هنوز باز است.**
+**وضعیت: In Progress — اسکن کامل Native UI tree و parity منابع سبز؛ Fast Gate روی exact main با ۴۹۳ تست/۷۲ suite، صفر failure/error/skip، build APK و Room snapshots 1..15 سبز است؛ Compose runtime در Heavy و audit صفحه‌ای RTL/font-scale/accessibility هنوز باز است.**
 
 - [x] جایگزینی labelهای مقصدها با @StringRes و stringResource؛ آیکون‌ها مستقل از متن باشند.
 - [x] انتقال عنوان بالای اپ، Back/Settings، labelهای ورودی Today و خطای قالب گم‌شده به منابع جفت‌شده values/strings.xml و values-fa/strings.xml.
@@ -44,10 +44,10 @@ Next action: address the remaining Heavy-only regressions using the exact curren
 - [x] مهاجرت Onboarding/Settings: header راه‌اندازی، برچسب‌ها و تنظیمات، جست‌وجوی دوزبانهٔ بخش‌ها/ماژول‌ها، MT5 consent و Permission Center به منابع جفت‌شده منتقل شدند؛ English-locale regression و اسکن تمام فایل‌های onboarding موفق‌اند.
 - یادداشت آزمون: شناسه‌های تست چیپ‌های گروه تنظیمات اکنون با شناسهٔ واقعی گروه ساخته می‌شوند؛ Fast Gate روی commit اصلاح، ۴۹۳ تست/۷۲ گزارش را بدون شکست اجرا کرد و APK و snapshotهای Room را ساخت؛ اجرای Compose assertions این صفحه همچنان Heavy-only و runtime-تأییدنشده است.
 - [x] مهاجرت صفحه‌های Planner و Daily Checklist: برچسب‌ها، خلاصه‌ها، empty/loading، stateهای فعالیت و فرمت تاریخ با منابع دوزبانه؛ English-locale regression و اسکن سورس موفق‌اند.
-- [x] مهاجرت TaskEditorDialog و PlannerTemplateGenerationDialog: فرم، validation، خطاهای ذخیره/حذف، preview، conflict، template edit/delete و confirmation به منابع جفت‌شده منتقل شدند؛ English-locale regression اضافه و Fast Gate دقیق سبز شد.
+- [x] مهاجرت TaskEditorDialog و PlannerTemplateGenerationDialog: فرم، validation، خطاهای ذخیره/حذف، preview، conflict، template edit/delete و confirmation به منابع جفت‌شده منتقل شدند؛ خطاهای action-time نیز اکنون از `stringResource` و locale فعال Compose resolve می‌شوند؛ Fast Gate دقیق سبز است، اما اجرای Compose runtime در Heavy تأیید نهایی می‌دهد.
 - [x] مهاجرت دیالوگ‌های MT5 inbox edit، clear-history، import-open و import-close به منابع جفت‌شده؛ validation و توضیحات exact-account/explicit-confirmation حفظ شدند؛ چهار English-locale regression اضافه و Fast Gate دقیق سبز شد.
 - [x] رفع خطای کامپایل Fast Gate در TradeEditorProfileSelectionTest با حذف importهای تکراری Configuration، Locale و Compose؛ همهٔ regression testها حفظ شدند و اجرای exact-head سبز شد.
-- [x] مهاجرت TradeEditorDialogs، TradeManagementDialogHost و trading accessibility strings به منابع جفت‌شده؛ تست‌های locale انگلیسی برای ویرایش/حذف معامله و SessionClock حاضرند و MT5 ticket با assertion انگلیسی در TradingScreen پوشش داده شد.
+- [x] مهاجرت TradeEditorDialogs، TradeManagementDialogHost و trading accessibility strings به منابع جفت‌شده؛ validation هنگام Save نیز از منابع locale فعال Compose resolve می‌شود؛ تست‌های locale انگلیسی برای ویرایش/حذف معامله و SessionClock حاضرند و MT5 ticket با assertion انگلیسی در TradingScreen پوشش داده شد. Fast Gate دقیق سبز؛ اجرای Compose runtime در Heavy باقی است.
 - [x] انتقال متن‌های داخلی DesignSystemGallery و اعلان دسترس‌پذیری metric card، stat tile و stepper به منابع جفت‌شده؛ تست‌های locale انگلیسی اضافه شدند و مقادیر ساختگی balance/win-rate به placeholder تبدیل شدند.
 - [x] انتقال DateFormatter به الگوهای جفت‌شدهٔ تاریخ بلند جلالی، ماه/سال و مدت؛ استفادهٔ مجدد از آرایه‌های ماه/روز دوزبانه و پوشش تست JVM برای فرمت فارسی و انگلیسی.
 - [x] توضیح TalkBack پیش‌نمایش تغییرات MT5 به جملهٔ کامل جفت‌شدهٔ en/fa منتقل شد؛ regression جداگانه برای عبارت اتصال هر دو زبان افزوده شد.
