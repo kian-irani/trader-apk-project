@@ -208,9 +208,9 @@ class PlannerScreensTest {
 
         composeRule.onNodeWithTag("planner_open_templates").performScrollTo().performClick()
         composeRule.onNodeWithTag("planner_preview_template").performClick()
-        composeRule.onNodeWithTag("planner_generation_reminder_impact").assertIsDisplayed()
-        composeRule.onNodeWithTag("planner_preview_title_generated-task").performTextClearance()
-        composeRule.onNodeWithTag("planner_preview_title_generated-task")
+        composeRule.onNodeWithTag("planner_generation_reminder_impact").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("planner_preview_title_generated-task").performScrollTo().performTextClearance()
+        composeRule.onNodeWithTag("planner_preview_title_generated-task").performScrollTo()
             .performTextInput("بررسی بازار نیویورک")
         composeRule.onNodeWithTag("planner_apply_template").performScrollTo().performClick()
 
