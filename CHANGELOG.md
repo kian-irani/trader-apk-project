@@ -1,4 +1,5 @@
 ## Unreleased
+- Settings MT5 consent accessibility test now asserts the label on the tagged Switch `contentDescription`, matching the control's semantics instead of looking for its intentionally cleared Text child. Exact-SHA Fast Gate passed; Heavy Compose runtime verification remains pending.
 - Settings Save/Permission Center and Personal transaction text tests now scroll their nodes into the scrollable viewport; Tehran session-clock semantics assert the `13:30` fragment inside the full `Tehran 13:30` description. Fast Gate passed on the exact code SHA; Heavy runtime verification remains pending.
 - Accessibility separator spacing is preserved explicitly in English and Persian resources with `\u0020`; SessionClock and Personal tests check localized fragments within complete TalkBack descriptions. Fast Gate passed on the exact code SHA; Heavy runtime verification remains pending.
 - English Settings, Onboarding and MT5 dialog test fixtures now pass `en-US` explicitly to `TraderJournalTheme`, preventing its default Persian locale from overriding the fixture. Exact-main Fast Gate passed; Heavy Compose runtime verification remains pending.
